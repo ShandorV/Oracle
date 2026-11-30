@@ -55,9 +55,41 @@
     <meta property="og:title" content="Help Center & FAQ | Astro Insight">
     <meta property="og:description" content="Find quick answers to common questions about Astro Insight horoscopes and celestial readings.">
     <meta property="og:url" content="https://astroinsight.space/pages/helpcenter.html">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How often are the horoscopes updated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Our cosmic database updates dynamically to reflect real-time alignments. Daily, weekly, and monthly readings refresh automatically based on current planetary transits."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I save a specific reading for later review?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. By clicking the Inscribe to Grimoire button inside any active reading modal, your reading is saved locally in your browser's Personal Grimoire beneath the main dashboard."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why am I not receiving my Insight horoscope email?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Check your Spam, Promotions, or Updates folder, add astroinsightsupport@gmail.com to your safe senders list, and verify your email address spelling."
+          }
+        }
+      ]
+    }
+    </script>
 
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/style.css?v=20260901">
+    <link rel="stylesheet" href="../css/style.css?v=20261129">
 <!-- === ASTRO INSIGHT FAVICON & APP SET === -->
 <link rel="icon" type="image/x-icon" href="../icon/logo.ico">
 <link rel="icon" type="image/png" sizes="192x192" href="../icon/icon-192.png">
@@ -67,7 +99,7 @@
     <canvas id="starlight-canvas"></canvas>
 
     <nav class="navbar">
-        <a href="../index.html" class="nav-logo-link" style="text-decoration: none; color: inherit; display: inline-flex;">
+        <a href="/" class="nav-logo-link" style="text-decoration: none; color: inherit; display: inline-flex;">
             <div class="nav-logo">
                 <div class="logo-svg-container" id="site-logo-container"></div>
                 <span class="nav-title">Astro Insight</span>
@@ -75,7 +107,7 @@
         </a>
 
         <div class="nav-links" id="desktopNav">
-            <a href="../index.html">Home</a>
+            <a href="/">Home</a>
             <a href="../pages/games.html">Astro Games</a>
             <a href="../pages/articles.html">Articles</a>
         </div> 
@@ -88,7 +120,7 @@
     <div class="mobile-menu" id="mobileMenu">
         <span class="close-menu" onclick="toggleMobileMenu()">&times;</span>
         
-        <a href="../index.html" onclick="toggleMobileMenu()">Home</a>
+        <a href="/" onclick="toggleMobileMenu()">Home</a>
         <a href="../pages/games.html" onclick="toggleMobileMenu()">Astro Games</a>
         <a href="../pages/articles.html" onclick="toggleMobileMenu()">Articles</a>
     </div>

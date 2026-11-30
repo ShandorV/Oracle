@@ -56,7 +56,7 @@
     <meta property="og:description" content="Test your astrology knowledge in the Cosmic Arcade. Play fast-paced quizzes on zodiac signs, planetary rulers, elements, and archetypes.">
     <meta property="og:url" content="https://astroinsight.space/pages/games.html">
 
-    <link rel="stylesheet" href="../css/style.css?v=20260901">
+    <link rel="stylesheet" href="../css/style.css?v=20261129">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <!-- === ASTRO INSIGHT FAVICON & APP SET === -->
 <link rel="icon" type="image/x-icon" href="../icon/logo.ico">
@@ -67,7 +67,7 @@
     <canvas id="starlight-canvas"></canvas>
 
     <nav class="navbar">
-        <a href="../index.html" class="nav-logo-link" style="text-decoration: none; color: inherit; display: inline-flex;">
+        <a href="/" class="nav-logo-link" style="text-decoration: none; color: inherit; display: inline-flex;">
             <div class="nav-logo">
                 <div class="logo-svg-container" id="site-logo-container"></div>
                 <span class="nav-title" id="site-title-container">Astro Insight</span>
@@ -75,7 +75,7 @@
         </a>
 
         <div class="nav-links" id="desktopNav">
-            <a href="../index.html">Home</a>
+            <a href="/">Home</a>
             <a href="games.html" style="color: var(--glow-color); text-shadow: 0 0 8px var(--glow-color);">Astro Games</a>
             <a href="articles.html">Articles</a>
         </div> 
@@ -88,7 +88,7 @@
     <div class="mobile-menu" id="mobileMenu">
         <span class="close-menu" onclick="toggleMobileMenu()">&times;</span>
         
-        <a href="../index.html" onclick="toggleMobileMenu()">Home</a>
+        <a href="/" onclick="toggleMobileMenu()">Home</a>
         <a href="games.html" onclick="toggleMobileMenu()" style="color: var(--glow-color);">Astro Games</a>
         <a href="articles.html" onclick="toggleMobileMenu()">Articles</a>
 
@@ -224,7 +224,7 @@
         <!-- GAME VIEW 1: ZODIAC MATCH BLITZ -->
         <div id="blitzView" style="display: none;">
             <header style="text-align: center; margin-bottom: 30px;">
-                <h1 style="color: var(--glow-color); text-transform: uppercase; letter-spacing: 3px;">Zodiac Match Blitz</h1>
+                <h2 class="game-view-title" style="color: var(--glow-color); text-transform: uppercase; letter-spacing: 3px;">Zodiac Match Blitz</h2>
                 <p class="subtitle">Select your first card to start the timer.</p>
                 <div style="display: flex; gap: 15px; justify-content: center; margin-top: 15px;">
                     <button class="glow-btn outline" onclick="returnToHub()" style="padding: 8px 20px; font-size: 0.9rem;">← Hub</button>
@@ -250,7 +250,7 @@
         <!-- GAME VIEW 2: ELEMENT ALCHEMIST -->
         <div id="alchemistView" style="display: none;">
             <header style="text-align: center; margin-bottom: 30px;">
-                <h1 style="color: #3b82f6; text-transform: uppercase; letter-spacing: 3px;">Element Alchemist</h1>
+                <h2 class="game-view-title" style="color: #3b82f6; text-transform: uppercase; letter-spacing: 3px;">Element Alchemist</h2>
                 <p class="subtitle">Sort as many signs as you can in 2 minutes!</p>
                 <div style="display: flex; gap: 15px; justify-content: center; margin-top: 15px;">
                     <button class="glow-btn outline" onclick="returnToHub()" style="padding: 8px 20px; font-size: 0.9rem; border-color: #3b82f6; color: #3b82f6;">← Hub</button>
@@ -279,7 +279,7 @@
         <!-- GAME VIEW 3: ARCHETYPE ORACLE -->
         <div id="archetypeView" style="display: none;">
             <header style="text-align: center; margin-bottom: 30px;">
-                <h1 style="color: #a855f7; text-transform: uppercase; letter-spacing: 3px;">Archetype Oracle</h1>
+                <h2 class="game-view-title" style="color: #a855f7; text-transform: uppercase; letter-spacing: 3px;">Archetype Oracle</h2>
                 <p class="subtitle">Who would do this? Guess the correct sign in 2 minutes!</p>
                 <div style="display: flex; gap: 15px; justify-content: center; margin-top: 15px;">
                     <button class="glow-btn outline" onclick="returnToHub()" style="padding: 8px 20px; font-size: 0.9rem; border-color: #a855f7; color: #a855f7;">← Hub</button>
@@ -302,7 +302,7 @@
         <!-- GAME VIEW 4: CELESTIAL RULERS -->
         <div id="rulerView" style="display: none;">
             <header style="text-align: center; margin-bottom: 30px;">
-                <h1 style="color: #f59e0b; text-transform: uppercase; letter-spacing: 3px;">Celestial Rulers</h1>
+                <h2 class="game-view-title" style="color: #f59e0b; text-transform: uppercase; letter-spacing: 3px;">Celestial Rulers</h2>
                 <p class="subtitle">Which planet rules this sign? Match as many as you can in 60 seconds!</p>
                 <div style="display: flex; gap: 15px; justify-content: center; margin-top: 15px;">
                     <button class="glow-btn outline" onclick="returnToHub()" style="padding: 8px 20px; font-size: 0.9rem; border-color: #f59e0b; color: #f59e0b;">← Hub</button>
@@ -326,7 +326,7 @@
         <!-- GAME VIEW 5: COSMIC TRUTHS -->
         <div id="truthView" style="display: none;">
             <header style="text-align: center; margin-bottom: 30px;">
-                <h1 style="color: #ef4444; text-transform: uppercase; letter-spacing: 3px;">Cosmic Truths</h1>
+                <h2 class="game-view-title" style="color: #ef4444; text-transform: uppercase; letter-spacing: 3px;">Cosmic Truths</h2>
                 <p class="subtitle">Fact or fiction? Answer as many as you can in 60 seconds!</p>
                 <div style="display: flex; gap: 15px; justify-content: center; margin-top: 15px;">
                     <button class="glow-btn outline" onclick="returnToHub()" style="padding: 8px 20px; font-size: 0.9rem; border-color: #ef4444; color: #ef4444;">← Hub</button>
@@ -356,7 +356,7 @@
         <!--
         <div id="tracerView" style="display: none;">
             <header style="text-align: center; margin-bottom: 30px;">
-                <h1 style="color: #00BCD4; text-transform: uppercase; letter-spacing: 3px;">Constellation Tracer</h1>
+                <h2 class="game-view-title" style="color: #00BCD4; text-transform: uppercase; letter-spacing: 3px;">Constellation Tracer</h2>
                 <p class="subtitle">Read the stars! Which sign does this constellation belong to?</p>
                 <div style="display: flex; gap: 15px; justify-content: center; margin-top: 15px;">
                     <button class="glow-btn outline" onclick="returnToHub()" style="padding: 8px 20px; font-size: 0.9rem; border-color: #00BCD4; color: #00BCD4;">← Hub</button>
@@ -378,7 +378,7 @@
 
         <div id="tarotView" style="display: none;">
             <header style="text-align: center; margin-bottom: 30px;">
-                <h1 style="color: #c084fc; text-transform: uppercase; letter-spacing: 3px;">Tarot Memory Matrix</h1>
+                <h2 class="game-view-title" style="color: #c084fc; text-transform: uppercase; letter-spacing: 3px;">Tarot Memory Matrix</h2>
                 <p class="subtitle">Match the Major Arcana names to their symbols in 60 seconds.</p>
                 <div style="display: flex; gap: 15px; justify-content: center; margin-top: 15px;">
                     <button class="glow-btn outline" onclick="returnToHub()" style="padding: 8px 20px; font-size: 0.9rem; border-color: #c084fc; color: #c084fc;">← Hub</button>
@@ -395,7 +395,7 @@
 
         <div id="chemistryView" style="display: none;">
             <header style="text-align: center; margin-bottom: 30px;">
-                <h1 style="color: #f43f5e; text-transform: uppercase; letter-spacing: 3px;">Cosmic Chemistry</h1>
+                <h2 class="game-view-title" style="color: #f43f5e; text-transform: uppercase; letter-spacing: 3px;">Cosmic Chemistry</h2>
                 <p class="subtitle">Soulmates, Challenging, or Wildcard? Guess the synastry.</p>
                 <div style="display: flex; gap: 15px; justify-content: center; margin-top: 15px;">
                     <button class="glow-btn outline" onclick="returnToHub()" style="padding: 8px 20px; font-size: 0.9rem; border-color: #f43f5e; color: #f43f5e;">← Hub</button>
@@ -425,7 +425,7 @@
 
         <div id="retrogradeView" style="display: none;">
             <header style="text-align: center; margin-bottom: 30px;">
-                <h1 style="color: #fbbf24; text-transform: uppercase; letter-spacing: 3px;">Retrograde Roulette</h1>
+                <h2 class="game-view-title" style="color: #fbbf24; text-transform: uppercase; letter-spacing: 3px;">Retrograde Roulette</h2>
                 <p class="subtitle">Green Light or Hold Off? Make choices during retrogrades.</p>
                 <div style="display: flex; gap: 15px; justify-content: center; margin-top: 15px;">
                     <button class="glow-btn outline" onclick="returnToHub()" style="padding: 8px 20px; font-size: 0.9rem; border-color: #fbbf24; color: #fbbf24;">← Hub</button>
@@ -451,7 +451,7 @@
 
         <div id="moonView" style="display: none;">
             <header style="text-align: center; margin-bottom: 30px;">
-                <h1 style="color: #94a3b8; text-transform: uppercase; letter-spacing: 3px;">Moon Phase Master</h1>
+                <h2 class="game-view-title" style="color: #94a3b8; text-transform: uppercase; letter-spacing: 3px;">Moon Phase Master</h2>
                 <p class="subtitle">Match the lunar phases to their true cosmic intentions.</p>
                 <div style="display: flex; gap: 15px; justify-content: center; margin-top: 15px;">
                     <button class="glow-btn outline" onclick="returnToHub()" style="padding: 8px 20px; font-size: 0.9rem; border-color: #94a3b8; color: #94a3b8;">← Hub</button>
@@ -474,7 +474,7 @@
 
         <div id="aspectsView" style="display: none;">
             <header style="text-align: center; margin-bottom: 30px;">
-                <h1 style="color: #6366f1; text-transform: uppercase; letter-spacing: 3px;">Aspect Alignment</h1>
+                <h2 class="game-view-title" style="color: #6366f1; text-transform: uppercase; letter-spacing: 3px;">Aspect Alignment</h2>
                 <p class="subtitle">Match the planetary aspects to their cosmic meaning!</p>
                 <div style="display: flex; gap: 15px; justify-content: center; margin-top: 15px;">
                     <button class="glow-btn outline" onclick="returnToHub()" style="padding: 8px 20px; font-size: 0.9rem; border-color: #6366f1; color: #6366f1;">← Hub</button>
@@ -497,7 +497,7 @@
 
         <div id="housesView" style="display: none;">
             <header style="text-align: center; margin-bottom: 30px;">
-                <h1 style="color: #14b8a6; text-transform: uppercase; letter-spacing: 3px;">House Ruler</h1>
+                <h2 class="game-view-title" style="color: #14b8a6; text-transform: uppercase; letter-spacing: 3px;">House Ruler</h2>
                 <p class="subtitle">Which life domain does this astrological house govern?</p>
                 <div style="display: flex; gap: 15px; justify-content: center; margin-top: 15px;">
                     <button class="glow-btn outline" onclick="returnToHub()" style="padding: 8px 20px; font-size: 0.9rem; border-color: #14b8a6; color: #14b8a6;">← Hub</button>
@@ -519,7 +519,7 @@
 
         <div id="eclipseView" style="display: none;">
             <header style="text-align: center; margin-bottom: 30px;">
-                <h1 style="color: #8b5cf6; text-transform: uppercase; letter-spacing: 3px;">Eclipse Alchemist</h1>
+                <h2 class="game-view-title" style="color: #8b5cf6; text-transform: uppercase; letter-spacing: 3px;">Eclipse Alchemist</h2>
                 <p class="subtitle">Solar or Lunar Eclipse energy? Choose wisely!</p>
                 <div style="display: flex; gap: 15px; justify-content: center; margin-top: 15px;">
                     <button class="glow-btn outline" onclick="returnToHub()" style="padding: 8px 20px; font-size: 0.9rem; border-color: #8b5cf6; color: #8b5cf6;">← Hub</button>
@@ -544,7 +544,7 @@
 
         <div id="balanceView" style="display: none;">
             <header style="text-align: center; margin-bottom: 30px;">
-                <h1 style="color: #10b981; text-transform: uppercase; letter-spacing: 3px;">Element Balance</h1>
+                <h2 class="game-view-title" style="color: #10b981; text-transform: uppercase; letter-spacing: 3px;">Element Balance</h2>
                 <p class="subtitle">Which natural element governs this situation?</p>
                 <div style="display: flex; gap: 15px; justify-content: center; margin-top: 15px;">
                     <button class="glow-btn outline" onclick="returnToHub()" style="padding: 8px 20px; font-size: 0.9rem; border-color: #10b981; color: #10b981;">← Hub</button>
@@ -571,7 +571,7 @@
 
         <div id="travelerView" style="display: none;">
             <header style="text-align: center; margin-bottom: 30px;">
-                <h1 style="color: #f97316; text-transform: uppercase; letter-spacing: 3px;">Celestial Time Traveler</h1>
+                <h2 class="game-view-title" style="color: #f97316; text-transform: uppercase; letter-spacing: 3px;">Celestial Time Traveler</h2>
                 <p class="subtitle">True or False about historical cosmic shifts?</p>
                 <div style="display: flex; gap: 15px; justify-content: center; margin-top: 15px;">
                     <button class="glow-btn outline" onclick="returnToHub()" style="padding: 8px 20px; font-size: 0.9rem; border-color: #f97316; color: #f97316;">← Hub</button>

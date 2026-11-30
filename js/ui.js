@@ -524,8 +524,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const currentPath = window.location.pathname.split("/").pop() || "index.html";
     const availableArticles = allArticles.filter(item => item.slug !== currentPath);
-    const shuffled = [...availableArticles].sort(() => 0.5 - Math.random());
-    const selectedArticles = shuffled.slice(0, 9);
+    let pathHash = 0;
+    for (let i = 0; i < currentPath.length; i++) {
+        pathHash = ((pathHash << 5) - pathHash + currentPath.charCodeAt(i)) | 0;
+    }
+    const startIdx = Math.abs(pathHash) % availableArticles.length;
+    const rotated = [
+        ...availableArticles.slice(startIdx),
+        ...availableArticles.slice(0, startIdx)
+    ];
+    const selectedArticles = rotated.slice(0, 9);
 
     const rootPrefix = typeof getRootPrefix === "function" ? getRootPrefix() : "";
 

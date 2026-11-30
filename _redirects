@@ -1,0 +1,38 @@
+# Legacy root pages moved to /pages/
+/index.html / 301
+/articles.html /pages/articles.html 301
+/about.html /pages/about.html 301
+/terms.html /pages/terms.html 301
+/privacy.html /pages/privacy.html 301
+/helpcenter.html /pages/helpcenter.html 301
+/support.html /pages/support.html 301
+/intro-astrology-guide.html /pages/intro-astrology-guide.html 301
+/games.html /pages/games.html 301
+/quiz.html /pages/games.html 301
+/pages/quiz.html /pages/games.html 301
+
+# Legacy root Zodiac guides moved to /articles/zodiac/
+/aries.html /articles/zodiac/aries.html 301
+/taurus.html /articles/zodiac/taurus.html 301
+/gemini.html /articles/zodiac/gemini.html 301
+/cancer.html /articles/zodiac/cancer.html 301
+/leo.html /articles/zodiac/leo.html 301
+/virgo.html /articles/zodiac/virgo.html 301
+/libra.html /articles/zodiac/libra.html 301
+/scorpio.html /articles/zodiac/scorpio.html 301
+/sagittarius.html /articles/zodiac/sagittarius.html 301
+/capricorn.html /articles/zodiac/capricorn.html 301
+/aquarius.html /articles/zodiac/aquarius.html 301
+/pisces.html /articles/zodiac/pisces.html 301
+
+# Legacy root Planet guides moved to /articles/planets/
+/sun.html /articles/planets/sun.html 301
+/moon.html /articles/planets/moon.html 301
+/mercury.html /articles/planets/mercury.html 301
+/venus.html /articles/planets/venus.html 301
+/mars.html /articles/planets/mars.html 301
+/jupiter.html /articles/planets/jupiter.html 301
+/saturn.html /articles/planets/saturn.html 301
+/uranus.html /articles/planets/uranus.html 301
+/neptune.html /articles/planets/neptune.html 301
+/pluto.html /articles/planets/pluto.html 301

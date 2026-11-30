@@ -82,10 +82,34 @@
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "Astro Insight",
-      "url": "https://astroinsight.space/",
-      "description": "Your digital oracle for astrology, daily horoscopes, natal chart synastry, and tarot card readings."
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://astroinsight.space/#website",
+          "name": "Astro Insight",
+          "url": "https://astroinsight.space/",
+          "description": "Your digital oracle for astrology, daily horoscopes, natal chart synastry, and tarot card readings.",
+          "publisher": { "@id": "https://astroinsight.space/#organization" }
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://astroinsight.space/#organization",
+          "name": "Astro Insight",
+          "url": "https://astroinsight.space/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://astroinsight.space/icon/icon-192.png",
+            "width": 805,
+            "height": 805
+          },
+          "sameAs": [
+            "https://www.instagram.com/_astroinsight_/",
+            "https://www.facebook.com/profile.php?id=61589576716944",
+            "https://x.com/_Astro_Insight_",
+            "https://www.pinterest.com/astroinsightspace/"
+          ]
+        }
+      ]
     }
     </script>
 
@@ -94,7 +118,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css?v=20261124">
+    <link rel="stylesheet" href="css/style.css?v=20261129">
     <link rel="stylesheet" href="css/sub.css">
 
     <!-- === ASTRO INSIGHT FAVICON & APP SET === -->
@@ -109,14 +133,14 @@
     <div id="astro-preloader">
         <div class="preloader-content">
             <div id="intro-logo-container"></div>
-            <h1 class="intro-title" id="intro-title">Astro Insight</h1>
+            <div class="intro-title" id="intro-title">Astro Insight</div>
         </div>
     </div>
 
     <canvas id="starlight-canvas" aria-hidden="true"></canvas>
 
     <nav class="navbar">
-        <a href="index.html" class="nav-logo-link" aria-label="Astro Insight Home" style="text-decoration: none; color: inherit; display: inline-flex;">
+        <a href="/" class="nav-logo-link" aria-label="Astro Insight Home" style="text-decoration: none; color: inherit; display: inline-flex;">
             <div class="nav-logo">
                 <div class="logo-svg-container" id="site-logo-container"></div>
                 <span class="nav-title" id="site-title-container">Astro Insight</span>
@@ -163,20 +187,7 @@
                     data-tooltip="Choose a zodiac sign to open its daily, weekly, and monthly readings. This also changes the page’s aura to match the selected sign." tabindex="0" role="tooltip">?</span>
             </h3>
             <p class="subtitle">Select your sign to align the stars and reveal your destiny.</p>
-            <div class="zodiac-grid" id="zodiacGrid">
-                <a href="articles/zodiac/aries.html" class="sr-only">Aries Daily Horoscope</a>
-                <a href="articles/zodiac/taurus.html" class="sr-only">Taurus Daily Horoscope</a>
-                <a href="articles/zodiac/gemini.html" class="sr-only">Gemini Daily Horoscope</a>
-                <a href="articles/zodiac/cancer.html" class="sr-only">Cancer Daily Horoscope</a>
-                <a href="articles/zodiac/leo.html" class="sr-only">Leo Daily Horoscope</a>
-                <a href="articles/zodiac/virgo.html" class="sr-only">Virgo Daily Horoscope</a>
-                <a href="articles/zodiac/libra.html" class="sr-only">Libra Daily Horoscope</a>
-                <a href="articles/zodiac/scorpio.html" class="sr-only">Scorpio Daily Horoscope</a>
-                <a href="articles/zodiac/sagittarius.html" class="sr-only">Sagittarius Daily Horoscope</a>
-                <a href="articles/zodiac/capricorn.html" class="sr-only">Capricorn Daily Horoscope</a>
-                <a href="articles/zodiac/aquarius.html" class="sr-only">Aquarius Daily Horoscope</a>
-                <a href="articles/zodiac/pisces.html" class="sr-only">Pisces Daily Horoscope</a>
-            </div>
+            <div class="zodiac-grid" id="zodiacGrid"></div>
         </section>
 
         <!-- ================= PHASE 2: ADVANCED ASTRO COMPATIBILITY MODULE ================= -->
@@ -317,6 +328,62 @@
             </div>
         </section>
 
+        <section class="archive-box cosmic-directory-box" id="cosmicGuides">
+            <h3>Explore Cosmic Grimoires</h3>
+            <p class="subtitle">Deep-dive guides into every zodiac sign, ruling planet, element, and birth chart pillar.</p>
+
+            <div class="directory-group">
+                <span class="directory-label">Zodiac Sign Guides</span>
+                <div class="directory-pills">
+                    <a class="directory-pill" href="articles/zodiac/aries.html">♈ Aries</a>
+                    <a class="directory-pill" href="articles/zodiac/taurus.html">♉ Taurus</a>
+                    <a class="directory-pill" href="articles/zodiac/gemini.html">♊ Gemini</a>
+                    <a class="directory-pill" href="articles/zodiac/cancer.html">♋ Cancer</a>
+                    <a class="directory-pill" href="articles/zodiac/leo.html">♌ Leo</a>
+                    <a class="directory-pill" href="articles/zodiac/virgo.html">♍ Virgo</a>
+                    <a class="directory-pill" href="articles/zodiac/libra.html">♎ Libra</a>
+                    <a class="directory-pill" href="articles/zodiac/scorpio.html">♏ Scorpio</a>
+                    <a class="directory-pill" href="articles/zodiac/sagittarius.html">♐ Sagittarius</a>
+                    <a class="directory-pill" href="articles/zodiac/capricorn.html">♑ Capricorn</a>
+                    <a class="directory-pill" href="articles/zodiac/aquarius.html">♒ Aquarius</a>
+                    <a class="directory-pill" href="articles/zodiac/pisces.html">♓ Pisces</a>
+                </div>
+            </div>
+
+            <div class="directory-group">
+                <span class="directory-label">Planetary Forces</span>
+                <div class="directory-pills">
+                    <a class="directory-pill" href="articles/planets/sun.html">☉ Sun</a>
+                    <a class="directory-pill" href="articles/planets/moon.html">☽ Moon</a>
+                    <a class="directory-pill" href="articles/planets/mercury.html">☿ Mercury</a>
+                    <a class="directory-pill" href="articles/planets/venus.html">♀ Venus</a>
+                    <a class="directory-pill" href="articles/planets/mars.html">♂ Mars</a>
+                    <a class="directory-pill" href="articles/planets/jupiter.html">♃ Jupiter</a>
+                    <a class="directory-pill" href="articles/planets/saturn.html">♄ Saturn</a>
+                    <a class="directory-pill" href="articles/planets/uranus.html">♅ Uranus</a>
+                    <a class="directory-pill" href="articles/planets/neptune.html">♆ Neptune</a>
+                    <a class="directory-pill" href="articles/planets/pluto.html">♇ Pluto</a>
+                </div>
+            </div>
+
+            <div class="directory-group">
+                <span class="directory-label">Elements &amp; Birth Chart Guides</span>
+                <div class="directory-pills">
+                    <a class="directory-pill" href="pages/intro-astrology-guide.html">Astrology for Beginners</a>
+                    <a class="directory-pill" href="articles/elements/fire.html">Fire Element</a>
+                    <a class="directory-pill" href="articles/elements/earth.html">Earth Element</a>
+                    <a class="directory-pill" href="articles/elements/air.html">Air Element</a>
+                    <a class="directory-pill" href="articles/elements/water.html">Water Element</a>
+                    <a class="directory-pill" href="articles/guides/big-three.html">Sun, Moon &amp; Rising</a>
+                    <a class="directory-pill" href="articles/guides/astrological-houses.html">The 12 Houses</a>
+                    <a class="directory-pill" href="articles/guides/retrograde-planets.html">Retrograde Planets</a>
+                    <a class="directory-pill" href="articles/guides/saturn-return.html">Saturn Return</a>
+                    <a class="directory-pill" href="articles/guides/lunar-nodes.html">North &amp; South Nodes</a>
+                    <a class="directory-pill" href="articles/guides/tarot-spreads.html">3-Card Tarot Spreads</a>
+                </div>
+            </div>
+        </section>
+
         <!-- ================= NEWSLETTER SUBSCRIPTION SECTION ================= -->
         <section class="newsletter-section" id="newsletter">
             <h3>Join now and get your weekly horoscope</h3>
@@ -428,7 +495,7 @@
     </footer>
 
     <script src="js/utils.js?v=20261124" defer></script>
-    <script src="js/canvas.js?v=20261124" defer></script>
+    <script src="js/canvas.js?v=20261128" defer></script>
     <script src="js/ui.js?v=20261124" defer></script>
     <script src="js/widgets.js?v=20261124" defer></script>
     <script src="js/celestial-readings.js?v=20261124" defer></script>
