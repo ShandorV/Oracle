@@ -478,6 +478,15 @@ document.addEventListener("DOMContentLoaded", () => {
             card.style.setProperty('--zodiac-aura', data.aura);
         }
     });
+
+    const zodiacPills = document.querySelectorAll('[data-zodiac-pill]');
+    zodiacPills.forEach(pill => {
+        const signKey = pill.getAttribute('data-zodiac-pill');
+        const iconSlot = pill.querySelector('.pill-zodiac-icon');
+        if (typeof zodiacData !== 'undefined' && zodiacData[signKey] && iconSlot) {
+            iconSlot.innerHTML = zodiacData[signKey].svgIcon;
+        }
+    });
 });
 // ==========================================
 // SEAMLESS INFINITE CAROUSEL GENERATOR
