@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google Consent Mode v2 - DEFAULT STATE. -->
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        window.gtag = gtag;
+
+        (function () {
+            var COOKIE_KEY = 'astro_cookie_consent';
+            var isGPCActivated = !!(navigator.globalPrivacyControl || window.globalPrivacyControl);
+            var savedConsent = null;
+            try { savedConsent = localStorage.getItem(COOKIE_KEY); } catch (e) {}
+
+            function getConsentPayload(state) {
+                var isGranted = state === 'granted';
+                var isNecessary = state === 'necessary';
+                return {
+                    'analytics_storage': isGranted ? 'granted' : 'denied',
+                    'ad_storage': isGranted ? 'granted' : 'denied',
+                    'ad_user_data': isGranted ? 'granted' : 'denied',
+                    'ad_personalization': isGranted ? 'granted' : 'denied',
+                    'functionality_storage': (isGranted || isNecessary) ? 'granted' : 'denied',
+                    'personalization_storage': (isGranted || isNecessary) ? 'granted' : 'denied',
+                    'security_storage': 'granted',
+                    'restricted_data_processing': !isGranted
+                };
+            }
+
+            var initialState;
+            if (isGPCActivated) {
+                try { localStorage.setItem(COOKIE_KEY, 'denied'); } catch (e) {}
+                initialState = 'denied';
+            } else if (savedConsent === 'granted' || savedConsent === 'denied' || savedConsent === 'necessary') {
+                initialState = savedConsent;
+            } else {
+                initialState = 'denied';
+            }
+            gtag('consent', 'default', getConsentPayload(initialState));
+
+            window.__astroConsent = {
+                COOKIE_KEY: COOKIE_KEY,
+                isGPCActivated: isGPCActivated,
+                savedConsent: savedConsent,
+                getConsentPayload: getConsentPayload
+            };
+        })();
+    </script>
+    <title>Sagittarius Season Guide: Dates, Traits &amp; Meaning | Astro Insight</title>
+    <meta name="description" content="Everything you need to know about Sagittarius season (Nov 22–Dec 21): dates, Jupiter-ruled traits, mutable Fire energy, and how it affects every sign.">
+    <link rel="canonical" href="https://astroinsight.space/articles/guides/sagittarius-season-guide.html">
+
+    <!-- Open Graph for Social Sharing -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://astroinsight.space/articles/guides/sagittarius-season-guide.html">
+    <meta property="og:title" content="Sagittarius Season Guide: Dates, Traits, and What This Fire Sign Energy Means for You">
+    <meta property="og:description" content="Explore Sagittarius season dates, core themes, and how this expansive Fire sign energy shifts the mood for everyone.">
+    <meta property="og:image" content="https://astroinsight.space/image/sagittarius-season-guide.webp">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Sagittarius Season Guide: Dates, Traits, and What This Fire Sign Energy Means for You",
+  "description": "Everything you need to know about Sagittarius season (Nov 22\u2013Dec 21): dates, Jupiter-ruled traits, mutable Fire energy, and how it affects every sign.",
+  "image": "https://astroinsight.space/image/sagittarius-season-guide.webp",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://astroinsight.space/articles/guides/sagittarius-season-guide.html"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "Astro Insight",
+    "url": "https://astroinsight.space/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Astro Insight",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://astroinsight.space/icon/icon-192.png"
+    }
+  },
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-02"
+}
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://astroinsight.space/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cosmic Guides",
+          "item": "https://astroinsight.space/pages/articles.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Sagittarius Season Guide: Dates, Traits, and What This Fire Sign Energy Means for You",
+          "item": "https://astroinsight.space/articles/guides/sagittarius-season-guide.html"
+        }
+      ]
+    }
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/style.css?v=20261129">
+    <!-- === ASTRO INSIGHT FAVICON & APP SET === -->
+    <link rel="icon" type="image/x-icon" href="../../icon/logo.ico">
+    <link rel="icon" type="image/png" sizes="192x192" href="../../icon/icon-192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../icon/apple-touch-icon.png">
+    <meta name="theme-color" content="#0f172a">
+</head>
+<body>
+
+    <canvas id="starlight-canvas"></canvas>
+
+    <nav class="navbar">
+        <a href="/" class="nav-logo-link" style="text-decoration: none; color: inherit; display: inline-flex;">
+            <div class="nav-logo">
+                <div class="logo-svg-container" id="site-logo-container"></div>
+                <span class="nav-title">Astro Insight</span>
+            </div>
+        </a>
+
+        <div class="nav-links" id="desktopNav">
+            <a href="/">Home</a>
+            <a href="../../pages/games.html">Astro Games</a>
+            <a href="../../pages/articles.html">Articles</a>
+        </div>
+
+        <div class="hamburger" onclick="toggleMobileMenu()">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <span class="close-menu" onclick="toggleMobileMenu()">&times;</span>
+
+        <a href="/" onclick="toggleMobileMenu()">Home</a>
+        <a href="../../pages/games.html" onclick="toggleMobileMenu()">Astro Games</a>
+        <a href="../../pages/articles.html" onclick="toggleMobileMenu()">Articles</a>
+    </div>
+
+    <div class="privacy-container" style="max-width: 850px;">
+        <div class="privacy-header">
+            <span style="color: var(--glow-color); text-transform: uppercase; letter-spacing: 2px; font-size: 0.85rem; font-family: sans-serif;">Cosmic Guides</span>
+            <h1 style="margin-top: 10px; font-size: 2.6rem; line-height: 1.2;">Sagittarius Season Guide: Dates, Traits, and What This Fire Sign Energy Means for You</h1>
+            <p class="last-updated">Published December 2, 2026 &bull; 5 min read</p>
+        </div>
+        <figure class="article-hero-figure">
+            <img src="../../image/sagittarius-season-guide.webp" alt="Sagittarius season guide illustration showing mutable Fire energy and cosmic expansion" width="1376" height="768" loading="eager">
+        </figure>
+
+        <div class="privacy-intro-summary">
+            <p style="margin: 0; font-style: italic; color: var(--text-main); font-size: 1.1rem; line-height: 1.7;">
+                "After Scorpio’s emotional depths, Sagittarius season opens the window and asks what the whole journey actually meant."
+            </p>
+        </div>
+
+        <div class="privacy-section">
+            <p>Right around late November, the emotional weather changes almost overnight. After weeks of Scorpio season asking everyone to dig through psychological basements, keep secrets, and stare intensely at life’s shadows, the Sun steps into Sagittarius and immediately flings open every window in the house.</p>
+            <p>In pop astrology, Sagittarius usually gets reduced to a walking passport stamp—the loud friend who books a one-way flight on a Tuesday, tells a joke that goes slightly too far, and disappears before anyone asks where the relationship is going. Like most zodiac memes, that picture has just enough truth to be funny while missing almost everything interesting underneath.</p>
+            <p>To keep both feet on the ground, astrology is not a strict science, and we will never pretend that the calendar moving into late November forces you to quit your job or buy camping gear. What zodiac seasons actually offer is a symbolic rhythm—a recurring shift in focus that helps you notice where life has grown stale and where your curiosity wants more room to breathe.</p>
+            <p>Whether your birthday falls in December or you have zero planets in Sagittarius, this stretch of the year brings a very distinct mood: a hunger for honesty, wider horizons, and questions worth asking out loud.</p>
+        </div>
+
+        <div class="privacy-section">
+            <h2>When Is Sagittarius Season? (Dates and Cosmic Shift)</h2>
+            <p>If you are wondering <strong>when is Sagittarius season</strong>, it runs each year from roughly <strong>November 22 to December 21</strong>, bridging the final stretch of autumn and the winter solstice in the Northern Hemisphere. Specifically, <strong>when does Sagittarius season start</strong> depends slightly on the exact year’s solar ingress—most often landing on <strong>November 22</strong> (and occasionally late on November 21 depending on your time zone).</p>
+            <p>Astronomically and symbolically, this transition marks a sharp change in pace. We move from <strong>Fixed Water</strong> (Scorpio)—where energy concentrates, holds steady, and probes beneath the surface—into <strong>Mutable Fire</strong> (Sagittarius), where energy sparks outward, adapts quickly, and looks toward the open road.</p>
+            <p>Think of it like stepping out of a crowded, dimly lit room onto a cold, clear mountain trail. Suddenly, details that felt consuming two weeks ago look smaller from a distance, and your attention shifts from <em>&quot;What am I hiding?&quot;</em> to <em>&quot;Where am I actually going?&quot;</em></p>
+        </div>
+
+        <div class="privacy-section">
+            <h2>Core Sagittarius Traits: Fire, Jupiter, and the Hunger for Horizon</h2>
+            <p>To understand <strong>Sagittarius traits</strong>, you have to look at its elemental and planetary wiring. First, <strong>what element is Sagittarius</strong>? It belongs to <strong>Fire</strong>, alongside Aries and Leo—which explains its warmth, spontaneity, humor, and refusal to live on mute. Because its symbol is the Archer (a mythical centaur aiming a bow toward the sky), beginners occasionally wonder <strong>is Sagittarius a water sign</strong> or an earth sign—it is neither. Sagittarius is pure Mutable Fire, driven by inspiration, movement, and the search for meaning.</p>
+            <p>Second, <strong>what planet rules Sagittarius</strong>? Its ruling planet is <strong>Jupiter</strong>, the largest planet in our solar system and the astrological symbol of expansion, luck, philosophy, higher learning, and big-picture belief. Jupiter never wants a cramped room; it wants more perspective, more experience, and an answer that makes life feel larger than a daily to-do list.</p>
+            <p>At its healthiest, this combination produces some of the most refreshing qualities in the zodiac. Sagittarius energy is candid, generous, funny, and allergic to fake politeness. It asks bold questions, laughs at its own mistakes, and reminds people that getting stuck in a rut is often a choice rather than a life sentence.</p>
+            <p>Yet every gift has a shadow side when pushed too far. Unchecked Sagittarius energy can confuse &quot;brutal honesty&quot; with basic kindness, exaggerate facts to make a better story, or treat healthy commitment like a prison sentence. The Archer loves aiming at distant horizons so much that it sometimes forgets to look at the ground directly beneath its feet.</p>
+        </div>
+
+        <div class="privacy-section">
+            <h2>Quick Reference: Sagittarius Season at a Glance</h2>
+            <p>Keeping the core building blocks together makes it easy to spot how this energy shows up in your own chart and daily mood.</p>
+            <div style="overflow-x: auto; margin: 20px 0;">
+                <table class="zodiac-table" style="width: 100%; border-collapse: collapse; text-align: left;">
+                    <thead>
+                        <tr style="border-bottom: 2px solid var(--glow-color);">
+                            <th style="padding: 12px; color: var(--glow-color);"><strong>Category</strong></th>
+                            <th style="padding: 12px; color: var(--glow-color);"><strong>Sagittarius Season Details</strong></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 10px;"><strong>Season Dates</strong></td><td style="padding: 10px;">November 22 – December 21 (starts Nov 21–22)</td></tr>
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 10px;"><strong>Symbol</strong></td><td style="padding: 10px;">The Archer (Centaur)</td></tr>
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 10px;"><strong>Element</strong></td><td style="padding: 10px;">Fire</td></tr>
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 10px;"><strong>Modality</strong></td><td style="padding: 10px;">Mutable</td></tr>
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 10px;"><strong>Ruling Planet</strong></td><td style="padding: 10px;">Jupiter</td></tr>
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 10px;"><strong>Opposite Sign</strong></td><td style="padding: 10px;">Gemini</td></tr>
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 10px;"><strong>Core Strengths</strong></td><td style="padding: 10px;">Optimism, honesty, humor, curiosity, big-picture vision</td></tr>
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 10px;"><strong>Shadow Traps</strong></td><td style="padding: 10px;">Bluntness, restlessness, exaggeration, avoiding routine</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="privacy-section">
+            <h2>How Sagittarius Season Affects Everyone (Not Just Sagittarians)</h2>
+            <p>Even if your Sun sign sits somewhere completely different on the wheel, transiting Sun energy moves through the <strong>Sagittarius house</strong> of your birth chart every late November and December. That means one specific room of your life gets an annual spotlight and a dose of Jupiterian restlessness.</p>
+            <p>If Sagittarius rules your 10th House of career, you might suddenly realize your current job title feels two sizes too small. If it sits in your 7th House of partnerships, you may crave more honesty, shared adventure, or breathing room inside your closest relationship. If it occupies your 4th House of home, you might feel the urge to rethink where—or how—you actually want to live next year.</p>
+            <p>You do not need an elaborate ritual to use this season well. Start by auditing your habits with plain honesty: notice where you have been playing small out of habit, ask one question you have been avoiding, and give yourself permission to explore an idea without demanding a five-year guarantee first.</p>
+        </div>
+
+        <div class="privacy-section">
+            <h2>Sagittarius Season FAQ</h2>
+            <p><strong>When does Sagittarius season start?</strong></p>
+            <p>Sagittarius season typically begins on <strong>November 22</strong> each year (occasionally late on November 21 depending on your time zone) and lasts until <strong>December 21</strong>, right up to the winter solstice.</p>
+            <p><strong>What element is Sagittarius, and is Sagittarius a water sign?</strong></p>
+            <p>Sagittarius is a <strong>Fire sign</strong>, not a water sign. Specifically, it is Mutable Fire—combining Fire’s warmth, courage, and spontaneity with Mutable adaptability and curiosity.</p>
+            <p><strong>What planet rules Sagittarius?</strong></p>
+            <p>Sagittarius is ruled by <strong>Jupiter</strong>, the planet associated with growth, optimism, wisdom, travel, higher learning, and big-picture perspective.</p>
+            <p><strong>What are the most common Sagittarius traits?</strong></p>
+            <p>Core Sagittarius traits include direct honesty, dry humor, philosophical curiosity, independence, generosity, and a restless need for freedom—paired with occasional bluntness or impatience when things feel overly rigid.</p>
+        </div>
+
+        <div class="privacy-section">
+            <h2>Exploring Your Own Horizon</h2>
+            <p>Sagittarius season does not promise that every risky leap will land cleanly, nor does it excuse dodging responsibilities under the banner of &quot;following my free spirit.&quot; What it offers is a timely reminder that life shrinks when you stop asking real questions—and expands the moment you step outside familiar assumptions.</p>
+            <p>That is the heart of Astro Insight: explaining astrology in a simple, clear, and human way, without pretending it is something it is not. If you want to see how this Fire-sign transit is lighting up your own birth chart, you can check your <strong>sagittarius horoscope</strong> and daily <strong>sagittarius horoscope today</strong> updates inside <strong>Celestial Readings</strong> on Astro Insight—and save your late-year reflections and goals in your <strong>Personal Grimoire</strong> before the calendar turns.</p>
+        </div>
+
+        <div class="privacy-section static-related-guides">
+            <h2>Continue Exploring the Cosmos</h2>
+            <div class="directory-pills" style="margin-top: 14px;">
+                <a class="directory-pill" href="how-to-use-sagittarius-season.html">Using Sagittarius Season Energy</a>
+                <a class="directory-pill" href="../zodiac/sagittarius.html">Sagittarius Zodiac Guide</a>
+                <a class="directory-pill" href="sagittarius-personality-decoded.html">Sagittarius Personality Decoded</a>
+                <a class="directory-pill" href="sagittarius-compatibility.html">Sagittarius Compatibility</a>
+                <a class="directory-pill" href="../elements/fire.html">The Fire Element</a>
+                <a class="directory-pill" href="../planets/jupiter.html">Jupiter in Astrology</a>
+            </div>
+        </div>
+
+        <hr class="hr-divider">
+
+        <div style="text-align: center; margin-top: 30px;">
+            <a href="../../pages/articles.html" class="glow-btn outline" style="text-decoration: none; display: inline-block;">&larr; Back to All Articles</a>
+        </div>
+    </div>
+
+    <!-- Related Articles Section -->
+    <section class="related-articles-section">
+        <h3 class="related-title">Explore More Cosmic Insights</h3>
+
+        <div class="carousel-wrapper">
+            <button class="carousel-btn left-btn" id="scrollLeftBtn">&#10094;</button>
+
+            <div class="insights-grid" id="relatedArticlesGrid"></div>
+
+            <button class="carousel-btn right-btn" id="scrollRightBtn">&#10095;</button>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Astro Insight. All rights reserved.</p>
+        <div class="footer-links">
+            <a href="../../pages/about.html">About</a>
+            <span class="divider">|</span>
+            <a href="../../pages/privacy.html">Privacy Policy</a>
+            <span class="divider">|</span>
+            <a href="../../pages/terms.html">Terms &amp; Conditions</a>
+            <span class="divider">|</span>
+            <a href="../../pages/helpcenter.html">Help Center</a>
+            <span class="divider">|</span>
+            <a href="../../pages/support.html">Contact Support</a>
+            <span class="divider">|</span>
+            <a href="#" onclick="if(window.showCookieBanner) window.showCookieBanner(); return false;">Cookie Settings</a>
+        </div>
+
+        <div class="social-links">
+            <a href="https://www.instagram.com/_astroinsight_/" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://www.facebook.com/profile.php?id=61589576716944" target="_blank" rel="noopener">Facebook</a>
+            <a href="https://x.com/_Astro_Insight_" target="_blank" rel="noopener">X</a>
+            <a href="https://www.pinterest.com/astroinsightspace/" target="_blank" rel="noopener">Pinterest</a>
+        </div>
+    </footer>
+
+    <script src="../../js/utils.js" defer></script>
+    <script src="../../js/canvas.js" defer></script>
+    <script src="../../js/ui.js" defer></script>
+    <script src="../../js/widgets.js" defer></script>
+    <script src="../../js/cookie-consent.js"></script>
+</body>
+</html>

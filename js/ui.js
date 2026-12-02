@@ -519,7 +519,17 @@ document.addEventListener("DOMContentLoaded", () => {
         { slug: "retrograde-planets.html", title: "Natal Retrograde Planets", badge: "Guide", type: "img", src: "retrograde-planets.webp", desc: "What it means if you were born with retrograde planets in your chart." },
         { slug: "saturn-return.html", title: "Saturn Return Survival Guide", badge: "Guide", type: "img", src: "saturn-return.webp", desc: "Turning late-twenties life crises into lasting milestones (ages 27–30)." },
         { slug: "lunar-nodes.html", title: "The North & South Nodes", badge: "Guide", type: "img", src: "lunar-nodes.webp", desc: "Navigating your comfort zone versus your true growth edge." },
-        { slug: "tarot-spreads.html", title: "Tarot Spreads for Beginners", badge: "Guide", type: "img", src: "tarot-spreads.webp", desc: "Simple 3-card layouts for daily clarity and tough decisions." }
+        { slug: "tarot-spreads.html", title: "Tarot Spreads for Beginners", badge: "Guide", type: "img", src: "tarot-spreads.webp", desc: "Simple 3-card layouts for daily clarity and tough decisions." },
+        { slug: "venus-mars-chemistry.html", title: "Venus & Mars Chemistry", badge: "Guide", type: "img", src: "venus-mars-chemistry.webp", desc: "How Venus and Mars shape flirting style and romantic chemistry." },
+        { slug: "synastry-vs-composite-charts.html", title: "Synastry vs. Composite Charts", badge: "Guide", type: "img", src: "synastry-vs-composite-charts.webp", desc: "Reading personal chemistry vs. long-term relationship purpose." },
+        { slug: "zodiac-dating-flags.html", title: "Zodiac Red Flags vs. Green Flags", badge: "Guide", type: "img", src: "zodiac-dating-flags.webp", desc: "Healthy strengths and shadow traps of all 12 zodiac signs in dating." },
+        { slug: "karmic-relationships.html", title: "Karmic Relationships in Astrology", badge: "Guide", type: "img", src: "karmic-relationships.webp", desc: "Spotting Vertex, Chiron, and Pluto contacts in synastry charts." },
+        { slug: "sister-signs-astrology.html", title: "Why Sister Signs Attract & Repel", badge: "Guide", type: "img", src: "sister-signs-astrology.webp", desc: "How opposite zodiac axes mirror each other in love and growth." },
+        { slug: "sagittarius-compatibility.html", title: "Sagittarius Compatibility Guide", badge: "Guide", type: "img", src: "sagittarius-compatibility.webp", desc: "Best zodiac matches and relationship dynamics for Sagittarius." },
+        { slug: "temperance-and-the-archer.html", title: "Temperance & the Archer in Tarot", badge: "Guide", type: "img", src: "temperance-and-the-archer.webp", desc: "How Major Arcana Temperance reflects Sagittarius energy in Tarot." },
+        { slug: "sagittarius-season-guide.html", title: "Sagittarius Season Guide", badge: "Guide", type: "img", src: "sagittarius-season-guide.webp", desc: "Dates, themes, and grounded meaning of Sagittarius season." },
+        { slug: "how-to-use-sagittarius-season.html", title: "How to Use Sagittarius Season", badge: "Guide", type: "img", src: "how-to-use-sagittarius-season.webp", desc: "5 practical ways to channel Sagittarius season before the New Year." },
+        { slug: "sagittarius-personality-decoded.html", title: "Sagittarius Personality Decoded", badge: "Guide", type: "img", src: "sagittarius-personality-decoded.webp", desc: "Inside Sagittarius psychology: truth-telling, humor, and shadow traps." }
     ];
 
     const currentPath = window.location.pathname.split("/").pop() || "index.html";
@@ -543,7 +553,11 @@ document.addEventListener("DOMContentLoaded", () => {
         }
         const planets = ["sun.html", "moon.html", "mercury.html", "venus.html", "mars.html", "jupiter.html", "saturn.html", "uranus.html", "neptune.html", "pluto.html"];
         const elements = ["fire.html", "earth.html", "air.html", "water.html"];
-        const guides = ["big-three.html", "astrological-houses.html", "retrograde-planets.html", "saturn-return.html", "lunar-nodes.html", "tarot-spreads.html"];
+        const guides = [
+            "big-three.html", "astrological-houses.html", "retrograde-planets.html", "saturn-return.html", "lunar-nodes.html", "tarot-spreads.html",
+            "venus-mars-chemistry.html", "synastry-vs-composite-charts.html", "zodiac-dating-flags.html", "karmic-relationships.html", "sister-signs-astrology.html",
+            "sagittarius-compatibility.html", "temperance-and-the-archer.html", "sagittarius-season-guide.html", "how-to-use-sagittarius-season.html", "sagittarius-personality-decoded.html"
+        ];
         let folder = "zodiac/";
         if (planets.includes(slug)) folder = "planets/";
         else if (elements.includes(slug)) folder = "elements/";
