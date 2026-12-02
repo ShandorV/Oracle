@@ -2057,3 +2057,93 @@ h2, h3, h4, .omen-box {
     color: var(--glow-color, #d4af37);
     background: rgba(212, 175, 55, 0.08);
 }
+
+.grimoire-menu-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.grimoire-drawer {
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.02);
+    overflow: hidden;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+.grimoire-drawer[open] {
+    border-color: rgba(212, 175, 55, 0.45);
+    background: rgba(255, 255, 255, 0.035);
+}
+.grimoire-drawer-toggle {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    cursor: pointer;
+    user-select: none;
+}
+.grimoire-drawer-toggle::-webkit-details-marker {
+    display: none;
+}
+.grimoire-drawer-toggle:hover {
+    background: rgba(212, 175, 55, 0.06);
+}
+.grimoire-drawer-toggle .directory-label {
+    margin-bottom: 0;
+}
+.grimoire-toggle-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.grimoire-burger {
+    color: var(--glow-color, #d4af37);
+    font-size: 1rem;
+    line-height: 1;
+}
+.grimoire-toggle-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+.grimoire-count {
+    font-size: 0.78rem;
+    font-family: sans-serif;
+    color: var(--text-muted, #94a3b8);
+}
+.grimoire-chevron {
+    color: var(--glow-color, #d4af37);
+    font-size: 0.9rem;
+    transition: transform 0.2s ease;
+}
+.grimoire-drawer[open] > .grimoire-drawer-toggle .grimoire-chevron,
+.grimoire-subdrawer[open] > .grimoire-sub-toggle .grimoire-chevron {
+    transform: rotate(180deg);
+}
+.grimoire-drawer-body {
+    padding: 4px 16px 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+.grimoire-subdrawer {
+    margin-top: 10px;
+}
+.grimoire-sub-toggle {
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    border-color: rgba(212, 175, 55, 0.45);
+    color: var(--glow-color, #d4af37);
+}
+.grimoire-sub-toggle::-webkit-details-marker {
+    display: none;
+}
+.grimoire-sub-pills {
+    margin-top: 10px;
+    padding-left: 12px;
+    border-left: 2px solid rgba(212, 175, 55, 0.35);
+}
