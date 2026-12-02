@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, follow">
+    <title>Page Not Found | Astro Insight</title>
+    <script>
+        (function () {
+            var rawPath = window.location.pathname || '/';
+            var lower = rawPath.toLowerCase();
+            // Collapse duplicate slashes and strip trailing slash (except root)
+            var normalized = lower.replace(/\/+/g, '/');
+            if (normalized.length > 1 && normalized.endsWith('/')) {
+                normalized = normalized.slice(0, -1);
+            }
+
+            var exactRedirects = {
+                '/index': '/',
+                '/index.html': '/',
+                '/home': '/',
+                '/home.html': '/',
+
+                // Legacy root & renamed pages -> /pages/
+                '/articles': '/pages/articles.html',
+                '/articles.html': '/pages/articles.html',
+                '/about': '/pages/about.html',
+                '/about.html': '/pages/about.html',
+                '/terms': '/pages/terms.html',
+                '/terms.html': '/pages/terms.html',
+                '/privacy': '/pages/privacy.html',
+                '/privacy.html': '/pages/privacy.html',
+                '/helpcenter': '/pages/helpcenter.html',
+                '/helpcenter.html': '/pages/helpcenter.html',
+                '/help': '/pages/helpcenter.html',
+                '/support': '/pages/support.html',
+                '/support.html': '/pages/support.html',
+                '/contact': '/pages/support.html',
+                '/intro-astrology-guide': '/pages/intro-astrology-guide.html',
+                '/intro-astrology-guide.html': '/pages/intro-astrology-guide.html',
+                '/games': '/pages/games.html',
+                '/games.html': '/pages/games.html',
+                '/quiz': '/pages/games.html',
+                '/quiz.html': '/pages/games.html',
+                '/pages/quiz': '/pages/games.html',
+                '/pages/quiz.html': '/pages/games.html',
+                '/planet': '/pages/articles.html',
+                '/planet.html': '/pages/articles.html',
+                '/planets': '/pages/articles.html',
+                '/zodiacs': '/pages/articles.html',
+                '/zodiacs.html': '/pages/articles.html',
+                '/zodiac': '/pages/articles.html',
+
+                // Clean URLs without .html & case-normalized paths for /pages/
+                '/pages/articles': '/pages/articles.html',
+                '/pages/articles.html': '/pages/articles.html',
+                '/pages/about': '/pages/about.html',
+                '/pages/about.html': '/pages/about.html',
+                '/pages/terms': '/pages/terms.html',
+                '/pages/terms.html': '/pages/terms.html',
+                '/pages/privacy': '/pages/privacy.html',
+                '/pages/privacy.html': '/pages/privacy.html',
+                '/pages/helpcenter': '/pages/helpcenter.html',
+                '/pages/helpcenter.html': '/pages/helpcenter.html',
+                '/pages/support': '/pages/support.html',
+                '/pages/support.html': '/pages/support.html',
+                '/pages/intro-astrology-guide': '/pages/intro-astrology-guide.html',
+                '/pages/intro-astrology-guide.html': '/pages/intro-astrology-guide.html',
+                '/pages/games': '/pages/games.html',
+                '/pages/games.html': '/pages/games.html'
+            };
+
+            var zodiac = ['aries', 'taurus', 'gemini', 'cancer', 'leo', 'virgo', 'libra', 'scorpio', 'sagittarius', 'capricorn', 'aquarius', 'pisces'];
+            var planets = ['sun', 'moon', 'mercury', 'venus', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune', 'pluto'];
+            var elements = ['fire', 'earth', 'air', 'water'];
+            var guides = ['big-three', 'astrological-houses', 'retrograde-planets', 'saturn-return', 'lunar-nodes', 'tarot-spreads'];
+
+            var target = exactRedirects[normalized] || null;
+
+            if (!target) {
+                var slug = normalized.split('/').pop().replace(/\.html$/, '');
+                if (zodiac.indexOf(slug) !== -1) {
+                    target = '/articles/zodiac/' + slug + '.html';
+                } else if (planets.indexOf(slug) !== -1) {
+                    target = '/articles/planets/' + slug + '.html';
+                } else if (elements.indexOf(slug) !== -1) {
+                    target = '/articles/elements/' + slug + '.html';
+                } else if (guides.indexOf(slug) !== -1) {
+                    target = '/articles/guides/' + slug + '.html';
+                }
+            }
+
+            if (target && target !== rawPath) {
+                window.location.replace(target + window.location.search + window.location.hash);
+            }
+        })();
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css?v=20261129">
+    <link rel="icon" type="image/x-icon" href="/icon/logo.ico">
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon/icon-192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/icon/apple-touch-icon.png">
+    <meta name="theme-color" content="#0f172a">
+    <style>
+        .not-found-wrap {
+            max-width: 720px;
+            margin: 120px auto 80px;
+            padding: 48px 32px;
+            text-align: center;
+            background: rgba(15, 23, 42, 0.78);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            border-radius: 20px;
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.12);
+            position: relative;
+            z-index: 2;
+        }
+        .not-found-code {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(3.5rem, 10vw, 5.5rem);
+            color: var(--glow-color, #d4af37);
+            text-shadow: 0 0 24px rgba(212, 175, 55, 0.45);
+            margin: 0 0 8px;
+            line-height: 1;
+        }
+        .not-found-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.75rem;
+            color: #f8fafc;
+            margin: 0 0 16px;
+        }
+        .not-found-text {
+            color: #cbd5e1;
+            font-size: 1.05rem;
+            line-height: 1.65;
+            margin: 0 auto 32px;
+            max-width: 520px;
+        }
+        .not-found-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+        }
+        .not-found-actions a {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 999px;
+            border: 1px solid var(--glow-color, #d4af37);
+            color: #f8fafc;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+        .not-found-actions a.primary-link {
+            background: rgba(212, 175, 55, 0.2);
+            color: var(--glow-color, #d4af37);
+        }
+        .not-found-actions a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 18px rgba(212, 175, 55, 0.4);
+            background: rgba(212, 175, 55, 0.28);
+        }
+    </style>
+</head>
+<body>
+    <canvas id="starlight-canvas"></canvas>
+
+    <nav class="navbar">
+        <a href="/" class="nav-logo-link" style="text-decoration: none; color: inherit; display: inline-flex;">
+            <div class="nav-logo">
+                <div class="logo-svg-container" id="site-logo-container"></div>
+                <span class="nav-title">Astro Insight</span>
+            </div>
+        </a>
+
+        <div class="nav-links" id="desktopNav">
+            <a href="/">Home</a>
+            <a href="/pages/games.html">Astro Games</a>
+            <a href="/pages/articles.html">Articles</a>
+        </div>
+
+        <div class="hamburger" onclick="toggleMobileMenu()">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <span class="close-menu" onclick="toggleMobileMenu()">&times;</span>
+        <a href="/" onclick="toggleMobileMenu()">Home</a>
+        <a href="/pages/games.html" onclick="toggleMobileMenu()">Astro Games</a>
+        <a href="/pages/articles.html" onclick="toggleMobileMenu()">Articles</a>
+    </div>
+
+    <main class="not-found-wrap">
+        <p class="not-found-code">404</p>
+        <h1 class="not-found-title">This Constellation Has Shifted</h1>
+        <p class="not-found-text">
+            The page you're looking for may have moved to a new orbit. Choose a destination below to continue exploring Astro Insight.
+        </p>
+        <div class="not-found-actions">
+            <a href="/" class="primary-link">Return Home</a>
+            <a href="/pages/games.html">Play Astro Games</a>
+            <a href="/pages/articles.html">Browse Articles</a>
+            <a href="/pages/intro-astrology-guide.html">Beginner's Guide</a>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Astro Insight. All rights reserved.</p>
+        <div class="footer-links">
+            <a href="/pages/about.html">About</a>
+            <span class="divider">|</span>
+            <a href="/pages/privacy.html">Privacy Policy</a>
+            <span class="divider">|</span>
+            <a href="/pages/terms.html">Terms &amp; Conditions</a>
+            <span class="divider">|</span>
+            <a href="/pages/helpcenter.html">Help Center</a>
+            <span class="divider">|</span>
+            <a href="/pages/support.html">Contact Support</a>
+        </div>
+        <div class="social-links">
+            <a href="https://www.instagram.com/_astroinsight_/" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://www.facebook.com/profile.php?id=61589576716944" target="_blank" rel="noopener">Facebook</a>
+            <a href="https://x.com/_Astro_Insight_" target="_blank" rel="noopener">X</a>
+            <a href="https://www.pinterest.com/astroinsightspace/" target="_blank" rel="noopener">Pinterest</a>
+        </div>
+    </footer>
+
+    <script src="/js/utils.js" defer></script>
+    <script src="/js/canvas.js" defer></script>
+    <script src="/js/ui.js" defer></script>
+</body>
+</html>

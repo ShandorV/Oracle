@@ -10,6 +10,9 @@
 /games.html /pages/games.html 301
 /quiz.html /pages/games.html 301
 /pages/quiz.html /pages/games.html 301
+/planet.html /pages/articles.html 301
+/zodiacs.html /pages/articles.html 301
+/articles/aquarius.html /articles/zodiac/aquarius.html 301
 
 # Legacy root Zodiac guides moved to /articles/zodiac/
 /aries.html /articles/zodiac/aries.html 301
