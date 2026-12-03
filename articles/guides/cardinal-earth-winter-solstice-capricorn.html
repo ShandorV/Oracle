@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google Consent Mode v2 - DEFAULT STATE. -->
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        window.gtag = gtag;
+
+        (function () {
+            var COOKIE_KEY = 'astro_cookie_consent';
+            var isGPCActivated = !!(navigator.globalPrivacyControl || window.globalPrivacyControl);
+            var savedConsent = null;
+            try { savedConsent = localStorage.getItem(COOKIE_KEY); } catch (e) {}
+
+            function getConsentPayload(state) {
+                var isGranted = state === 'granted';
+                var isNecessary = state === 'necessary';
+                return {
+                    'analytics_storage': isGranted ? 'granted' : 'denied',
+                    'ad_storage': isGranted ? 'granted' : 'denied',
+                    'ad_user_data': isGranted ? 'granted' : 'denied',
+                    'ad_personalization': isGranted ? 'granted' : 'denied',
+                    'functionality_storage': (isGranted || isNecessary) ? 'granted' : 'denied',
+                    'personalization_storage': (isGranted || isNecessary) ? 'granted' : 'denied',
+                    'security_storage': 'granted',
+                    'restricted_data_processing': !isGranted
+                };
+            }
+
+            var initialState;
+            if (isGPCActivated) {
+                try { localStorage.setItem(COOKIE_KEY, 'denied'); } catch (e) {}
+                initialState = 'denied';
+            } else if (savedConsent === 'granted' || savedConsent === 'denied' || savedConsent === 'necessary') {
+                initialState = savedConsent;
+            } else {
+                initialState = 'denied';
+            }
+            gtag('consent', 'default', getConsentPayload(initialState));
+
+            window.__astroConsent = {
+                COOKIE_KEY: COOKIE_KEY,
+                isGPCActivated: isGPCActivated,
+                savedConsent: savedConsent,
+                getConsentPayload: getConsentPayload
+            };
+        })();
+    </script>
+    <title>Cardinal Earth &amp; Winter Solstice 2026: Capricorn Guide | Astro Insight</title>
+    <meta name="description" content="Explore Capricorn’s Cardinal Earth energy, Winter Solstice 2026, Saturn rulership, core personality traits, and shadow patterns in this grounded guide.">
+    <link rel="canonical" href="https://astroinsight.space/articles/guides/cardinal-earth-winter-solstice-capricorn.html">
+
+    <!-- Open Graph for Social Sharing -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://astroinsight.space/articles/guides/cardinal-earth-winter-solstice-capricorn.html">
+    <meta property="og:title" content="Cardinal Earth Sign Energy &amp; Winter Solstice 2026: A Grounded Guide to Capricorn">
+    <meta property="og:description" content="Explore Capricorn’s Cardinal Earth energy, Winter Solstice 2026, Saturn rulership, core personality traits, and shadow patterns in this grounded guide.">
+    <meta property="og:image" content="https://astroinsight.space/image/cardinal-earth-winter-solstice-capricorn.webp">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Cardinal Earth Sign Energy &amp; Winter Solstice 2026 | Astro Insight">
+    <meta name="twitter:description" content="Explore Capricorn’s Cardinal Earth energy, Winter Solstice 2026, Saturn rulership, personality traits, and shadow patterns.">
+    <meta name="twitter:image" content="https://astroinsight.space/image/cardinal-earth-winter-solstice-capricorn.webp">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Cardinal Earth Sign Energy & Winter Solstice 2026: A Grounded Guide to Capricorn",
+  "description": "Explore Capricorn\u2019s Cardinal Earth energy, Winter Solstice 2026, Saturn rulership, core personality traits, and shadow patterns in this grounded guide.",
+  "image": "https://astroinsight.space/image/cardinal-earth-winter-solstice-capricorn.webp",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://astroinsight.space/articles/guides/cardinal-earth-winter-solstice-capricorn.html"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "Astro Insight",
+    "url": "https://astroinsight.space/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Astro Insight",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://astroinsight.space/icon/icon-192.png"
+    }
+  },
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03"
+}
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://astroinsight.space/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cosmic Guides",
+          "item": "https://astroinsight.space/pages/articles.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Cardinal Earth Sign Energy & Winter Solstice 2026",
+          "item": "https://astroinsight.space/articles/guides/cardinal-earth-winter-solstice-capricorn.html"
+        }
+      ]
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does cardinal air sign mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A cardinal air sign refers to Libra—the only zodiac sign combining Cardinal modality (initiating, season-starting momentum) with the Air element (ideas, communication, social balance, and perspective). While Cardinal Earth (Capricorn) initiates through structure and practical planning, a cardinal air sign initiates through conversation, fairness, aesthetic vision, and building bridges."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does cardinal water sign mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A cardinal water sign refers to Cancer—Capricorn’s direct opposite on the zodiac wheel, combining Cardinal initiating energy with the Water element (emotion, intuition, memory, and protective care). Where Cardinal Earth leads with outward structure and long-term strategy, a cardinal water sign leads with emotional instinct, loyalty, and creating a safe inner home."
+          }
+        }
+      ]
+    }
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/style.css?v=20261202b">
+    <!-- === ASTRO INSIGHT FAVICON & APP SET === -->
+    <link rel="icon" type="image/x-icon" href="../../icon/logo.ico">
+    <link rel="icon" type="image/png" sizes="192x192" href="../../icon/icon-192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../icon/apple-touch-icon.png">
+    <meta name="theme-color" content="#0f172a">
+</head>
+<body>
+
+    <canvas id="starlight-canvas"></canvas>
+
+    <nav class="navbar">
+        <a href="/" class="nav-logo-link" style="text-decoration: none; color: inherit; display: inline-flex;">
+            <div class="nav-logo">
+                <div class="logo-svg-container" id="site-logo-container"></div>
+                <span class="nav-title">Astro Insight</span>
+            </div>
+        </a>
+
+        <div class="nav-links" id="desktopNav">
+            <a href="/">Home</a>
+            <a href="../../pages/games.html">Astro Games</a>
+            <a href="../../pages/articles.html">Articles</a>
+        </div>
+
+        <div class="hamburger" onclick="toggleMobileMenu()">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <span class="close-menu" onclick="toggleMobileMenu()">&times;</span>
+
+        <a href="/" onclick="toggleMobileMenu()">Home</a>
+        <a href="../../pages/games.html" onclick="toggleMobileMenu()">Astro Games</a>
+        <a href="../../pages/articles.html" onclick="toggleMobileMenu()">Articles</a>
+    </div>
+
+    <div class="privacy-container" style="max-width: 850px;">
+        <div class="privacy-header">
+            <span style="color: var(--glow-color); text-transform: uppercase; letter-spacing: 2px; font-size: 0.85rem; font-family: sans-serif;">Cosmic Guides</span>
+            <h1 style="margin-top: 10px; font-size: 2.5rem; line-height: 1.2;">Cardinal Earth Sign Energy &amp; Winter Solstice 2026: A Grounded Guide to Capricorn</h1>
+            <p class="last-updated">Published December 3, 2026 &bull; 5 min read</p>
+        </div>
+        <figure class="article-hero-figure">
+            <img src="../../image/cardinal-earth-winter-solstice-capricorn.webp" alt="Mythical Sea-Goat ascending an astral ocean under winter stars representing Capricorn Cardinal Earth energy and Winter Solstice 2026" width="1376" height="768" loading="eager">
+        </figure>
+
+        <div class="privacy-intro-summary">
+            <p style="margin: 0; font-style: italic; color: var(--text-main); font-size: 1.1rem; line-height: 1.7;">
+                "Behind the memes about spreadsheets and dry sarcasm sits the zodiac’s Cardinal Earth sign—anchored by the winter solstice and governed by Saturn rulership."
+            </p>
+        </div>
+
+        <div class="privacy-section">
+            <p>Every December, right when everyone else is exhausted from holiday small talk and ready to hibernate until spring, Capricorn steps onto the stage with a fresh calendar, a sharp pencil, and a quiet plan for the next five years. In pop astrology, Capricorn usually gets cast as the zodiac’s resident workaholic—the person answering emails on a Sunday afternoon while wearing a neutral-toned sweater and silently judging your budget.</p>
+            <p>Like most internet stereotypes, that caricature captures the surface posture while missing the actual engine underneath. To keep both feet on the ground, astrology is not a strict science, and we will never pretend that a birthday in late December or January forces anyone into a corner office or replaces personal choice. What zodiac archetypes actually offer is a structured symbolic mirror—showing how different people handle responsibility, ambition, trust, and time.</p>
+            <p>Behind the memes about spreadsheets and dry sarcasm sits the zodiac’s <strong>cardinal earth sign</strong>, anchored by the <strong>winter solstice</strong> and governed by <strong>Saturn rulership</strong>. Understanding how those pieces fit together explains why Capricorn energy feels so steady when everything else is spinning—and why its greatest strengths so easily turn into heavy armor when pushed too far.</p>
+        </div>
+
+        <div class="privacy-section">
+            <h2>Capricorn Dates, Symbol, and Ruling Planet</h2>
+            <p>Before looking at psychology, it helps to ground the basic mechanics of the sign. If you are checking <strong>capricorn dates, symbol, ruling planet</strong>, and elemental wiring, Capricorn sits tenth on the zodiac wheel and marks the formal opening of winter in the Northern Hemisphere.</p>
+            <div style="overflow-x: auto; margin: 20px 0;">
+                <table class="zodiac-table" style="width: 100%; border-collapse: collapse; text-align: left;">
+                    <thead>
+                        <tr style="border-bottom: 2px solid var(--glow-color);">
+                            <th style="padding: 12px; color: var(--glow-color);"><strong>Category</strong></th>
+                            <th style="padding: 12px; color: var(--glow-color);"><strong>Capricorn Core Profile</strong></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 10px;"><strong>Dates</strong></td><td style="padding: 10px;">December 22 – January 19 (starts at the winter solstice)</td></tr>
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 10px;"><strong>Symbol</strong></td><td style="padding: 10px;">The Sea-Goat</td></tr>
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 10px;"><strong>Element</strong></td><td style="padding: 10px;">Earth</td></tr>
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 10px;"><strong>Modality</strong></td><td style="padding: 10px;">Cardinal</td></tr>
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 10px;"><strong>Ruling Planet</strong></td><td style="padding: 10px;">Saturn</td></tr>
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 10px;"><strong>Opposite Sign</strong></td><td style="padding: 10px;">Cancer</td></tr>
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 10px;"><strong>Core Words</strong></td><td style="padding: 10px;">discipline, structure, endurance, realism, ambition, integrity</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>The Sea-Goat is one of the most misunderstood symbols in astrology. Unlike a standard mountain goat, the traditional glyph depicts a creature with the upper body of a sure-footed climber and the tail of a fish—symbolizing an instinct that can navigate deep emotional waters while still scaling steep, practical terrain. Under <strong>Saturn rulership</strong>, Capricorn treats time, boundaries, and earned mastery not as punishments, but as the tools required to build something that actually lasts.</p>
+        </div>
+
+        <div class="privacy-section">
+            <h2>The Cardinal Earth Sign: How Capricorn Initiates</h2>
+            <p>In astrology, modality describes how a sign engages with momentum, and element describes the material it works with. As the zodiac’s only <strong>cardinal earth sign</strong>, Capricorn combines the initiating spark of Cardinal energy with the tangible, pragmatic focus of Earth.</p>
+            <p>People often assume Cardinal signs are loud and impulsive because Aries shares the same modality. Yet Cardinal simply means <em>initiating</em>—starting a season, setting direction, and taking responsibility for getting things moving. Where Cardinal Fire kicks open the door to see what happens next, Cardinal Earth draws the blueprint, checks the load-bearing walls, and starts laying bricks before anyone else has finished debating the weather.</p>
+            <p>That combination explains why Capricorn rarely wastes energy on performative noise. They prefer quiet leverage over flashy promises, measuring progress by what actually holds weight in the real world rather than how impressive an idea sounds in a group chat.</p>
+        </div>
+
+        <div class="privacy-section">
+            <h2>Winter Solstice 2026: The Cosmic Reset Point</h2>
+            <p>Astrologically, Capricorn season begins at the exact moment of the <strong>winter solstice</strong>—the shortest day and longest night of the year in the Northern Hemisphere, when the Sun reaches its southernmost point in the sky before gradually beginning its climb back toward longer days. For <strong>winter solstice 2026</strong>, that solar ingress lands on <strong>December 21, 2026</strong>, officially ushering in Capricorn season.</p>
+            <p>Symbolically, the <strong>winter solstice</strong> has always represented a quiet turning point rather than a loud celebration. In the deepest dark of the calendar year, nothing is blooming on the surface, yet the light quietly begins returning minute by minute.</p>
+            <p>That rhythm mirrors Capricorn’s natural temperament. Capricorn does not need instant applause or mid-summer fireworks to stay committed; it is built for long winters, steady preparation, and playing the long game when everyone else loses patience. During the weeks following <strong>winter solstice 2026</strong>, collective energy naturally shifts away from Sagittarius’ scattered enthusiasm toward practical editing—asking what actually deserves your time, money, and focus in the year ahead.</p>
+        </div>
+
+        <div class="privacy-section">
+            <h2>Capricorn Personality Traits: Dry Wit, Realism, and Quiet Loyalty</h2>
+            <p>When you spend real time around <strong>capricorn personality traits</strong>, the first thing you notice is usually not corporate ambition—it is their dry, deadpan sense of humor. Because Capricorn sees reality without sugarcoating it, they tend to spot absurdity immediately and deliver observations with a straight face that catches people off guard.</p>
+            <p>At their healthiest, <strong>capricorn strengths</strong> revolve around reliability, composure under pressure, strategic patience, and deep protective loyalty. Capricorn is the friend who does not panic when a travel plan falls apart at midnight; they calmly pull up three backup options, book the room, and crack a joke once everyone is safe. They take their word seriously, meaning when they offer help or commitment, you never have to wonder whether they will follow through.</p>
+            <p>Underneath that composed exterior sits a surprisingly sensitive interior—remember the fish tail of the Sea-Goat. Capricorn simply treats trust like a long-term investment rather than an impulse purchase, opening up slowly once someone proves they are consistent.</p>
+        </div>
+
+        <div class="privacy-section">
+            <h2>Capricorn Personality Traits Female: Beyond the &quot;Boss Lady&quot; Cliché</h2>
+            <p>Search for <strong>capricorn personality traits female</strong> online, and you will immediately run into a wall of clichés about designer blazers, corner offices, and emotionally unreachable ice queens. While many Capricorn women do excel in leadership and independent ventures, reducing them to a career stereotype misses how nuanced their emotional wiring actually is.</p>
+            <p>In everyday life, a Capricorn woman often acts as the unofficial anchor of her family, friend group, or creative circle—the person everyone calls when real life gets complicated because she listens without melodrama and offers grounded advice. She tends to value self-respect, financial and personal autonomy, and partners who meet her as an equal rather than expecting her to carry the entire mental load alone.</p>
+            <p>In relationships, she is rarely swept away by empty flattery or grand speeches that lack follow-through. What wins her trust is consistency: showing up when you say you will, respecting her time, and creating a calm, private space where she does not have to be the strong one twenty-four hours a day.</p>
+        </div>
+
+        <div class="privacy-section">
+            <h2>Capricorn Weaknesses &amp; Shadow Side: When Armor Becomes a Cage</h2>
+            <p>Every zodiac gift curdles into a blind spot when pushed too far, and <strong>capricorn weaknesses shadow side</strong> patterns almost always trace back to over-relying on control and self-sufficiency. Under <strong>Saturn rulership</strong>, Capricorn learns early that life rewards preparation—which can quietly morph into the belief that resting, asking for help, or admitting vulnerability is unsafe.</p>
+            <div style="overflow-x: auto; margin: 20px 0;">
+                <table class="zodiac-table" style="width: 100%; border-collapse: collapse; text-align: left;">
+                    <thead>
+                        <tr style="border-bottom: 2px solid var(--glow-color);">
+                            <th style="padding: 12px; color: var(--glow-color);"><strong>Core Capricorn Strength</strong></th>
+                            <th style="padding: 12px; color: var(--glow-color);"><strong>Shadow Side When Overextended</strong></th>
+                            <th style="padding: 12px; color: var(--glow-color);"><strong>What Balance Looks Like</strong></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 10px;"><strong>Discipline &amp; Work Ethic</strong></td><td style="padding: 10px;">Workaholism; tying personal self-worth strictly to productivity</td><td style="padding: 10px;">Treating rest and joy as essential maintenance, not wasted time</td></tr>
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 10px;"><strong>Emotional Composure</strong></td><td style="padding: 10px;">Emotional rationing; appearing cold or unreachable to close partners</td><td style="padding: 10px;">Naming feelings plainly instead of waiting until pressure builds up</td></tr>
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 10px;"><strong>Realistic Standards</strong></td><td style="padding: 10px;">Cynicism, pessimism, or harsh self-criticism over minor mistakes</td><td style="padding: 10px;">Holding high standards while leaving room for human imperfection</td></tr>
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 10px;"><strong>Protective Responsibility</strong></td><td style="padding: 10px;">Over-controlling outcomes or carrying burdens nobody asked them to hold</td><td style="padding: 10px;">Letting other adults handle their own consequences</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>When stressed, Capricorn can turn into its own harshest critic—keeping an invisible ledger of every goal not yet reached while brushing past achievements everyone else admires. Learning to put down the clipboard and enjoy the life they worked so hard to build is Capricorn’s lifelong art.</p>
+        </div>
+
+        <div class="privacy-section">
+            <h2>Frequently Asked Questions</h2>
+            <p><strong>What does cardinal air sign mean?</strong></p>
+            <p>A <strong>cardinal air sign</strong> refers to <strong>Libra</strong>—the only zodiac sign combining Cardinal modality (initiating, season-starting momentum) with the Air element (ideas, communication, social balance, and perspective). While Cardinal Earth (Capricorn) initiates through structure and practical planning, a cardinal air sign initiates through conversation, fairness, aesthetic vision, and building bridges between people.</p>
+            <p><strong>What does cardinal water sign mean?</strong></p>
+            <p>A <strong>cardinal water sign</strong> refers to <strong>Cancer</strong>—Capricorn’s direct opposite on the zodiac wheel, combining Cardinal initiating energy with the Water element (emotion, intuition, memory, and protective care). Where Cardinal Earth leads with outward structure and long-term strategy, a cardinal water sign leads with emotional instinct, loyalty, and creating a safe inner home for the people it loves.</p>
+        </div>
+
+        <div class="privacy-section">
+            <h2>Building Something That Lasts</h2>
+            <p>Capricorn energy does not promise effortless shortcuts, nor does it excuse hiding behind busyness to avoid emotional closeness. What it offers is a grounded reminder that steady effort, honest boundaries, and patience outlast almost every burst of temporary hype.</p>
+            <p>That is the entire philosophy behind Astro Insight: explaining symbolic systems in a simple, clear, and human way, without pretending they are something they are not. If you want to see where Capricorn sits in your own birth chart—or explore how <strong>winter solstice 2026</strong> and current Saturn cycles interact with your placements—you can examine your layout through <strong>Celestial Readings</strong>, test your relational dynamics inside the <strong>Cosmic Resonance Engine</strong>, and record your long-term goals inside your <strong>Personal Grimoire</strong> on Astro Insight.</p>
+        </div>
+
+        <div class="privacy-section static-related-guides">
+            <h2>Continue Exploring the Cosmos</h2>
+            <div class="directory-pills" style="margin-top: 14px;">
+                <a class="directory-pill" href="../zodiac/capricorn.html">Capricorn Sign Guide</a>
+                <a class="directory-pill" href="../planets/saturn.html">Saturn in Astrology</a>
+                <a class="directory-pill" href="../elements/earth.html">The Earth Element</a>
+                <a class="directory-pill" href="saturn-return.html">Saturn Return Survival Guide</a>
+                <a class="directory-pill" href="cardinal-water-fourth-house-cancer.html">Cancer &amp; Fourth House Home</a>
+                <a class="directory-pill" href="sister-signs-astrology.html">Why Sister Signs Attract</a>
+            </div>
+        </div>
+
+        <hr class="hr-divider">
+
+        <div style="text-align: center; margin-top: 30px;">
+            <a href="../../pages/articles.html" class="glow-btn outline" style="text-decoration: none; display: inline-block;">&larr; Back to All Articles</a>
+        </div>
+    </div>
+
+    <!-- Related Articles Section -->
+    <section class="related-articles-section">
+        <h3 class="related-title">Explore More Cosmic Insights</h3>
+
+        <div class="carousel-wrapper">
+            <button class="carousel-btn left-btn" id="scrollLeftBtn">&#10094;</button>
+
+            <div class="insights-grid" id="relatedArticlesGrid"></div>
+
+            <button class="carousel-btn right-btn" id="scrollRightBtn">&#10095;</button>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Astro Insight. All rights reserved.</p>
+    <p style="font-size: 0.8rem; color: var(--text-muted, #94a3b8); margin: 6px 0 12px; opacity: 0.85;">For entertainment and self-reflection purposes only. Not medical, legal, or financial advice.</p>
+        <div class="footer-links">
+            <a href="../../pages/about.html">About</a>
+            <span class="divider">|</span>
+            <a href="../../pages/privacy.html">Privacy Policy</a>
+            <span class="divider">|</span>
+            <a href="../../pages/terms.html">Terms &amp; Conditions</a>
+            <span class="divider">|</span>
+            <a href="../../pages/helpcenter.html">Help Center</a>
+            <span class="divider">|</span>
+            <a href="../../pages/support.html">Contact Support</a>
+            <span class="divider">|</span>
+            <a href="#" onclick="if(window.showCookieBanner) window.showCookieBanner(); return false;">Cookie Settings</a>
+        </div>
+
+        <div class="social-links">
+            <a href="https://www.instagram.com/_astroinsight_/" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://www.facebook.com/profile.php?id=61589576716944" target="_blank" rel="noopener">Facebook</a>
+            <a href="https://x.com/_Astro_Insight_" target="_blank" rel="noopener">X</a>
+            <a href="https://www.pinterest.com/astroinsightspace/" target="_blank" rel="noopener">Pinterest</a>
+        </div>
+    </footer>
+
+    <script src="../../js/utils.js" defer></script>
+    <script src="../../js/canvas.js" defer></script>
+    <script src="../../js/ui.js" defer></script>
+    <script src="../../js/widgets.js" defer></script>
+    <script src="../../js/cookie-consent.js"></script>
+</body>
+</html>

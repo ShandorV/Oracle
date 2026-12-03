@@ -538,7 +538,10 @@ document.addEventListener("DOMContentLoaded", () => {
         { slug: "temperance-and-the-archer.html", title: "Temperance & the Archer in Tarot", badge: "Guide", type: "img", src: "temperance-and-the-archer.webp", desc: "How Major Arcana Temperance reflects Sagittarius energy in Tarot." },
         { slug: "sagittarius-season-guide.html", title: "Sagittarius Season Guide", badge: "Guide", type: "img", src: "sagittarius-season-guide.webp", desc: "Dates, themes, and grounded meaning of Sagittarius season." },
         { slug: "how-to-use-sagittarius-season.html", title: "How to Use Sagittarius Season", badge: "Guide", type: "img", src: "how-to-use-sagittarius-season.webp", desc: "5 practical ways to channel Sagittarius season before the New Year." },
-        { slug: "sagittarius-personality-decoded.html", title: "Sagittarius Personality Decoded", badge: "Guide", type: "img", src: "sagittarius-personality-decoded.webp", desc: "Inside Sagittarius psychology: truth-telling, humor, and shadow traps." }
+        { slug: "sagittarius-personality-decoded.html", title: "Sagittarius Personality Decoded", badge: "Guide", type: "img", src: "sagittarius-personality-decoded.webp", desc: "Inside Sagittarius psychology: truth-telling, humor, and shadow traps." },
+        { slug: "mutable-fire-ninth-house-sagittarius.html", title: "Mutable Fire & Ninth House Philosophy", badge: "Guide", type: "img", src: "mutable-fire-ninth-house-sagittarius.webp", desc: "A practical guide to Sagittarius season, rising sign houses, and lunar intentions." },
+        { slug: "cardinal-water-fourth-house-cancer.html", title: "Cardinal Water & Fourth House Home", badge: "Guide", type: "img", src: "cardinal-water-fourth-house-cancer.webp", desc: "Cancer’s Moon rulership, Fourth House roots, and grounded lunar rituals." },
+        { slug: "cardinal-earth-winter-solstice-capricorn.html", title: "Cardinal Earth & Winter Solstice 2026", badge: "Guide", type: "img", src: "cardinal-earth-winter-solstice-capricorn.webp", desc: "Capricorn’s Saturn rulership, Winter Solstice 2026 reset, and core traits." }
     ];
 
     const currentPath = window.location.pathname.split("/").pop() || "index.html";
@@ -565,7 +568,8 @@ document.addEventListener("DOMContentLoaded", () => {
         const guides = [
             "big-three.html", "astrological-houses.html", "retrograde-planets.html", "saturn-return.html", "lunar-nodes.html", "tarot-spreads.html",
             "venus-mars-chemistry.html", "synastry-vs-composite-charts.html", "zodiac-dating-flags.html", "karmic-relationships.html", "sister-signs-astrology.html",
-            "sagittarius-compatibility.html", "temperance-and-the-archer.html", "sagittarius-season-guide.html", "how-to-use-sagittarius-season.html", "sagittarius-personality-decoded.html"
+            "sagittarius-compatibility.html", "temperance-and-the-archer.html", "sagittarius-season-guide.html", "how-to-use-sagittarius-season.html", "sagittarius-personality-decoded.html",
+            "mutable-fire-ninth-house-sagittarius.html", "cardinal-water-fourth-house-cancer.html", "cardinal-earth-winter-solstice-capricorn.html"
         ];
         let folder = "zodiac/";
         if (planets.includes(slug)) folder = "planets/";
