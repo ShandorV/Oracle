@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://astroinsight.space/</loc><lastmod>2026-12-03</lastmod><priority>1.0</priority></url>
-  <url><loc>https://astroinsight.space/pages/articles.html</loc><lastmod>2026-12-03</lastmod><priority>0.9</priority></url>
+  <url><loc>https://astroinsight.space/</loc><lastmod>2026-12-06</lastmod><priority>1.0</priority></url>
+  <url><loc>https://astroinsight.space/pages/articles.html</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
   <url><loc>https://astroinsight.space/pages/games.html</loc><lastmod>2026-12-03</lastmod><priority>0.9</priority></url>
   <url><loc>https://astroinsight.space/pages/intro-astrology-guide.html</loc><lastmod>2026-12-01</lastmod><priority>0.8</priority></url>
   <url><loc>https://astroinsight.space/pages/about.html</loc><lastmod>2026-12-01</lastmod><priority>0.7</priority></url>
@@ -58,4 +58,8 @@
   <url><loc>https://astroinsight.space/articles/guides/mutable-fire-ninth-house-sagittarius.html</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
   <url><loc>https://astroinsight.space/articles/guides/cardinal-water-fourth-house-cancer.html</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
   <url><loc>https://astroinsight.space/articles/guides/cardinal-earth-winter-solstice-capricorn.html</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
+  <url><loc>https://astroinsight.space/articles/guides/eclipse-season-explained.html</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
+  <url><loc>https://astroinsight.space/articles/guides/mercury-retrograde-survival-guide.html</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
+  <url><loc>https://astroinsight.space/articles/guides/saturn-return-coming-of-age.html</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
+  <url><loc>https://astroinsight.space/articles/guides/venus-retrograde-guide.html</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
 </urlset>

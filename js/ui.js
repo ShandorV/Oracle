@@ -541,7 +541,11 @@ document.addEventListener("DOMContentLoaded", () => {
         { slug: "sagittarius-personality-decoded.html", title: "Sagittarius Personality Decoded", badge: "Guide", type: "img", src: "sagittarius-personality-decoded.webp", desc: "Inside Sagittarius psychology: truth-telling, humor, and shadow traps." },
         { slug: "mutable-fire-ninth-house-sagittarius.html", title: "Mutable Fire & Ninth House Philosophy", badge: "Guide", type: "img", src: "mutable-fire-ninth-house-sagittarius.webp", desc: "A practical guide to Sagittarius season, rising sign houses, and lunar intentions." },
         { slug: "cardinal-water-fourth-house-cancer.html", title: "Cardinal Water & Fourth House Home", badge: "Guide", type: "img", src: "cardinal-water-fourth-house-cancer.webp", desc: "Cancer’s Moon rulership, Fourth House roots, and grounded lunar rituals." },
-        { slug: "cardinal-earth-winter-solstice-capricorn.html", title: "Cardinal Earth & Winter Solstice 2026", badge: "Guide", type: "img", src: "cardinal-earth-winter-solstice-capricorn.webp", desc: "Capricorn’s Saturn rulership, Winter Solstice 2026 reset, and core traits." }
+        { slug: "cardinal-earth-winter-solstice-capricorn.html", title: "Cardinal Earth & Winter Solstice 2026", badge: "Guide", type: "img", src: "cardinal-earth-winter-solstice-capricorn.webp", desc: "Capricorn’s Saturn rulership, Winter Solstice 2026 reset, and core traits." },
+        { slug: "eclipse-season-explained.html", title: "Eclipse Season Explained", badge: "Guide", type: "img", src: "eclipse-season-explained.webp", desc: "Why solar and lunar eclipses arrive in pairs and feel like plot twists." },
+        { slug: "mercury-retrograde-survival-guide.html", title: "Mercury Retrograde Survival Protocol", badge: "Guide", type: "img", src: "mercury-retrograde-survival-guide.webp", desc: "Mythbusting Mercury retrograde with practical dos, don’ts, and hidden opportunities." },
+        { slug: "saturn-return-coming-of-age.html", title: "Saturn Return: Ages 27–30 & 56–60", badge: "Guide", type: "img", src: "saturn-return-coming-of-age.webp", desc: "Navigating your first, second, and third Saturn returns with clarity." },
+        { slug: "venus-retrograde-guide.html", title: "Venus Retrograde Guide", badge: "Guide", type: "img", src: "venus-retrograde-guide.webp", desc: "Why old lovers, forgotten dreams, and self-worth resurface for review." }
     ];
 
     const currentPath = window.location.pathname.split("/").pop() || "index.html";
@@ -569,7 +573,8 @@ document.addEventListener("DOMContentLoaded", () => {
             "big-three.html", "astrological-houses.html", "retrograde-planets.html", "saturn-return.html", "lunar-nodes.html", "tarot-spreads.html",
             "venus-mars-chemistry.html", "synastry-vs-composite-charts.html", "zodiac-dating-flags.html", "karmic-relationships.html", "sister-signs-astrology.html",
             "sagittarius-compatibility.html", "temperance-and-the-archer.html", "sagittarius-season-guide.html", "how-to-use-sagittarius-season.html", "sagittarius-personality-decoded.html",
-            "mutable-fire-ninth-house-sagittarius.html", "cardinal-water-fourth-house-cancer.html", "cardinal-earth-winter-solstice-capricorn.html"
+            "mutable-fire-ninth-house-sagittarius.html", "cardinal-water-fourth-house-cancer.html", "cardinal-earth-winter-solstice-capricorn.html",
+            "eclipse-season-explained.html", "mercury-retrograde-survival-guide.html", "saturn-return-coming-of-age.html", "venus-retrograde-guide.html"
         ];
         let folder = "zodiac/";
         if (planets.includes(slug)) folder = "planets/";
