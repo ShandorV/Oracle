@@ -545,7 +545,8 @@ document.addEventListener("DOMContentLoaded", () => {
         { slug: "eclipse-season-explained.html", title: "Eclipse Season Explained", badge: "Guide", type: "img", src: "eclipse-season-explained.webp", desc: "Why solar and lunar eclipses arrive in pairs and feel like plot twists." },
         { slug: "mercury-retrograde-survival-guide.html", title: "Mercury Retrograde Survival Protocol", badge: "Guide", type: "img", src: "mercury-retrograde-survival-guide.webp", desc: "Mythbusting Mercury retrograde with practical dos, don’ts, and hidden opportunities." },
         { slug: "saturn-return-coming-of-age.html", title: "Saturn Return: Ages 27–30 & 56–60", badge: "Guide", type: "img", src: "saturn-return-coming-of-age.webp", desc: "Navigating your first, second, and third Saturn returns with clarity." },
-        { slug: "venus-retrograde-guide.html", title: "Venus Retrograde Guide", badge: "Guide", type: "img", src: "venus-retrograde-guide.webp", desc: "Why old lovers, forgotten dreams, and self-worth resurface for review." }
+        { slug: "venus-retrograde-guide.html", title: "Venus Retrograde Guide", badge: "Guide", type: "img", src: "venus-retrograde-guide.webp", desc: "Why old lovers, forgotten dreams, and self-worth resurface for review." },
+        { slug: "new-moon-vs-full-moon-rituals.html", title: "New Moon vs. Full Moon Rituals", badge: "Guide", type: "img", src: "new-moon-vs-full-moon-rituals.webp", desc: "Grounded lunar practices for setting intentions, auditing progress, and release." }
     ];
 
     const currentPath = window.location.pathname.split("/").pop() || "index.html";
@@ -574,7 +575,8 @@ document.addEventListener("DOMContentLoaded", () => {
             "venus-mars-chemistry.html", "synastry-vs-composite-charts.html", "zodiac-dating-flags.html", "karmic-relationships.html", "sister-signs-astrology.html",
             "sagittarius-compatibility.html", "temperance-and-the-archer.html", "sagittarius-season-guide.html", "how-to-use-sagittarius-season.html", "sagittarius-personality-decoded.html",
             "mutable-fire-ninth-house-sagittarius.html", "cardinal-water-fourth-house-cancer.html", "cardinal-earth-winter-solstice-capricorn.html",
-            "eclipse-season-explained.html", "mercury-retrograde-survival-guide.html", "saturn-return-coming-of-age.html", "venus-retrograde-guide.html"
+            "eclipse-season-explained.html", "mercury-retrograde-survival-guide.html", "saturn-return-coming-of-age.html", "venus-retrograde-guide.html",
+            "new-moon-vs-full-moon-rituals.html"
         ];
         let folder = "zodiac/";
         if (planets.includes(slug)) folder = "planets/";
