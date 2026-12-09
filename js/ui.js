@@ -546,7 +546,12 @@ document.addEventListener("DOMContentLoaded", () => {
         { slug: "mercury-retrograde-survival-guide.html", title: "Mercury Retrograde Survival Protocol", badge: "Guide", type: "img", src: "mercury-retrograde-survival-guide.webp", desc: "Mythbusting Mercury retrograde with practical dos, don’ts, and hidden opportunities." },
         { slug: "saturn-return-coming-of-age.html", title: "Saturn Return: Ages 27–30 & 56–60", badge: "Guide", type: "img", src: "saturn-return-coming-of-age.webp", desc: "Navigating your first, second, and third Saturn returns with clarity." },
         { slug: "venus-retrograde-guide.html", title: "Venus Retrograde Guide", badge: "Guide", type: "img", src: "venus-retrograde-guide.webp", desc: "Why old lovers, forgotten dreams, and self-worth resurface for review." },
-        { slug: "new-moon-vs-full-moon-rituals.html", title: "New Moon vs. Full Moon Rituals", badge: "Guide", type: "img", src: "new-moon-vs-full-moon-rituals.webp", desc: "Grounded lunar practices for setting intentions, auditing progress, and release." }
+        { slug: "new-moon-vs-full-moon-rituals.html", title: "New Moon vs. Full Moon Rituals", badge: "Guide", type: "img", src: "new-moon-vs-full-moon-rituals.webp", desc: "Grounded lunar practices for setting intentions, auditing progress, and release." },
+        { slug: "how-tarot-actually-works.html", title: "How Tarot Actually Works", badge: "Guide", type: "img", src: "how-tarot-actually-works.webp", desc: "Major and Minor Arcana, the four suits, and grounded reflection without clichés." },
+        { slug: "how-to-keep-a-modern-grimoire.html", title: "How to Keep a Modern Grimoire", badge: "Guide", type: "img", src: "how-to-keep-a-modern-grimoire.webp", desc: "Journaling transits, Tarot pulls, and personal patterns without the fluff." },
+        { slug: "name-numerology-explained.html", title: "Name Numerology Explained", badge: "Guide", type: "img", src: "name-numerology-explained.webp", desc: "Pythagorean letters, Expression, Soul Urge, and Personality numbers decoded." },
+        { slug: "scrying-seers-sphere-guide.html", title: "Scrying & The Seer’s Sphere", badge: "Guide", type: "img", src: "scrying-seers-sphere-guide.webp", desc: "What crystal balls and scrying symbolize for stillness and intuitive focus." },
+        { slug: "four-elements-astrology-tarot.html", title: "Four Elements in Astrology & Tarot", badge: "Guide", type: "img", src: "four-elements-astrology-tarot.webp", desc: "Balancing Fire (Wands), Earth (Pentacles), Air (Swords), and Water (Cups)." }
     ];
 
     const currentPath = window.location.pathname.split("/").pop() || "index.html";
@@ -576,7 +581,8 @@ document.addEventListener("DOMContentLoaded", () => {
             "sagittarius-compatibility.html", "temperance-and-the-archer.html", "sagittarius-season-guide.html", "how-to-use-sagittarius-season.html", "sagittarius-personality-decoded.html",
             "mutable-fire-ninth-house-sagittarius.html", "cardinal-water-fourth-house-cancer.html", "cardinal-earth-winter-solstice-capricorn.html",
             "eclipse-season-explained.html", "mercury-retrograde-survival-guide.html", "saturn-return-coming-of-age.html", "venus-retrograde-guide.html",
-            "new-moon-vs-full-moon-rituals.html"
+            "new-moon-vs-full-moon-rituals.html", "how-tarot-actually-works.html", "how-to-keep-a-modern-grimoire.html",
+            "name-numerology-explained.html", "scrying-seers-sphere-guide.html", "four-elements-astrology-tarot.html"
         ];
         let folder = "zodiac/";
         if (planets.includes(slug)) folder = "planets/";

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://astroinsight.space/</loc><lastmod>2026-12-08</lastmod><priority>1.0</priority></url>
-  <url><loc>https://astroinsight.space/pages/articles.html</loc><lastmod>2026-12-08</lastmod><priority>0.9</priority></url>
+  <url><loc>https://astroinsight.space/</loc><lastmod>2026-12-09</lastmod><priority>1.0</priority></url>
+  <url><loc>https://astroinsight.space/pages/articles.html</loc><lastmod>2026-12-09</lastmod><priority>0.9</priority></url>
   <url><loc>https://astroinsight.space/pages/games.html</loc><lastmod>2026-12-03</lastmod><priority>0.9</priority></url>
   <url><loc>https://astroinsight.space/pages/intro-astrology-guide.html</loc><lastmod>2026-12-01</lastmod><priority>0.8</priority></url>
   <url><loc>https://astroinsight.space/pages/about.html</loc><lastmod>2026-12-01</lastmod><priority>0.7</priority></url>
@@ -63,4 +63,9 @@
   <url><loc>https://astroinsight.space/articles/guides/saturn-return-coming-of-age.html</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
   <url><loc>https://astroinsight.space/articles/guides/venus-retrograde-guide.html</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
   <url><loc>https://astroinsight.space/articles/guides/new-moon-vs-full-moon-rituals.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
+  <url><loc>https://astroinsight.space/articles/guides/how-tarot-actually-works.html</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://astroinsight.space/articles/guides/how-to-keep-a-modern-grimoire.html</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://astroinsight.space/articles/guides/name-numerology-explained.html</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://astroinsight.space/articles/guides/scrying-seers-sphere-guide.html</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://astroinsight.space/articles/guides/four-elements-astrology-tarot.html</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
 </urlset>

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google Consent Mode v2 - DEFAULT STATE. -->
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        window.gtag = gtag;
+
+        (function () {
+            var COOKIE_KEY = 'astro_cookie_consent';
+            var isGPCActivated = !!(navigator.globalPrivacyControl || window.globalPrivacyControl);
+            var savedConsent = null;
+            try { savedConsent = localStorage.getItem(COOKIE_KEY); } catch (e) {}
+
+            function getConsentPayload(state) {
+                var isGranted = state === 'granted';
+                var isNecessary = state === 'necessary';
+                return {
+                    'analytics_storage': isGranted ? 'granted' : 'denied',
+                    'ad_storage': isGranted ? 'granted' : 'denied',
+                    'ad_user_data': isGranted ? 'granted' : 'denied',
+                    'ad_personalization': isGranted ? 'granted' : 'denied',
+                    'functionality_storage': (isGranted || isNecessary) ? 'granted' : 'denied',
+                    'personalization_storage': (isGranted || isNecessary) ? 'granted' : 'denied',
+                    'security_storage': 'granted',
+                    'restricted_data_processing': !isGranted
+                };
+            }
+
+            var initialState;
+            if (isGPCActivated) {
+                try { localStorage.setItem(COOKIE_KEY, 'denied'); } catch (e) {}
+                initialState = 'denied';
+            } else if (savedConsent === 'granted' || savedConsent === 'denied' || savedConsent === 'necessary') {
+                initialState = savedConsent;
+            } else {
+                initialState = 'denied';
+            }
+            gtag('consent', 'default', getConsentPayload(initialState));
+
+            window.__astroConsent = {
+                COOKIE_KEY: COOKIE_KEY,
+                isGPCActivated: isGPCActivated,
+                savedConsent: savedConsent,
+                getConsentPayload: getConsentPayload
+            };
+        })();
+    </script>
+    <title>Name Numerology Explained: Letters &amp; Core Numbers | Astro Insight</title>
+    <meta name="description" content="Learn how Pythagorean name numerology works: the 1–9 letter chart, Expression, Soul Urge, and Personality numbers, and birth name vs. nickname.">
+    <link rel="canonical" href="https://astroinsight.space/articles/guides/name-numerology-explained.html">
+
+    <!-- Open Graph for Social Sharing -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://astroinsight.space/articles/guides/name-numerology-explained.html">
+    <meta property="og:title" content="Name Numerology Explained: How Letters, Core Numbers, and Identity Patterns Work">
+    <meta property="og:description" content="Learn how Pythagorean name numerology works: the 1–9 letter chart, Expression, Soul Urge, and Personality numbers, and birth name vs. nickname.">
+    <meta property="og:image" content="https://astroinsight.space/image/name-numerology-explained.webp">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Name Numerology Explained: Letters &amp; Core Numbers | Astro Insight">
+    <meta name="twitter:description" content="Decode your Expression, Soul Urge, and Personality numbers with the Pythagorean letter chart—without superstition.">
+    <meta name="twitter:image" content="https://astroinsight.space/image/name-numerology-explained.webp">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Name Numerology Explained: How Letters, Core Numbers, and Identity Patterns Work",
+  "description": "Learn how Pythagorean name numerology works: the 1\u20139 letter chart, Expression, Soul Urge, and Personality numbers, and birth name vs. nickname.",
+  "image": "https://astroinsight.space/image/name-numerology-explained.webp",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://astroinsight.space/articles/guides/name-numerology-explained.html"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "Astro Insight",
+    "url": "https://astroinsight.space/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Astro Insight",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://astroinsight.space/icon/icon-192.png"
+    }
+  },
+  "datePublished": "2026-12-09",
+  "dateModified": "2026-12-09"
+}
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://astroinsight.space/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cosmic Guides",
+          "item": "https://astroinsight.space/pages/articles.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Name Numerology Explained",
+          "item": "https://astroinsight.space/articles/guides/name-numerology-explained.html"
+        }
+      ]
+    }
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/style.css?v=20261202b">
+    <!-- === ASTRO INSIGHT FAVICON & APP SET === -->
+    <link rel="icon" type="image/x-icon" href="../../icon/logo.ico">
+    <link rel="icon" type="image/png" sizes="192x192" href="../../icon/icon-192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../icon/apple-touch-icon.png">
+    <meta name="theme-color" content="#0f172a">
+</head>
+<body>
+
+    <canvas id="starlight-canvas"></canvas>
+
+    <nav class="navbar">
+        <a href="/" class="nav-logo-link" style="text-decoration: none; color: inherit; display: inline-flex;">
+            <div class="nav-logo">
+                <div class="logo-svg-container" id="site-logo-container"></div>
+                <span class="nav-title">Astro Insight</span>
+            </div>
+        </a>
+
+        <div class="nav-links" id="desktopNav">
+            <a href="/">Home</a>
+            <a href="../../pages/games.html">Astro Games</a>
+            <a href="../../pages/articles.html">Articles</a>
+        </div>
+
+        <div class="hamburger" onclick="toggleMobileMenu()">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <span class="close-menu" onclick="toggleMobileMenu()">&times;</span>
+
+        <a href="/" onclick="toggleMobileMenu()">Home</a>
+        <a href="../../pages/games.html" onclick="toggleMobileMenu()">Astro Games</a>
+        <a href="../../pages/articles.html" onclick="toggleMobileMenu()">Articles</a>
+    </div>
+
+    <div class="privacy-container" style="max-width: 850px;">
+        <div class="privacy-header">
+            <span style="color: var(--glow-color); text-transform: uppercase; letter-spacing: 2px; font-size: 0.85rem; font-family: sans-serif;">Cosmic Guides</span>
+            <h1 style="margin-top: 10px; font-size: 2.5rem; line-height: 1.2;">Name Numerology Explained: How Letters, Core Numbers, and Identity Patterns Work</h1>
+            <p class="last-updated">Published December 9, 2026 &bull; 5 min read</p>
+        </div>
+        <figure class="article-hero-figure">
+            <img src="../../image/name-numerology-explained.webp" alt="Golden geometric digits and alphabet glyphs illustrating Pythagorean name numerology patterns" width="1376" height="768" loading="eager">
+        </figure>
+
+        <div class="privacy-intro-summary">
+            <p style="margin: 0; font-style: italic; color: var(--text-main); font-size: 1.1rem; line-height: 1.7;">
+                "Think of name numerology like a phonetic blueprint of identity—translating letters into single-digit archetypes to reflect your strengths and blind spots."
+            </p>
+        </div>
+
+        <div class="privacy-section">
+            <p>Mention numerology in casual conversation, and most people immediately picture someone refusing to live in an apartment with the number 13 or checking their phone battery percentage like it is an urgent telegram from the universe. Between viral &quot;angel number&quot; posts and centuries-old mystical traditions, numbers easily get tangled up in superstition.</p>
+            <p>To keep both feet on the ground, <strong>name numerology</strong> is not a math proof, and we will never pretend that changing the spelling of your middle name guarantees a promotion or forces strangers to fall in love with you. What numerology actually offers is a structured symbolic system—one that translates letters into single-digit archetypes so you can look at your habits, strengths, and blind spots from a fresh angle.</p>
+            <p>Think of numerology like a phonetic blueprint of identity. Just as a birth chart uses planetary geometry as a mirror for self-reflection, <strong>Name Numerology</strong> uses the letters of your full birth name to map how you express yourself, what drives your choices, and how other people experience your energy before you even finish introducing yourself.</p>
+        </div>
+
+        <div class="privacy-section">
+            <h2>How Name Numerology Works (The Pythagorean Letter Chart)</h2>
+            <p>In modern Western practice—most commonly the <strong>Pythagorean system</strong>—every letter of the English alphabet is assigned a number from <strong>1 to 9</strong>. Rather than treating letters purely as sounds, this framework groups them into repeating nine-step cycles, reducing multi-digit totals down to a single core digit (while keeping <strong>Master Numbers 11, 22, and 33</strong> intact when they appear).</p>
+            <div style="overflow-x: auto; margin: 20px 0;">
+                <table class="zodiac-table" style="width: 100%; border-collapse: collapse; text-align: left;">
+                    <thead>
+                        <tr style="border-bottom: 2px solid var(--glow-color);">
+                            <th style="padding: 12px; color: var(--glow-color);"><strong>Number</strong></th>
+                            <th style="padding: 12px; color: var(--glow-color);"><strong>Letters</strong></th>
+                            <th style="padding: 12px; color: var(--glow-color);"><strong>Core Archetype &amp; Instinct</strong></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 10px;"><strong>1</strong></td><td style="padding: 10px;">A, J, S</td><td style="padding: 10px;">Independence, leadership, pioneering initiative</td></tr>
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 10px;"><strong>2</strong></td><td style="padding: 10px;">B, K, T</td><td style="padding: 10px;">Cooperation, diplomacy, sensitivity, partnership</td></tr>
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 10px;"><strong>3</strong></td><td style="padding: 10px;">C, L, U</td><td style="padding: 10px;">Creative expression, humor, communication, social warmth</td></tr>
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 10px;"><strong>4</strong></td><td style="padding: 10px;">D, M, V</td><td style="padding: 10px;">Structure, discipline, reliability, practical craft</td></tr>
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 10px;"><strong>5</strong></td><td style="padding: 10px;">E, N, W</td><td style="padding: 10px;">Freedom, adaptability, curiosity, restless momentum</td></tr>
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 10px;"><strong>6</strong></td><td style="padding: 10px;">F, O, X</td><td style="padding: 10px;">Responsibility, care, harmony, domestic or community devotion</td></tr>
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 10px;"><strong>7</strong></td><td style="padding: 10px;">G, P, Y</td><td style="padding: 10px;">Analysis, introspection, truth-seeking, quiet wisdom</td></tr>
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 10px;"><strong>8</strong></td><td style="padding: 10px;">H, Q, Z</td><td style="padding: 10px;">Authority, ambition, material mastery, executive focus</td></tr>
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 10px;"><strong>9</strong></td><td style="padding: 10px;">I, R</td><td style="padding: 10px;">Compassion, big-picture vision, idealism, completion</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>Calculating a name number is straightforward: match each letter in your full legal name at birth to its corresponding digit, add them together, and keep adding the digits of the result until you reach a single number from 1 to 9 (or a Master Number). For example, a total of 29 reduces by adding <strong>2 + 9 = 11</strong>, whereas 24 reduces by adding <strong>2 + 4 = 6</strong>.</p>
+        </div>
+
+        <div class="privacy-section">
+            <h2>The Three Core Numbers Inside Your Name</h2>
+            <p>Pop numerology often mashes everything into one generic score, which is like reading only the cover blurb of a novel and skipping the chapters. Traditional name numerology separates your letters into three distinct layers, each highlighting a different facet of personality.</p>
+            <p><strong>The Expression (or Destiny) Number</strong> uses <strong>all the letters</strong>—both vowels and consonants—in your full birth name. It reflects your natural toolkit: the talents you lean on effortlessly, how you work, and the broader direction you tend to build over time.</p>
+            <p><strong>The Soul Urge (or Heart’s Desire) Number</strong> calculates <strong>only the vowels</strong> (A, E, I, O, U, and occasionally Y when it acts as a vowel). Because vowels carry the breath and tone of speech, this number points to your private motivation—what actually satisfies you internally when nobody is applauding.</p>
+            <p><strong>The Personality Number</strong> uses <strong>only the consonants</strong>. Consonants give words their outer shape and boundaries, making this number a snapshot of your first impression—the social armor or vibe people pick up on before they know your inner world.</p>
+        </div>
+
+        <div class="privacy-section">
+            <h2>Birth Name vs. Nickname: Why Both Matter</h2>
+            <p>One of the most common questions beginners ask is whether to calculate their <strong>full birth certificate name</strong> or the <strong>nickname or married name</strong> they actually use every day. In practice, both serve different purposes rather than canceling each other out.</p>
+            <p>Your full birth name acts like your baseline wiring—the foundational themes you started with. A chosen name, nickname, or updated surname acts like a current outfit or daily lens, subtly shifting how you present yourself and what traits get emphasized in the present chapter of your life.</p>
+        </div>
+
+        <div class="privacy-section">
+            <h2>Light and Shadow: Every Number Carries Both</h2>
+            <p>Like zodiac signs and planets, no numerology number is inherently &quot;lucky&quot; or &quot;cursed.&quot; Every digit represents a human strength that works brilliantly when balanced and creates predictable friction when pushed to an extreme.</p>
+            <p>A <strong>1</strong> brings courage and self-direction, yet can slide into stubborn isolation when unwilling to collaborate. A <strong>5</strong> brings wit, adaptability, and fresh perspective, yet can scatter its energy across ten half-finished projects. An <strong>8</strong> builds tangible results and steady leadership, yet can confuse personal self-worth with bank balances or control. Recognizing both sides keeps numerology grounded in real self-awareness rather than flattering horoscopes.</p>
+        </div>
+
+        <div class="privacy-section">
+            <h2>Putting Your Name Numbers Into Perspective</h2>
+            <p>Numbers will never live your life for you, nor do they lock your personality inside a nine-box grid. What they offer is a surprisingly crisp vocabulary for noticing patterns you might otherwise overlook—why certain roles feel effortless while others consistently drain your battery.</p>
+            <p>That is the entire philosophy behind Astro Insight: explaining symbolic systems in a simple, clear, and human way, without pretending they are something they are not. If you want to calculate your Expression, Soul Urge, and Personality numbers without doing manual math on scrap paper, you can run your full name inside <strong>Name Numerology</strong> on Astro Insight, compare those themes with your birth chart in <strong>Celestial Readings</strong>, and save your reflections inside your <strong>Personal Grimoire</strong> as your story unfolds.</p>
+        </div>
+
+        <div class="privacy-section static-related-guides">
+            <h2>Continue Exploring the Cosmos</h2>
+            <div class="directory-pills" style="margin-top: 14px;">
+                <a class="directory-pill" href="big-three.html">The Big Three: Sun, Moon &amp; Rising</a>
+                <a class="directory-pill" href="how-to-keep-a-modern-grimoire.html">How to Keep a Modern Grimoire</a>
+                <a class="directory-pill" href="how-tarot-actually-works.html">How Tarot Actually Works</a>
+                <a class="directory-pill" href="scrying-seers-sphere-guide.html">Scrying &amp; The Seer’s Sphere</a>
+                <a class="directory-pill" href="four-elements-astrology-tarot.html">Four Elements in Astrology &amp; Tarot</a>
+                <a class="directory-pill" href="../../pages/intro-astrology-guide.html">Astrology for Beginners</a>
+            </div>
+        </div>
+
+        <hr class="hr-divider">
+
+        <div style="text-align: center; margin-top: 30px;">
+            <a href="../../pages/articles.html" class="glow-btn outline" style="text-decoration: none; display: inline-block;">&larr; Back to All Articles</a>
+        </div>
+    </div>
+
+    <!-- Related Articles Section -->
+    <section class="related-articles-section">
+        <h3 class="related-title">Explore More Cosmic Insights</h3>
+
+        <div class="carousel-wrapper">
+            <button class="carousel-btn left-btn" id="scrollLeftBtn">&#10094;</button>
+
+            <div class="insights-grid" id="relatedArticlesGrid"></div>
+
+            <button class="carousel-btn right-btn" id="scrollRightBtn">&#10095;</button>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Astro Insight. All rights reserved.</p>
+    <p style="font-size: 0.8rem; color: var(--text-muted, #94a3b8); margin: 6px 0 12px; opacity: 0.85;">For entertainment and self-reflection purposes only. Not medical, legal, or financial advice.</p>
+        <div class="footer-links">
+            <a href="../../pages/about.html">About</a>
+            <span class="divider">|</span>
+            <a href="../../pages/privacy.html">Privacy Policy</a>
+            <span class="divider">|</span>
+            <a href="../../pages/terms.html">Terms &amp; Conditions</a>
+            <span class="divider">|</span>
+            <a href="../../pages/helpcenter.html">Help Center</a>
+            <span class="divider">|</span>
+            <a href="../../pages/support.html">Contact Support</a>
+            <span class="divider">|</span>
+            <a href="#" onclick="if(window.showCookieBanner) window.showCookieBanner(); return false;">Cookie Settings</a>
+        </div>
+
+        <div class="social-links">
+            <a href="https://www.instagram.com/_astroinsight_/" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://www.facebook.com/profile.php?id=61589576716944" target="_blank" rel="noopener">Facebook</a>
+            <a href="https://x.com/_Astro_Insight_" target="_blank" rel="noopener">X</a>
+            <a href="https://www.pinterest.com/astroinsightspace/" target="_blank" rel="noopener">Pinterest</a>
+        </div>
+    </footer>
+
+    <script src="../../js/utils.js" defer></script>
+    <script src="../../js/canvas.js" defer></script>
+    <script src="../../js/ui.js" defer></script>
+    <script src="../../js/widgets.js" defer></script>
+    <script src="../../js/cookie-consent.js"></script>
+</body>
+</html>
