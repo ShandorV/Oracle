@@ -61,13 +61,13 @@ function loadGA4() {
   }
 
   // Запобігаємо повторному завантаженню
-  if (document.querySelector('script[src*="googletagmanager.com/gtag/js"]')) {
+  if (document.querySelector('script[src*="googletagmanager.com/gtm.js"], script[src*="googletagmanager.com/gtag/js"]')) {
     return;
   }
 
   const gaScript = document.createElement('script');
   gaScript.async = true;
-  gaScript.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
+  gaScript.src = `https://www.googletagmanager.com/gtm.js?id=${GA_ID}`;
   document.head.appendChild(gaScript);
 
   gtag('js', new Date());
