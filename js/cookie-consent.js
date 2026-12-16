@@ -3,11 +3,11 @@
  * Domain: astroinsight.space
  * Standards: CCPA 2026 (GPC Supported) & GDPR Compliant
  *
- * ВАЖЛИВО: ініціалізація dataLayer/gtag та встановлення consent-default
- * винесені в inline <script> на самому початку <head> (index.html),
- * щоб жоден тег не міг виконатись раніше, ніж визначено стан згоди.
- * Цей файл лише читає той стан з window.__astroConsent, довантажує
- * GA4 та керує UI банера.
+ * ВАЖЛИВО: ініціалізація dataLayer/gtag, встановлення consent-default
+ * та підключення Google tag (gtag.js) виконуються в <head> кожної сторінки
+ * (Google Consent Mode v2 — Advanced Mode: без згоди cookie не створюються).
+ * Цей файл керує UI банера, надсилає gtag('consent', 'update', ...) та
+ * слугує резервним завантажувачем GA4, якщо на сторінці тег у <head> відсутній.
  */
 
 const GA_ID = 'G-3JWNX7110N';
@@ -107,9 +107,9 @@ window.showCookieBanner = function () {
 };
 
 document.addEventListener('DOMContentLoaded', () => {
-  if (savedConsent === 'granted') {
-    loadGA4();
-  }
+  // Резервне завантаження GA4 (якщо тег у <head> відсутній — Consent Mode v2
+  // гарантує, що без згоди аналітичні cookie не створюються).
+  loadGA4();
 
   if (savedConsent === null && !isGPCActivated) {
     injectBannerHTML();
