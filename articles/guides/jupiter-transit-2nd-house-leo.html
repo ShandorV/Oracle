@@ -51,7 +51,7 @@
     </script>
 
     <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtm.js?id=G-3JWNX7110N"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3JWNX7110N"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
@@ -185,7 +185,7 @@
     <canvas id="starlight-canvas"></canvas>
 
     <nav class="navbar">
-        <a href="/" class="nav-logo-link" style="text-decoration: none; color: inherit; display: inline-flex;">
+        <a href="../../index.html" class="nav-logo-link" style="text-decoration: none; color: inherit; display: inline-flex;">
             <div class="nav-logo">
                 <div class="logo-svg-container" id="site-logo-container"></div>
                 <span class="nav-title">Astro Insight</span>
@@ -193,7 +193,9 @@
         </a>
 
         <div class="nav-links" id="desktopNav">
-            <a href="/">Home</a>
+            <a href="../../horoscopes/index.html">Horoscopes</a>
+            <a href="../../compatibility/index.html">Compatibility</a>
+            <a href="../../pages/calculators.html">Calculators</a>
             <a href="../../pages/games.html">Astro Games</a>
             <a href="../../pages/articles.html">Articles</a>
         </div>
@@ -204,11 +206,18 @@
     </nav>
 
     <div class="mobile-menu" id="mobileMenu">
-        <span class="close-menu" onclick="toggleMobileMenu()">&times;</span>
+        <span class="close-menu" role="button" aria-label="Close menu" tabindex="0" onclick="toggleMobileMenu()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleMobileMenu();}">&times;</span>
 
-        <a href="/" onclick="toggleMobileMenu()">Home</a>
+        <a href="../../horoscopes/index.html" onclick="toggleMobileMenu()">Horoscopes</a>
+        <a href="../../compatibility/index.html" onclick="toggleMobileMenu()">Compatibility</a>
+        <a href="../../pages/calculators.html" onclick="toggleMobileMenu()">Calculators</a>
         <a href="../../pages/games.html" onclick="toggleMobileMenu()">Astro Games</a>
         <a href="../../pages/articles.html" onclick="toggleMobileMenu()">Articles</a>
+
+        <button class="reset-btn" onclick="clearAura(); toggleMobileMenu()"
+            style="margin-top: 15px; font-size: 1.2rem; padding: 10px 20px;">
+            Clear Aura ✦
+        </button>
     </div>
 
     <div class="privacy-container" style="max-width: 850px;">
@@ -230,7 +239,7 @@
         <div class="privacy-section">
             <p>Every twelve years, Jupiter—the planet of expansion, optimism, and opportunity—rolls into your house of earned income, personal assets, and self-worth. During the <strong>Jupiter transit 2nd house Leo</strong> cycle, which runs from <strong>June 30, 2026 to July 26, 2027</strong>, that financial spotlight turns bright, bold, and theatrical. For anyone checking <strong>jupiter in leo 2027 dates</strong>, this roughly thirteen-month window is widely considered one of the most supportive transits for growing your earning power—provided you do not spend every extra dollar before it clears the bank.</p>
             <p>To keep both feet on the ground, astrology is not a lottery ticket, and we will never pretend that a gas giant in Leo magically drops cash through your ceiling. What a <strong>Jupiter transit 2nd house</strong> cycle actually offers is amplified momentum, bigger confidence, and clearer visibility around what your time and talent are worth. If you show up with real work and disciplined pricing, this transit multiplies your reach; if you rely on vibes alone, it mostly multiplies your credit card statement.</p>
-            <p>(Not sure which house Leo occupies in your chart? Confirm your exact Rising sign using our <a href="../../index.html#core" style="color: var(--glow-color);">free birth chart calculator</a> before diving into the timeline.)</p>
+            <p>(Not sure which house Leo occupies in your chart? Confirm your exact Rising sign using our <a href="../../pages/calculators.html" style="color: var(--glow-color);">free birth chart calculator</a> before diving into the timeline.)</p>
         </div>
 
         <div class="privacy-section">
@@ -296,7 +305,7 @@
         <div class="privacy-section">
             <h2>Track Your Personal Money Transit</h2>
             <p>A <strong>Jupiter transit 2nd house Leo</strong> cycle only swings through once every twelve years—making 2026–2027 a rare invitation to rethink what your work is worth and build habits that outlast the transit. That is the entire philosophy behind Astro Insight: explaining symbolic systems in a simple, clear, and human way, without pretending they are something they are not.</p>
-            <p>Confirm your Rising sign and exact 2nd House ruler using our <a href="../../index.html#core" style="color: var(--glow-color);">free astrology calculators</a>, then follow how <strong>Jupiter in Leo 2027</strong> activates your chart day by day inside <a href="../../index.html#core" style="color: var(--glow-color);"><strong>Celestial Readings</strong></a> on Astro Insight.</p>
+            <p>Confirm your Rising sign and exact 2nd House ruler using our <a href="../../pages/calculators.html" style="color: var(--glow-color);">free astrology calculators</a>, then follow how <strong>Jupiter in Leo 2027</strong> activates your chart day by day inside <a href="../../index.html#core" style="color: var(--glow-color);"><strong>Celestial Readings</strong></a> on Astro Insight.</p>
         </div>
 
         <div class="privacy-section static-related-guides">
@@ -311,7 +320,17 @@
             </div>
         </div>
 
-        <hr class="hr-divider">
+        <div class="article-tool-cta">
+            <h3>Calculate Your Personal Cosmic Blueprint</h3>
+            <p>Confirm your Rising sign, 2nd House ruler, Moon &amp; Venus placements, or follow today&rsquo;s active transits for free.</p>
+            <div class="article-tool-cta-buttons">
+                <a href="../../pages/calculators.html" class="glow-btn" style="text-decoration:none;">Free Astrology Calculators ✦</a>
+                <a href="../../index.html#core" class="glow-btn outline" style="text-decoration:none;">Daily Horoscopes →</a>
+                <a href="../../index.html#tarot" class="glow-btn outline" style="text-decoration:none;">Free Tarot Spread 🔮</a>
+            </div>
+        </div>
+
+<hr class="hr-divider">
 
         <div style="text-align: center; margin-top: 30px;">
             <a href="../../pages/articles.html" class="glow-btn outline" style="text-decoration: none; display: inline-block;">&larr; Back to All Articles</a>
@@ -353,6 +372,7 @@
             <a href="https://www.facebook.com/profile.php?id=61589576716944" target="_blank" rel="noopener">Facebook</a>
             <a href="https://x.com/_Astro_Insight_" target="_blank" rel="noopener">X</a>
             <a href="https://www.pinterest.com/astroinsightspace/" target="_blank" rel="noopener">Pinterest</a>
+            <a href="https://www.threads.com/@_astroinsight_" target="_blank" rel="noopener">Threads</a>
         </div>
     </footer>
 

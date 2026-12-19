@@ -67,7 +67,7 @@ function loadGA4() {
 
   const gaScript = document.createElement('script');
   gaScript.async = true;
-  gaScript.src = `https://www.googletagmanager.com/gtm.js?id=${GA_ID}`;
+  gaScript.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
   document.head.appendChild(gaScript);
 
   gtag('js', new Date());
@@ -101,10 +101,24 @@ window.showCookieBanner = function () {
   injectBannerHTML();
   const banner = document.getElementById('cookie-banner');
   if (banner) {
+    banner.style.display = '';
+    banner.removeAttribute('aria-hidden');
     banner.classList.remove('hidden');
     banner.focus();
   }
 };
+
+function hideCookieBanner(banner) {
+  if (!banner) return;
+  if (document.activeElement && banner.contains(document.activeElement)) {
+    document.activeElement.blur();
+  }
+  banner.classList.add('hidden');
+  banner.setAttribute('aria-hidden', 'true');
+  setTimeout(() => {
+    if (banner.classList.contains('hidden')) banner.style.display = 'none';
+  }, 350);
+}
 
 document.addEventListener('DOMContentLoaded', () => {
   // Резервне завантаження GA4 (якщо тег у <head> відсутній — Consent Mode v2
@@ -117,6 +131,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const banner = document.getElementById('cookie-banner');
     setTimeout(() => {
       if (banner) {
+        banner.style.display = '';
+        banner.removeAttribute('aria-hidden');
         banner.classList.remove('hidden');
         banner.focus(); // Доступність: переносимо фокус у модальний банер при появі
       }
@@ -129,15 +145,15 @@ document.addEventListener('DOMContentLoaded', () => {
       safeSetConsentStorage('granted');
       sendConsentUpdate('granted');
       loadGA4();
-      if (banner) banner.classList.add('hidden');
+      hideCookieBanner(banner);
     } else if (e.target.id === 'cookie-reject-btn') {
       safeSetConsentStorage('necessary');
       sendConsentUpdate('necessary');
-      if (banner) banner.classList.add('hidden');
+      hideCookieBanner(banner);
     } else if (e.target.id === 'cookie-reject-all-btn') {
       safeSetConsentStorage('denied');
       sendConsentUpdate('denied');
-      if (banner) banner.classList.add('hidden');
+      hideCookieBanner(banner);
     }
   });
 });

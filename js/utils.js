@@ -2,7 +2,7 @@
 function getRootPrefix() {
     const currentPath = window.location.pathname;
     if (currentPath.includes('/articles/')) return "../../";
-    if (currentPath.includes('/pages/')) return "../";
+    if (currentPath.includes('/pages/') || currentPath.includes('/horoscopes/') || currentPath.includes('/compatibility/')) return "../";
     return "";
 }
 
@@ -343,7 +343,8 @@ function getNyDateParts(date = new Date()) {
         day: map.day,
         hour: map.hour,
         minute: map.minute,
-        second: map.second
+        second: map.second,
+        dateKey: `${map.year}-${String(map.month).padStart(2, '0')}-${String(map.day).padStart(2, '0')}`
     };
 }
 

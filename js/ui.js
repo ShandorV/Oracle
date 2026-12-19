@@ -69,8 +69,8 @@ function initGlobalAuraUI() {
         document.body.appendChild(wrapper);
     }
     
-    const savedSign = safeStorageGet(sessionStorage, 'selectedSign');
-    const savedAura = safeStorageGet(sessionStorage, 'selectedAura');
+    const savedSign = safeStorageGet(localStorage, 'selectedSign') || safeStorageGet(sessionStorage, 'selectedSign');
+    const savedAura = safeStorageGet(localStorage, 'selectedAura') || safeStorageGet(sessionStorage, 'selectedAura');
     
     if (savedSign && savedAura) {
         wrapper.style.display = 'flex'; 
@@ -96,28 +96,176 @@ function initGlobalAuraUI() {
 
 function clearAura() {
     safeStorageRemove(sessionStorage, 'selectedAura');
-    safeStorageRemove(sessionStorage, 'selectedSign'); 
+    safeStorageRemove(sessionStorage, 'selectedSign');
+    safeStorageRemove(localStorage, 'selectedAura');
+    safeStorageRemove(localStorage, 'selectedSign');
     applyAuraColor('#d4af37'); 
     
     const wrapper = document.getElementById('global-aura-wrapper');
-    if (wrapper) wrapper.style.display = 'none'; 
+    if (wrapper) wrapper.style.display = 'none';
+    if (typeof updateCosmicProfilePill === 'function') updateCosmicProfilePill();
+}
+
+function getLiveMoonPhase(date = new Date()) {
+    const synodicMonth = 29.53058867;
+    const knownNewMoon = Date.UTC(2000, 0, 6, 18, 14, 0);
+    const diffDays = (date.getTime() - knownNewMoon) / 86400000;
+    const age = ((diffDays % synodicMonth) + synodicMonth) % synodicMonth;
+    const illumination = Math.round(((1 - Math.cos((2 * Math.PI * age) / synodicMonth)) / 2) * 100);
+    const daysToFull = age <= synodicMonth / 2
+        ? Math.ceil(synodicMonth / 2 - age)
+        : Math.ceil(synodicMonth * 1.5 - age);
+
+    let name = 'New Moon', icon = '🌑';
+    if (age < 1.85 || age >= 27.68) { name = 'New Moon'; icon = '🌑'; }
+    else if (age < 5.54) { name = 'Waxing Crescent'; icon = '🌒'; }
+    else if (age < 9.23) { name = 'First Quarter'; icon = '🌓'; }
+    else if (age < 12.92) { name = 'Waxing Gibbous'; icon = '🌔'; }
+    else if (age < 16.61) { name = 'Full Moon'; icon = '🌕'; }
+    else if (age < 20.30) { name = 'Waning Gibbous'; icon = '🌖'; }
+    else if (age < 23.99) { name = 'Last Quarter'; icon = '🌗'; }
+    else { name = 'Waning Crescent'; icon = '🌘'; }
+    return { name, icon, illumination, daysToFull };
+}
+
+function getCurrentZodiacSeason(date = new Date()) {
+    const m = date.getMonth() + 1;
+    const d = date.getDate();
+    if ((m === 3 && d >= 21) || (m === 4 && d <= 19)) return { sign: 'Aries', glyph: '♈' };
+    if ((m === 4 && d >= 20) || (m === 5 && d <= 20)) return { sign: 'Taurus', glyph: '♉' };
+    if ((m === 5 && d >= 21) || (m === 6 && d <= 20)) return { sign: 'Gemini', glyph: '♊' };
+    if ((m === 6 && d >= 21) || (m === 7 && d <= 22)) return { sign: 'Cancer', glyph: '♋' };
+    if ((m === 7 && d >= 23) || (m === 8 && d <= 22)) return { sign: 'Leo', glyph: '♌' };
+    if ((m === 8 && d >= 23) || (m === 9 && d <= 22)) return { sign: 'Virgo', glyph: '♍' };
+    if ((m === 9 && d >= 23) || (m === 10 && d <= 22)) return { sign: 'Libra', glyph: '♎' };
+    if ((m === 10 && d >= 23) || (m === 11 && d <= 21)) return { sign: 'Scorpio', glyph: '♏' };
+    if ((m === 11 && d >= 22) || (m === 12 && d <= 21)) return { sign: 'Sagittarius', glyph: '♐' };
+    if ((m === 12 && d >= 22) || (m === 1 && d <= 19)) return { sign: 'Capricorn', glyph: '♑' };
+    if ((m === 1 && d >= 20) || (m === 2 && d <= 18)) return { sign: 'Aquarius', glyph: '♒' };
+    return { sign: 'Pisces', glyph: '♓' };
+}
+
+function getRetrogradeStatus(date = new Date()) {
+    const iso = date.toISOString().slice(0, 10);
+    const windows = [
+        { planet: 'Mercury', start: '2026-02-26', end: '2026-03-20' },
+        { planet: 'Mercury', start: '2026-06-29', end: '2026-07-23' },
+        { planet: 'Venus',   start: '2026-10-03', end: '2026-11-14' },
+        { planet: 'Mercury', start: '2026-10-24', end: '2026-11-13' },
+        { planet: 'Mercury', start: '2027-02-09', end: '2027-03-03' },
+        { planet: 'Mercury', start: '2027-06-10', end: '2027-07-04' },
+        { planet: 'Mercury', start: '2027-10-07', end: '2027-10-28' }
+    ];
+    const active = windows.filter(w => iso >= w.start && iso <= w.end);
+    if (active.length > 0) {
+        return { active: true, label: active.map(w => `${w.planet} Rx`).join(' & ') };
+    }
+    return { active: false, label: 'Mercury & Venus Direct' };
+}
+
+function updateVisitStreak() {
+    const today = typeof getNyDateParts === 'function' ? getNyDateParts().dateKey : new Date().toISOString().slice(0, 10);
+    const data = safeJsonParse(safeStorageGet(localStorage, 'astro_visit_streak'), { lastDate: null, streak: 0 });
+    if (data.lastDate !== today) {
+        let nextStreak = 1;
+        if (data.lastDate) {
+            const diff = Math.round((new Date(today) - new Date(data.lastDate)) / 86400000);
+            if (diff === 1) nextStreak = (data.streak || 0) + 1;
+        }
+        data.lastDate = today;
+        data.streak = nextStreak;
+        safeStorageSet(localStorage, 'astro_visit_streak', JSON.stringify(data));
+    }
+    return data.streak || 1;
+}
+
+function updateCosmicProfilePill() {
+    const pill = document.getElementById('cosmicProfilePill');
+    if (!pill) return;
+    const savedSign = safeStorageGet(localStorage, 'selectedSign') || safeStorageGet(sessionStorage, 'selectedSign');
+    const streak = updateVisitStreak();
+    if (savedSign && typeof zodiacData !== 'undefined' && zodiacData[savedSign]) {
+        pill.innerHTML = `<span class="sky-label">Your Sign · Day ${streak}</span><button type="button" class="weather-profile-btn" onclick="openModal('${savedSign}')">${escapeHtml(savedSign)} Reading</button>`;
+        pill.style.display = 'flex';
+    } else {
+        pill.style.display = 'none';
+    }
+}
+
+function initCosmicWeatherBar() {
+    const bar = document.getElementById('cosmicWeatherBar');
+    if (!bar) return;
+    const moon = getLiveMoonPhase();
+    const season = getCurrentZodiacSeason();
+    const rx = getRetrogradeStatus();
+
+    const moonEl = document.getElementById('weatherMoon');
+    const seasonEl = document.getElementById('weatherSeason');
+    const rxEl = document.getElementById('weatherRx');
+    if (moonEl) {
+        const fullText = moon.name === 'Full Moon' ? 'Tonight' : `Full in ${moon.daysToFull}d`;
+        moonEl.textContent = `${moon.name} (${moon.illumination}%) · ${fullText}`;
+    }
+    if (seasonEl) {
+        seasonEl.textContent = `${season.sign} Season`;
+    }
+    if (rxEl) {
+        rxEl.textContent = rx.active ? `${rx.label}` : `Mercury & Venus Direct`;
+        rxEl.classList.toggle('rx-active', rx.active);
+    }
+    updateCosmicProfilePill();
+}
+
+function handleDeepLinks() {
+    const params = new URLSearchParams(window.location.search);
+    const signParam = params.get('sign');
+    if (signParam && typeof zodiacData !== 'undefined') {
+        const match = Object.keys(zodiacData).find(k => k.toLowerCase() === signParam.trim().toLowerCase());
+        if (match && typeof openModal === 'function') {
+            setTimeout(() => {
+                setAura(zodiacData[match].aura);
+                openModal(match);
+            }, 450);
+        }
+    }
+    const synParam = params.get('synastry');
+    if (synParam && typeof zodiacData !== 'undefined') {
+        const parts = synParam.split(/[,-]/).map(s => s.trim().toLowerCase()).filter(Boolean);
+        if (parts.length >= 2) {
+            const s1 = Object.keys(zodiacData).find(k => k.toLowerCase() === parts[0]);
+            const s2 = Object.keys(zodiacData).find(k => k.toLowerCase() === parts[1]);
+            const applyDrop = (dropId, signKey) => {
+                const wrapper = document.getElementById(dropId);
+                if (!wrapper || !signKey) return;
+                const hidden = wrapper.querySelector('input[type="hidden"]');
+                const selected = wrapper.querySelector('.selected-content');
+                if (hidden) hidden.value = signKey;
+                if (selected && zodiacData[signKey]) {
+                    selected.innerHTML = `<span class="dropdown-svg-icon" style="color: ${zodiacData[signKey].aura}">${zodiacData[signKey].svgIcon}</span> <span>${escapeHtml(zodiacData[signKey].name)}</span>`;
+                }
+            };
+            if (s1 && s2) {
+                setTimeout(() => {
+                    applyDrop('custom-dropdown-1', s1);
+                    applyDrop('custom-dropdown-2', s2);
+                    const syncEl = document.getElementById('sync');
+                    if (syncEl) syncEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 400);
+            }
+        }
+    }
 }
 
 window.addEventListener('DOMContentLoaded', () => {
-    const navEntries = performance.getEntriesByType('navigation');
-    
-    if (navEntries.length > 0 && navEntries[0].type === 'reload') {
-        safeStorageRemove(sessionStorage, 'selectedAura');
-        safeStorageRemove(sessionStorage, 'selectedSign');
-    }
-
-    const savedAura = safeStorageGet(sessionStorage, 'selectedAura');
+    const savedAura = safeStorageGet(localStorage, 'selectedAura') || safeStorageGet(sessionStorage, 'selectedAura');
     if (savedAura) {
         applyAuraColor(savedAura);
     }
     
     initGlobalAuraUI();
     initCustomDropdowns();
+    initCosmicWeatherBar();
+    handleDeepLinks();
 });
 
 // ==========================================
@@ -138,9 +286,10 @@ function initCustomDropdowns() {
         });
     }
 
-    ['custom-dropdown-1', 'custom-dropdown-2'].forEach(dropdownId => {
+    ['custom-dropdown-1', 'custom-dropdown-2', 'custom-dropdown-newsletter'].forEach(dropdownId => {
         const dropdown = document.getElementById(dropdownId);
         if (!dropdown) return;
+        const isOptional = dropdownId === 'custom-dropdown-newsletter';
         
         const trigger = dropdown.querySelector('.select-trigger');
         const selectedContent = dropdown.querySelector('.selected-content');
@@ -150,15 +299,33 @@ function initCustomDropdowns() {
 
         function selectSign(sign) {
             hiddenInput.value = sign;
-            selectedContent.innerHTML = `
-                <div class="dropdown-icon">${zodiacData[sign].svgIcon}</div>
-                <span>${escapeHtml(sign)}</span>
-            `;
+            if (!sign && isOptional) {
+                selectedContent.innerHTML = `<span>Your Sign (optional)</span>`;
+            } else {
+                selectedContent.innerHTML = `
+                    <div class="dropdown-icon">${zodiacData[sign].svgIcon}</div>
+                    <span>${escapeHtml(sign)}</span>
+                `;
+            }
             optionsList.querySelectorAll('.custom-option').forEach(opt => {
                 opt.setAttribute('aria-selected', opt.dataset.sign === sign ? 'true' : 'false');
             });
             optionsList.classList.remove('open');
             trigger.setAttribute('aria-expanded', 'false');
+        }
+
+        if (isOptional) {
+            const noneLi = document.createElement('li');
+            noneLi.className = 'custom-option';
+            noneLi.setAttribute('role', 'option');
+            noneLi.setAttribute('aria-selected', 'true');
+            noneLi.dataset.sign = '';
+            noneLi.innerHTML = `<span>Your Sign (optional)</span>`;
+            noneLi.addEventListener('click', (e) => {
+                e.stopPropagation();
+                selectSign('');
+            });
+            optionsList.appendChild(noneLi);
         }
         
         signs.forEach(sign => {
@@ -255,13 +422,14 @@ function fallbackCopyText(text) {
 }
 
 function shareDestiny() {
-    const savedSign = safeStorageGet(sessionStorage, 'selectedSign');
+    const savedSign = safeStorageGet(localStorage, 'selectedSign') || safeStorageGet(sessionStorage, 'selectedSign');
     const signName = savedSign || "my Zodiac Sign";
     const signData = zodiacData[savedSign];
     const motto = signData && signData.motto ? ` (${signData.motto})` : '';
     
     const shareText = `✨ I just uncovered my cosmic destiny and aura color for ${signName}${motto} on Astro Insight! Check your celestial readings here:`;
-    const shareUrl = window.location.origin + window.location.pathname;
+    const baseUrl = window.location.origin + window.location.pathname;
+    const shareUrl = savedSign ? `${baseUrl}?sign=${encodeURIComponent(savedSign)}` : baseUrl;
     const shareBtn = document.getElementById('shareBtn');
 
     if (navigator.share) {
@@ -390,7 +558,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     animateCursor();
 
-    const hoverSelector = 'a, button, .card, .dropbtn, .hamburger, .info-tooltip, .tarot-card, .custom-option, .blitz-card, .archive-item, .select-trigger';
+    const hoverSelector = 'a, button, .card, .editorial-card, .arcade-choice-btn, .arcade-ghost-btn, .calc-tab, .dropbtn, .hamburger, .info-tooltip, .tarot-card, .tarot-mem-card, .custom-option, .blitz-card, .archive-item, .select-trigger';
     document.addEventListener('mouseover', (e) => {
         if (e.target && e.target.closest && e.target.closest(hoverSelector)) {
             customCursor.classList.add('hovering');
@@ -485,6 +653,14 @@ document.addEventListener("DOMContentLoaded", () => {
         const iconSlot = pill.querySelector('.pill-zodiac-icon');
         if (typeof zodiacData !== 'undefined' && zodiacData[signKey] && iconSlot) {
             iconSlot.innerHTML = zodiacData[signKey].svgIcon;
+        }
+    });
+
+    const zodiacIconSlots = document.querySelectorAll('[data-zodiac-icon]');
+    zodiacIconSlots.forEach(slot => {
+        const signKey = slot.getAttribute('data-zodiac-icon');
+        if (typeof zodiacData !== 'undefined' && zodiacData[signKey] && zodiacData[signKey].svgIcon) {
+            slot.innerHTML = zodiacData[signKey].svgIcon;
         }
     });
 });
@@ -724,3 +900,14 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 });
+
+
+// ==========================================
+// PWA SERVICE WORKER REGISTRATION
+// ==========================================
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    window.addEventListener('load', () => {
+        const swPath = (typeof getRootPrefix === 'function' ? getRootPrefix() : '') + 'sw.js';
+        navigator.serviceWorker.register(swPath).catch(() => {});
+    });
+}

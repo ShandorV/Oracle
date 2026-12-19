@@ -67,6 +67,8 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(preloadAllDailyReadings, 1000);
 });
 
+const dailyPreloadCache = {};
+
 // --- ÚJ FÜGGVÉNY: Időalapú Cache Buster generálása ---
 function getCacheBuster(type) {
     const d = new Date();
@@ -104,11 +106,19 @@ async function loadHoroscopeForTab(sign, tabName) {
 
     if (currentSignCache.sign === sign && currentSignCache[backendType]) return; // Már megvan, kilépünk
 
+    if (backendType === 'daily' && dailyPreloadCache[sign]) {
+        currentSignCache.daily = dailyPreloadCache[sign];
+        const targetEl = document.getElementById(targetElementId);
+        if (targetEl) targetEl.innerText = dailyPreloadCache[sign];
+        return;
+    }
+
     const result = await fetchCelestialReading(sign, backendType);
     if (currentSignCache.sign !== sign) return;
 
     if (result.ok) {
         currentSignCache[backendType] = result.reading;
+        if (backendType === 'daily') dailyPreloadCache[sign] = result.reading;
     }
     const targetEl = document.getElementById(targetElementId);
     if (targetEl) targetEl.innerText = result.reading;
@@ -122,8 +132,11 @@ async function openModal(sign) {
     
     safeStorageSet(sessionStorage, 'selectedAura', selectedAuraColor);
     safeStorageSet(sessionStorage, 'selectedSign', sign);
+    safeStorageSet(localStorage, 'selectedAura', selectedAuraColor);
+    safeStorageSet(localStorage, 'selectedSign', sign);
     applyAuraColor(selectedAuraColor);
     initGlobalAuraUI();
+    if (typeof updateCosmicProfilePill === 'function') updateCosmicProfilePill();
 
     const signTitleEl = document.getElementById('signTitle');
     if (signTitleEl) {
@@ -142,6 +155,8 @@ async function openModal(sign) {
     }
     
     document.getElementById('fortuneModal').style.display = "block";
+    const luckyBox = document.getElementById('luckyAttributes');
+    if (luckyBox) luckyBox.style.display = 'flex';
     
 
     setAttributeLink('modalPlanet', zData.planet, 'planets', VALID_PLANETS);
@@ -259,6 +274,55 @@ async function saveToArchive() {
     }
 }
 
+function saveSynastryToGrimoire(btnEl) {
+    const syn = window.__lastSynastryResult;
+    if (!syn) return;
+    let archive = safeJsonParse(safeStorageGet(localStorage, 'astroArchive'), []);
+    if (!Array.isArray(archive)) archive = [];
+    archive.unshift({
+        type: 'synastry',
+        sign: `${syn.sign1} ⚡ ${syn.sign2} (${syn.score}%)`,
+        date: new Date().toLocaleString(),
+        color: '#00BCD4',
+        title: syn.title,
+        Insight: `${syn.title} — ${syn.verdict}\n\n${syn.sign1}: Moon ${syn.p1.moon}, Venus ${syn.p1.venus}, Mars ${syn.p1.mars}\n${syn.sign2}: Moon ${syn.p2.moon}, Venus ${syn.p2.venus}, Mars ${syn.p2.mars}`,
+        weekly: syn.weather ? `Astro-Weather (${syn.weather.weatherScore}%): ${syn.weather.weatherVerdict} — ${syn.weather.transitDetails}` : '',
+        monthly: ''
+    });
+    safeStorageSet(localStorage, 'astroArchive', JSON.stringify(archive));
+    renderArchive();
+    if (btnEl) {
+        const orig = btnEl.textContent;
+        btnEl.textContent = 'Inscribed ✓';
+        setTimeout(() => { btnEl.textContent = orig; }, 2000);
+    }
+}
+
+function saveTarotToGrimoire(btnEl) {
+    const tarot = window.__lastTarotResult;
+    if (!tarot || !tarot.spread) return;
+    let archive = safeJsonParse(safeStorageGet(localStorage, 'astroArchive'), []);
+    if (!Array.isArray(archive)) archive = [];
+    const cardsLabel = `${tarot.spread.past.name} · ${tarot.spread.present.name} · ${tarot.spread.future.name}`;
+    archive.unshift({
+        type: 'tarot',
+        sign: `Tarot Spread`,
+        date: new Date().toLocaleString(),
+        color: '#c084fc',
+        energy: cardsLabel,
+        Insight: `Past: ${tarot.spread.past.name}\nPresent: ${tarot.spread.present.name}\nFuture: ${tarot.spread.future.name}\n\n${tarot.reading}`,
+        weekly: '',
+        monthly: ''
+    });
+    safeStorageSet(localStorage, 'astroArchive', JSON.stringify(archive));
+    renderArchive();
+    if (btnEl) {
+        const orig = btnEl.textContent;
+        btnEl.textContent = 'Inscribed ✓';
+        setTimeout(() => { btnEl.textContent = orig; }, 2000);
+    }
+}
+
 function renderArchive() {
     const container = document.getElementById('archiveContainer');
     if (!container) return;
@@ -267,19 +331,22 @@ function renderArchive() {
     if (!Array.isArray(archive)) archive = [];
     
     if (archive.length === 0) {
-        container.innerHTML = '<p class="subtitle">Your saved readings will be preserved here...</p>';
+        container.innerHTML = '<p class="subtitle">Your saved horoscopes, synastry reports, and tarot spreads will be preserved here...</p>';
         return;
     }
     
     let html = ''; 
     archive.forEach((item, index) => { 
         const safeColor = isSafeCssColor(item.color) ? item.color.trim() : '#d4af37';
-        const displaySign = escapeHtml(normalizeSignKey(item.sign) || item.sign || 'Unknown');
+        const isSpecial = item.type === 'synastry' || item.type === 'tarot';
+        const displayTitle = isSpecial
+            ? escapeHtml(item.type === 'tarot' ? `🔮 Tarot: ${item.energy || 'Arcana Spread'}` : `⚡ Synastry: ${item.sign}`)
+            : `${escapeHtml(normalizeSignKey(item.sign) || item.sign || 'Unknown')} Reading`;
         html += `
         <div class="archive-item" style="border-left-color: ${safeColor}" onclick="openSavedModal(${index})">
             <div class="archive-info">
                 <div class="archive-date">${escapeHtml(item.date)}</div>
-                <strong>${displaySign} Reading</strong>
+                <strong>${displayTitle}</strong>
             </div>
             <button class="delete-btn" onclick="deleteArchiveItem(${index}, event)" title="Erase from Grimoire">&times;</button>
         </div>`; 
@@ -293,8 +360,9 @@ function openSavedModal(index) {
     let item = archive[index];
     if (!item) return;
 
-    let pureSign = normalizeSignKey(item.sign) || 'Unknown';
-    let fallbackData = typeof zodiacData !== 'undefined' ? (zodiacData[pureSign] || {}) : {};
+    const isSpecial = item.type === 'synastry' || item.type === 'tarot';
+    let pureSign = isSpecial ? item.sign : (normalizeSignKey(item.sign) || 'Unknown');
+    let fallbackData = (!isSpecial && typeof zodiacData !== 'undefined') ? (zodiacData[pureSign] || {}) : {};
 
     document.getElementById('signTitle').innerText = pureSign + " (Archived)";
     document.getElementById('fortuneModal').style.display = "block";
@@ -303,15 +371,20 @@ function openSavedModal(index) {
     if (saveBtn && saveBtn.parentElement) saveBtn.parentElement.style.display = 'none';
     else if (saveBtn) saveBtn.style.display = 'none';
 
-    setAttributeLink('modalPlanet', item.planet || fallbackData.planet, 'planets', VALID_PLANETS);
-    setAttributeLink('modalElement', item.element || fallbackData.element, 'elements', VALID_ELEMENTS);
-    document.getElementById('modalEnergy').innerText = item.energy || (fallbackData.energy ? `"${fallbackData.energy}"` : "");
+    const luckyBox = document.getElementById('luckyAttributes');
+    if (luckyBox) luckyBox.style.display = isSpecial ? 'none' : 'flex';
 
-    document.getElementById('luckyNumbers').innerText = item.luckyNumbers || fallbackData.luckyNumbers || "";
-    const colorHex = item.luckyColorHex || fallbackData.aura || '#d4af37';
-    document.getElementById('luckyColorBox').style.backgroundColor = colorHex;
-    document.getElementById('luckyColorBox').style.color = colorHex;
-    document.getElementById('luckyColorName').innerText = item.luckyColorName || fallbackData.colorName || "";
+    if (!isSpecial) {
+        setAttributeLink('modalPlanet', item.planet || fallbackData.planet, 'planets', VALID_PLANETS);
+        setAttributeLink('modalElement', item.element || fallbackData.element, 'elements', VALID_ELEMENTS);
+        document.getElementById('modalEnergy').innerText = item.energy || (fallbackData.energy ? `"${fallbackData.energy}"` : "");
+
+        document.getElementById('luckyNumbers').innerText = item.luckyNumbers || fallbackData.luckyNumbers || "";
+        const colorHex = item.luckyColorHex || fallbackData.aura || '#d4af37';
+        document.getElementById('luckyColorBox').style.backgroundColor = colorHex;
+        document.getElementById('luckyColorBox').style.color = colorHex;
+        document.getElementById('luckyColorName').innerText = item.luckyColorName || fallbackData.colorName || "";
+    }
 
     document.getElementById('fortuneTextInsight').innerText = item.Insight || item.daily || "Reading lost in time...";
     document.getElementById('fortuneTextWeekly').innerText = item.weekly || "";
@@ -338,8 +411,15 @@ async function preloadAllDailyReadings() {
 
     // Egyesével, kis késleltetéssel kérjük le az adatokat, hogy ne akasszuk meg a felületet
     for (const sign of signs) {
+        if (dailyPreloadCache[sign]) continue;
         try {
-            await fetch(`${READINGS_WORKER_URL}?sign=${sign}&type=daily&cb=${cb}`);
+            const resp = await fetch(`${READINGS_WORKER_URL}?sign=${encodeURIComponent(sign)}&type=daily&cb=${encodeURIComponent(cb)}`);
+            if (resp.ok) {
+                const data = await resp.json();
+                if (data && typeof data.reading === 'string') {
+                    dailyPreloadCache[sign] = data.reading;
+                }
+            }
         } catch (error) {
             // Csendes hibakezelés: ha egy kérés elbukik a háttérben, a UI nem omlik össze,
             // a felhasználó pedig újra megpróbálja majd a gombnyomással letölteni.

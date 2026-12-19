@@ -50,7 +50,7 @@
     </script>
 
     <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtm.js?id=G-3JWNX7110N"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3JWNX7110N"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
@@ -67,6 +67,10 @@
     <meta property="og:title" content="Cancer Zodiac Sign (Jun 21–Jul 22): Traits, Love & Matches">
     <meta property="og:description" content="Born Jun 21–Jul 22? Explore the Cancer star sign: Moon-ruled water traits, deep intuition, protective loyalty, emotional armor & best zodiac matches.">
     <meta property="og:image" content="https://astroinsight.space/image/moon.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Cancer Zodiac Sign (Jun 21–Jul 22): Traits, Love &amp; Matches">
+    <meta name="twitter:description" content="Born Jun 21–Jul 22? Explore the Cancer star sign: Moon-ruled water traits, deep intuition, protective loyalty, emotional armor &amp; best zodiac matches.">
+    <meta name="twitter:image" content="https://astroinsight.space/image/moon.webp">
 
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json">
@@ -151,7 +155,7 @@
 
 
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../../css/style.css?v=20261129">
+    <link rel="stylesheet" href="../../css/style.css?v=20261217d">
 <!-- === ASTRO INSIGHT FAVICON & APP SET === -->
 <link rel="icon" type="image/x-icon" href="../../icon/logo.ico">
 <link rel="icon" type="image/png" sizes="192x192" href="../../icon/icon-192.png">
@@ -162,7 +166,7 @@
     <canvas id="starlight-canvas"></canvas>
 
     <nav class="navbar">
-        <a href="/" class="nav-logo-link" style="text-decoration: none; color: inherit; display: inline-flex;">
+        <a href="../../index.html" class="nav-logo-link" style="text-decoration: none; color: inherit; display: inline-flex;">
             <div class="nav-logo">
                 <div class="logo-svg-container" id="site-logo-container"></div>
                 <span class="nav-title">Astro Insight</span>
@@ -170,7 +174,9 @@
         </a>
 
         <div class="nav-links" id="desktopNav">
-            <a href="/">Home</a>
+            <a href="../../horoscopes/index.html">Horoscopes</a>
+            <a href="../../compatibility/index.html">Compatibility</a>
+            <a href="../../pages/calculators.html">Calculators</a>
             <a href="../../pages/games.html">Astro Games</a>
             <a href="../../pages/articles.html">Articles</a>
         </div> 
@@ -181,11 +187,18 @@
     </nav>
 
     <div class="mobile-menu" id="mobileMenu">
-        <span class="close-menu" onclick="toggleMobileMenu()">&times;</span>
-        
-        <a href="/" onclick="toggleMobileMenu()">Home</a>
+        <span class="close-menu" role="button" aria-label="Close menu" tabindex="0" onclick="toggleMobileMenu()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleMobileMenu();}">&times;</span>
+
+        <a href="../../horoscopes/index.html" onclick="toggleMobileMenu()">Horoscopes</a>
+        <a href="../../compatibility/index.html" onclick="toggleMobileMenu()">Compatibility</a>
+        <a href="../../pages/calculators.html" onclick="toggleMobileMenu()">Calculators</a>
         <a href="../../pages/games.html" onclick="toggleMobileMenu()">Astro Games</a>
         <a href="../../pages/articles.html" onclick="toggleMobileMenu()">Articles</a>
+
+        <button class="reset-btn" onclick="clearAura(); toggleMobileMenu()"
+            style="margin-top: 15px; font-size: 1.2rem; padding: 10px 20px;">
+            Clear Aura ✦
+        </button>
     </div>
 
     <div class="privacy-container" style="max-width: 850px;">
@@ -198,7 +211,7 @@
             <img src="../../image/moon.webp" alt="Lunar artwork symbolizing Cancer emotional depth and intuition" width="1254" height="1254" loading="eager">
         </figure>
         <div class="quick-answer-box" style="padding: 16px 20px; border-left: 3px solid var(--glow-color); background: rgba(255,255,255,0.03); border-radius: 0 8px 8px 0; margin-bottom: 28px; font-family: sans-serif; font-size: 1rem; line-height: 1.6; color: var(--text-muted);">
-            <strong style="color: var(--glow-color);">Quick Answer:</strong> Anyone born between <strong style="color: var(--text-main);">June 21 – July 22</strong> is a <strong style="color: var(--text-main);">Cancer star sign</strong>—a Cardinal Water sign ruled by Moon. <a href="/#sync">Test your Cancer synastry compatibility &rarr;</a>
+            <strong style="color: var(--glow-color);">Quick Answer:</strong> Anyone born between <strong style="color: var(--text-main);">June 21 – July 22</strong> is a <strong style="color: var(--text-main);">Cancer star sign</strong>—a Cardinal Water sign ruled by Moon. <a href="../../index.html#sync">Test your Cancer synastry compatibility &rarr;</a>
         </div>
 
         <div class="privacy-intro-summary">
@@ -289,10 +302,26 @@
                 <a class="directory-pill" href="../guides/saturn-return.html">Saturn Return Survival Guide</a>
                 <a class="directory-pill" href="../guides/big-three.html">The Big Three: Sun, Moon & Rising</a>
                 <a class="directory-pill" href="../../pages/intro-astrology-guide.html">Astrology for Beginners</a>
+                <a class="directory-pill" href="../../compatibility/cancer-and-scorpio.html">Cancer &amp; Scorpio Compatibility</a>
+                <a class="directory-pill" href="../../compatibility/cancer-and-pisces.html">Cancer &amp; Pisces Compatibility</a>
+                <a class="directory-pill" href="../../compatibility/taurus-and-cancer.html">Cancer &amp; Taurus Compatibility</a>
+                <a class="directory-pill" href="../../compatibility/cancer-and-virgo.html">Cancer &amp; Virgo Compatibility</a>
+                <a class="directory-pill" href="../../horoscopes/cancer-daily-horoscope.html">Cancer Daily Horoscope</a>
             </div>
         </div>
 
-        <hr class="hr-divider">
+        
+        <div class="article-tool-cta">
+            <h3>Explore Your Live Cancer Cosmic Tools</h3>
+            <p>Check today's Cancer horoscope, calculate your multi-planetary synastry compatibility, or find your Moon &amp; Venus signs.</p>
+            <div class="article-tool-cta-buttons">
+                <a href="../../horoscopes/cancer-daily-horoscope.html" class="glow-btn" style="text-decoration:none;">Today's Cancer Horoscope</a>
+                <a href="../../compatibility/index.html?sign=cancer" class="glow-btn outline" style="text-decoration:none;">Test Cancer Compatibility</a>
+                <a href="../../pages/calculators.html" class="glow-btn outline" style="text-decoration:none;">Astrology Calculators</a>
+            </div>
+        </div>
+
+<hr class="hr-divider">
 
         <div style="text-align: center; margin-top: 30px;">
             <a href="../../pages/articles.html" class="glow-btn outline" style="text-decoration: none; display: inline-block;">&larr; Back to All Articles</a>
@@ -333,6 +362,7 @@
              <a href="https://www.facebook.com/profile.php?id=61589576716944" target="_blank" rel="noopener">Facebook</a>
              <a href="https://x.com/_Astro_Insight_" target="_blank" rel="noopener">X</a>
              <a href="https://www.pinterest.com/astroinsightspace/" target="_blank" rel="noopener">Pinterest</a>
+             <a href=\"https://www.threads.com/@_astroinsight_\" target=\"_blank\" rel=\"noopener\">Threads</a>
         </div>
     </footer>
 

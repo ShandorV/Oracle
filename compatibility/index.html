@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        window.gtag = gtag;
+        (function () {
+            var COOKIE_KEY = 'astro_cookie_consent';
+            var isGPCActivated = !!(navigator.globalPrivacyControl || window.globalPrivacyControl);
+            var savedConsent = null;
+            try { savedConsent = localStorage.getItem(COOKIE_KEY); } catch (e) {}
+            function getConsentPayload(state) {
+                var isGranted = state === 'granted';
+                var isNecessary = state === 'necessary';
+                return {
+                    'analytics_storage': isGranted ? 'granted' : 'denied',
+                    'ad_storage': isGranted ? 'granted' : 'denied',
+                    'ad_user_data': isGranted ? 'granted' : 'denied',
+                    'ad_personalization': isGranted ? 'granted' : 'denied',
+                    'functionality_storage': (isGranted || isNecessary) ? 'granted' : 'denied',
+                    'personalization_storage': (isGranted || isNecessary) ? 'granted' : 'denied',
+                    'security_storage': 'granted',
+                    'restricted_data_processing': !isGranted
+                };
+            }
+            var initialState = isGPCActivated ? 'denied' : ((savedConsent === 'granted' || savedConsent === 'denied' || savedConsent === 'necessary') ? savedConsent : 'denied');
+            if (isGPCActivated) { try { localStorage.setItem(COOKIE_KEY, 'denied'); } catch (e) {} }
+            gtag('consent', 'default', getConsentPayload(initialState));
+            window.__astroConsent = { COOKIE_KEY: COOKIE_KEY, isGPCActivated: isGPCActivated, savedConsent: savedConsent, getConsentPayload: getConsentPayload };
+        })();
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3JWNX7110N"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-3JWNX7110N');
+    </script>
+    <title>Zodiac Compatibility Chart: All 78 Matches | Astro Insight</title>
+    <meta name="description" content="Explore all 78 zodiac sign compatibility matches. Compare love chemistry, communication, trust, and calculate exact birth-date Moon, Venus &amp; Mars synastry.">
+    <link rel="canonical" href="https://astroinsight.space/compatibility/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Zodiac Compatibility Chart: All 78 Matches | Astro Insight">
+    <meta property="og:description" content="Find your exact zodiac sign compatibility match and test birth-date synastry for free.">
+    <meta property="og:url" content="https://astroinsight.space/compatibility/">
+    <meta property="og:image" content="https://astroinsight.space/image/og-astro-insight.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Zodiac Compatibility Chart: All 78 Matches | Astro Insight">
+    <meta name="twitter:description" content="Find your exact zodiac sign compatibility match and test birth-date synastry for free.">
+    <meta name="twitter:image" content="https://astroinsight.space/image/og-astro-insight.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css?v=20261217d">
+    <link rel="stylesheet" href="../css/sub.css">
+    <link rel="manifest" href="../manifest.json">
+    <link rel="icon" href="../favicon.ico" sizes="48x48">
+    <meta name="theme-color" content="#0f172a">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Zodiac Compatibility Matrix: All 78 Sign Matches",
+  "url": "https://astroinsight.space/compatibility/",
+  "description": "Explore all 78 zodiac sign compatibility matches with live Moon, Venus, and Mars natal synastry.",
+  "isPartOf": {
+    "@id": "https://astroinsight.space/#website"
+  }
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://astroinsight.space/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Compatibility",
+      "item": "https://astroinsight.space/compatibility/"
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <canvas id="starlight-canvas" aria-hidden="true"></canvas>
+    <nav class="navbar">
+        <a href="../index.html" class="nav-logo-link" aria-label="Astro Insight Home" style="text-decoration: none; color: inherit; display: inline-flex;">
+            <div class="nav-logo">
+                <div class="logo-svg-container" id="site-logo-container"></div>
+                <span class="nav-title" id="site-title-container">Astro Insight</span>
+            </div>
+        </a>
+        <div class="nav-links" id="desktopNav">
+            <a href="../horoscopes/index.html">Horoscopes</a>
+            <a href="index.html">Compatibility</a>
+            <a href="../pages/calculators.html">Calculators</a>
+            <a href="../pages/games.html">Astro Games</a>
+            <a href="../pages/articles.html">Articles</a>
+        </div>
+        <div class="hamburger" role="button" aria-label="Toggle mobile menu" aria-expanded="false" tabindex="0" onclick="toggleMobileMenu()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleMobileMenu();}">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu">
+        <span class="close-menu" role="button" aria-label="Close menu" tabindex="0" onclick="toggleMobileMenu()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleMobileMenu();}">&times;</span>
+
+        <a href="../horoscopes/index.html" onclick="toggleMobileMenu()">Horoscopes</a>
+        <a href="index.html" onclick="toggleMobileMenu()">Compatibility</a>
+        <a href="../pages/calculators.html" onclick="toggleMobileMenu()">Calculators</a>
+        <a href="../pages/games.html" onclick="toggleMobileMenu()">Astro Games</a>
+        <a href="../pages/articles.html" onclick="toggleMobileMenu()">Articles</a>
+
+        <button class="reset-btn" onclick="clearAura(); toggleMobileMenu()"
+            style="margin-top: 15px; font-size: 1.2rem; padding: 10px 20px;">
+            Clear Aura ✦
+        </button>
+    </div>
+    <div class="container" style="margin-top: 130px; margin-bottom: 60px;">
+        <header>
+            <h1 style="font-size: 2.8rem;">Zodiac Compatibility Matrix</h1>
+            <p class="subtitle">Browse all 78 zodiac sign pairings—each with elemental &amp; aspect chemistry plus a live birth-date Natal Synastry calculator.</p>
+        </header>
+        <section>
+            <div class="grimoire-menu-list">
+            <details class="grimoire-drawer" id="compat-aries">
+                <summary class="grimoire-drawer-toggle">
+                    <span class="grimoire-toggle-left">
+                        <span style="color:#ef4444; font-size:1.3rem;"></span>
+                        <span class="directory-label">Aries Compatibility Matches</span>
+                    </span>
+                    <span class="grimoire-toggle-right">
+                        <span class="grimoire-count">12 Matches</span>
+                        <span class="grimoire-chevron" aria-hidden="true">&#9662;</span>
+                    </span>
+                </summary>
+                <div class="grimoire-drawer-body">
+                    <div class="directory-pills">
+                    <a class="directory-pill" href="aries-and-aries.html">Aries + Aries</a>
+                    <a class="directory-pill" href="aries-and-taurus.html">Aries + Taurus</a>
+                    <a class="directory-pill" href="aries-and-gemini.html">Aries + Gemini</a>
+                    <a class="directory-pill" href="aries-and-cancer.html">Aries + Cancer</a>
+                    <a class="directory-pill" href="aries-and-leo.html">Aries + Leo</a>
+                    <a class="directory-pill" href="aries-and-virgo.html">Aries + Virgo</a>
+                    <a class="directory-pill" href="aries-and-libra.html">Aries + Libra</a>
+                    <a class="directory-pill" href="aries-and-scorpio.html">Aries + Scorpio</a>
+                    <a class="directory-pill" href="aries-and-sagittarius.html">Aries + Sagittarius</a>
+                    <a class="directory-pill" href="aries-and-capricorn.html">Aries + Capricorn</a>
+                    <a class="directory-pill" href="aries-and-aquarius.html">Aries + Aquarius</a>
+                    <a class="directory-pill" href="aries-and-pisces.html">Aries + Pisces</a>
+                    </div>
+                </div>
+            </details>
+            <details class="grimoire-drawer" id="compat-taurus">
+                <summary class="grimoire-drawer-toggle">
+                    <span class="grimoire-toggle-left">
+                        <span style="color:#22c55e; font-size:1.3rem;"></span>
+                        <span class="directory-label">Taurus Compatibility Matches</span>
+                    </span>
+                    <span class="grimoire-toggle-right">
+                        <span class="grimoire-count">12 Matches</span>
+                        <span class="grimoire-chevron" aria-hidden="true">&#9662;</span>
+                    </span>
+                </summary>
+                <div class="grimoire-drawer-body">
+                    <div class="directory-pills">
+                    <a class="directory-pill" href="aries-and-taurus.html">Taurus + Aries</a>
+                    <a class="directory-pill" href="taurus-and-taurus.html">Taurus + Taurus</a>
+                    <a class="directory-pill" href="taurus-and-gemini.html">Taurus + Gemini</a>
+                    <a class="directory-pill" href="taurus-and-cancer.html">Taurus + Cancer</a>
+                    <a class="directory-pill" href="taurus-and-leo.html">Taurus + Leo</a>
+                    <a class="directory-pill" href="taurus-and-virgo.html">Taurus + Virgo</a>
+                    <a class="directory-pill" href="taurus-and-libra.html">Taurus + Libra</a>
+                    <a class="directory-pill" href="taurus-and-scorpio.html">Taurus + Scorpio</a>
+                    <a class="directory-pill" href="taurus-and-sagittarius.html">Taurus + Sagittarius</a>
+                    <a class="directory-pill" href="taurus-and-capricorn.html">Taurus + Capricorn</a>
+                    <a class="directory-pill" href="taurus-and-aquarius.html">Taurus + Aquarius</a>
+                    <a class="directory-pill" href="taurus-and-pisces.html">Taurus + Pisces</a>
+                    </div>
+                </div>
+            </details>
+            <details class="grimoire-drawer" id="compat-gemini">
+                <summary class="grimoire-drawer-toggle">
+                    <span class="grimoire-toggle-left">
+                        <span style="color:#eab308; font-size:1.3rem;"></span>
+                        <span class="directory-label">Gemini Compatibility Matches</span>
+                    </span>
+                    <span class="grimoire-toggle-right">
+                        <span class="grimoire-count">12 Matches</span>
+                        <span class="grimoire-chevron" aria-hidden="true">&#9662;</span>
+                    </span>
+                </summary>
+                <div class="grimoire-drawer-body">
+                    <div class="directory-pills">
+                    <a class="directory-pill" href="aries-and-gemini.html">Gemini + Aries</a>
+                    <a class="directory-pill" href="taurus-and-gemini.html">Gemini + Taurus</a>
+                    <a class="directory-pill" href="gemini-and-gemini.html">Gemini + Gemini</a>
+                    <a class="directory-pill" href="gemini-and-cancer.html">Gemini + Cancer</a>
+                    <a class="directory-pill" href="gemini-and-leo.html">Gemini + Leo</a>
+                    <a class="directory-pill" href="gemini-and-virgo.html">Gemini + Virgo</a>
+                    <a class="directory-pill" href="gemini-and-libra.html">Gemini + Libra</a>
+                    <a class="directory-pill" href="gemini-and-scorpio.html">Gemini + Scorpio</a>
+                    <a class="directory-pill" href="gemini-and-sagittarius.html">Gemini + Sagittarius</a>
+                    <a class="directory-pill" href="gemini-and-capricorn.html">Gemini + Capricorn</a>
+                    <a class="directory-pill" href="gemini-and-aquarius.html">Gemini + Aquarius</a>
+                    <a class="directory-pill" href="gemini-and-pisces.html">Gemini + Pisces</a>
+                    </div>
+                </div>
+            </details>
+            <details class="grimoire-drawer" id="compat-cancer">
+                <summary class="grimoire-drawer-toggle">
+                    <span class="grimoire-toggle-left">
+                        <span style="color:#94a3b8; font-size:1.3rem;"></span>
+                        <span class="directory-label">Cancer Compatibility Matches</span>
+                    </span>
+                    <span class="grimoire-toggle-right">
+                        <span class="grimoire-count">12 Matches</span>
+                        <span class="grimoire-chevron" aria-hidden="true">&#9662;</span>
+                    </span>
+                </summary>
+                <div class="grimoire-drawer-body">
+                    <div class="directory-pills">
+                    <a class="directory-pill" href="aries-and-cancer.html">Cancer + Aries</a>
+                    <a class="directory-pill" href="taurus-and-cancer.html">Cancer + Taurus</a>
+                    <a class="directory-pill" href="gemini-and-cancer.html">Cancer + Gemini</a>
+                    <a class="directory-pill" href="cancer-and-cancer.html">Cancer + Cancer</a>
+                    <a class="directory-pill" href="cancer-and-leo.html">Cancer + Leo</a>
+                    <a class="directory-pill" href="cancer-and-virgo.html">Cancer + Virgo</a>
+                    <a class="directory-pill" href="cancer-and-libra.html">Cancer + Libra</a>
+                    <a class="directory-pill" href="cancer-and-scorpio.html">Cancer + Scorpio</a>
+                    <a class="directory-pill" href="cancer-and-sagittarius.html">Cancer + Sagittarius</a>
+                    <a class="directory-pill" href="cancer-and-capricorn.html">Cancer + Capricorn</a>
+                    <a class="directory-pill" href="cancer-and-aquarius.html">Cancer + Aquarius</a>
+                    <a class="directory-pill" href="cancer-and-pisces.html">Cancer + Pisces</a>
+                    </div>
+                </div>
+            </details>
+            <details class="grimoire-drawer" id="compat-leo">
+                <summary class="grimoire-drawer-toggle">
+                    <span class="grimoire-toggle-left">
+                        <span style="color:#f59e0b; font-size:1.3rem;"></span>
+                        <span class="directory-label">Leo Compatibility Matches</span>
+                    </span>
+                    <span class="grimoire-toggle-right">
+                        <span class="grimoire-count">12 Matches</span>
+                        <span class="grimoire-chevron" aria-hidden="true">&#9662;</span>
+                    </span>
+                </summary>
+                <div class="grimoire-drawer-body">
+                    <div class="directory-pills">
+                    <a class="directory-pill" href="aries-and-leo.html">Leo + Aries</a>
+                    <a class="directory-pill" href="taurus-and-leo.html">Leo + Taurus</a>
+                    <a class="directory-pill" href="gemini-and-leo.html">Leo + Gemini</a>
+                    <a class="directory-pill" href="cancer-and-leo.html">Leo + Cancer</a>
+                    <a class="directory-pill" href="leo-and-leo.html">Leo + Leo</a>
+                    <a class="directory-pill" href="leo-and-virgo.html">Leo + Virgo</a>
+                    <a class="directory-pill" href="leo-and-libra.html">Leo + Libra</a>
+                    <a class="directory-pill" href="leo-and-scorpio.html">Leo + Scorpio</a>
+                    <a class="directory-pill" href="leo-and-sagittarius.html">Leo + Sagittarius</a>
+                    <a class="directory-pill" href="leo-and-capricorn.html">Leo + Capricorn</a>
+                    <a class="directory-pill" href="leo-and-aquarius.html">Leo + Aquarius</a>
+                    <a class="directory-pill" href="leo-and-pisces.html">Leo + Pisces</a>
+                    </div>
+                </div>
+            </details>
+            <details class="grimoire-drawer" id="compat-virgo">
+                <summary class="grimoire-drawer-toggle">
+                    <span class="grimoire-toggle-left">
+                        <span style="color:#10b981; font-size:1.3rem;"></span>
+                        <span class="directory-label">Virgo Compatibility Matches</span>
+                    </span>
+                    <span class="grimoire-toggle-right">
+                        <span class="grimoire-count">12 Matches</span>
+                        <span class="grimoire-chevron" aria-hidden="true">&#9662;</span>
+                    </span>
+                </summary>
+                <div class="grimoire-drawer-body">
+                    <div class="directory-pills">
+                    <a class="directory-pill" href="aries-and-virgo.html">Virgo + Aries</a>
+                    <a class="directory-pill" href="taurus-and-virgo.html">Virgo + Taurus</a>
+                    <a class="directory-pill" href="gemini-and-virgo.html">Virgo + Gemini</a>
+                    <a class="directory-pill" href="cancer-and-virgo.html">Virgo + Cancer</a>
+                    <a class="directory-pill" href="leo-and-virgo.html">Virgo + Leo</a>
+                    <a class="directory-pill" href="virgo-and-virgo.html">Virgo + Virgo</a>
+                    <a class="directory-pill" href="virgo-and-libra.html">Virgo + Libra</a>
+                    <a class="directory-pill" href="virgo-and-scorpio.html">Virgo + Scorpio</a>
+                    <a class="directory-pill" href="virgo-and-sagittarius.html">Virgo + Sagittarius</a>
+                    <a class="directory-pill" href="virgo-and-capricorn.html">Virgo + Capricorn</a>
+                    <a class="directory-pill" href="virgo-and-aquarius.html">Virgo + Aquarius</a>
+                    <a class="directory-pill" href="virgo-and-pisces.html">Virgo + Pisces</a>
+                    </div>
+                </div>
+            </details>
+            <details class="grimoire-drawer" id="compat-libra">
+                <summary class="grimoire-drawer-toggle">
+                    <span class="grimoire-toggle-left">
+                        <span style="color:#ec4899; font-size:1.3rem;"></span>
+                        <span class="directory-label">Libra Compatibility Matches</span>
+                    </span>
+                    <span class="grimoire-toggle-right">
+                        <span class="grimoire-count">12 Matches</span>
+                        <span class="grimoire-chevron" aria-hidden="true">&#9662;</span>
+                    </span>
+                </summary>
+                <div class="grimoire-drawer-body">
+                    <div class="directory-pills">
+                    <a class="directory-pill" href="aries-and-libra.html">Libra + Aries</a>
+                    <a class="directory-pill" href="taurus-and-libra.html">Libra + Taurus</a>
+                    <a class="directory-pill" href="gemini-and-libra.html">Libra + Gemini</a>
+                    <a class="directory-pill" href="cancer-and-libra.html">Libra + Cancer</a>
+                    <a class="directory-pill" href="leo-and-libra.html">Libra + Leo</a>
+                    <a class="directory-pill" href="virgo-and-libra.html">Libra + Virgo</a>
+                    <a class="directory-pill" href="libra-and-libra.html">Libra + Libra</a>
+                    <a class="directory-pill" href="libra-and-scorpio.html">Libra + Scorpio</a>
+                    <a class="directory-pill" href="libra-and-sagittarius.html">Libra + Sagittarius</a>
+                    <a class="directory-pill" href="libra-and-capricorn.html">Libra + Capricorn</a>
+                    <a class="directory-pill" href="libra-and-aquarius.html">Libra + Aquarius</a>
+                    <a class="directory-pill" href="libra-and-pisces.html">Libra + Pisces</a>
+                    </div>
+                </div>
+            </details>
+            <details class="grimoire-drawer" id="compat-scorpio">
+                <summary class="grimoire-drawer-toggle">
+                    <span class="grimoire-toggle-left">
+                        <span style="color:#9333ea; font-size:1.3rem;"></span>
+                        <span class="directory-label">Scorpio Compatibility Matches</span>
+                    </span>
+                    <span class="grimoire-toggle-right">
+                        <span class="grimoire-count">12 Matches</span>
+                        <span class="grimoire-chevron" aria-hidden="true">&#9662;</span>
+                    </span>
+                </summary>
+                <div class="grimoire-drawer-body">
+                    <div class="directory-pills">
+                    <a class="directory-pill" href="aries-and-scorpio.html">Scorpio + Aries</a>
+                    <a class="directory-pill" href="taurus-and-scorpio.html">Scorpio + Taurus</a>
+                    <a class="directory-pill" href="gemini-and-scorpio.html">Scorpio + Gemini</a>
+                    <a class="directory-pill" href="cancer-and-scorpio.html">Scorpio + Cancer</a>
+                    <a class="directory-pill" href="leo-and-scorpio.html">Scorpio + Leo</a>
+                    <a class="directory-pill" href="virgo-and-scorpio.html">Scorpio + Virgo</a>
+                    <a class="directory-pill" href="libra-and-scorpio.html">Scorpio + Libra</a>
+                    <a class="directory-pill" href="scorpio-and-scorpio.html">Scorpio + Scorpio</a>
+                    <a class="directory-pill" href="scorpio-and-sagittarius.html">Scorpio + Sagittarius</a>
+                    <a class="directory-pill" href="scorpio-and-capricorn.html">Scorpio + Capricorn</a>
+                    <a class="directory-pill" href="scorpio-and-aquarius.html">Scorpio + Aquarius</a>
+                    <a class="directory-pill" href="scorpio-and-pisces.html">Scorpio + Pisces</a>
+                    </div>
+                </div>
+            </details>
+            <details class="grimoire-drawer" id="compat-sagittarius">
+                <summary class="grimoire-drawer-toggle">
+                    <span class="grimoire-toggle-left">
+                        <span style="color:#8b5cf6; font-size:1.3rem;"></span>
+                        <span class="directory-label">Sagittarius Compatibility Matches</span>
+                    </span>
+                    <span class="grimoire-toggle-right">
+                        <span class="grimoire-count">12 Matches</span>
+                        <span class="grimoire-chevron" aria-hidden="true">&#9662;</span>
+                    </span>
+                </summary>
+                <div class="grimoire-drawer-body">
+                    <div class="directory-pills">
+                    <a class="directory-pill" href="aries-and-sagittarius.html">Sagittarius + Aries</a>
+                    <a class="directory-pill" href="taurus-and-sagittarius.html">Sagittarius + Taurus</a>
+                    <a class="directory-pill" href="gemini-and-sagittarius.html">Sagittarius + Gemini</a>
+                    <a class="directory-pill" href="cancer-and-sagittarius.html">Sagittarius + Cancer</a>
+                    <a class="directory-pill" href="leo-and-sagittarius.html">Sagittarius + Leo</a>
+                    <a class="directory-pill" href="virgo-and-sagittarius.html">Sagittarius + Virgo</a>
+                    <a class="directory-pill" href="libra-and-sagittarius.html">Sagittarius + Libra</a>
+                    <a class="directory-pill" href="scorpio-and-sagittarius.html">Sagittarius + Scorpio</a>
+                    <a class="directory-pill" href="sagittarius-and-sagittarius.html">Sagittarius + Sagittarius</a>
+                    <a class="directory-pill" href="sagittarius-and-capricorn.html">Sagittarius + Capricorn</a>
+                    <a class="directory-pill" href="sagittarius-and-aquarius.html">Sagittarius + Aquarius</a>
+                    <a class="directory-pill" href="sagittarius-and-pisces.html">Sagittarius + Pisces</a>
+                    </div>
+                </div>
+            </details>
+            <details class="grimoire-drawer" id="compat-capricorn">
+                <summary class="grimoire-drawer-toggle">
+                    <span class="grimoire-toggle-left">
+                        <span style="color:#64748b; font-size:1.3rem;"></span>
+                        <span class="directory-label">Capricorn Compatibility Matches</span>
+                    </span>
+                    <span class="grimoire-toggle-right">
+                        <span class="grimoire-count">12 Matches</span>
+                        <span class="grimoire-chevron" aria-hidden="true">&#9662;</span>
+                    </span>
+                </summary>
+                <div class="grimoire-drawer-body">
+                    <div class="directory-pills">
+                    <a class="directory-pill" href="aries-and-capricorn.html">Capricorn + Aries</a>
+                    <a class="directory-pill" href="taurus-and-capricorn.html">Capricorn + Taurus</a>
+                    <a class="directory-pill" href="gemini-and-capricorn.html">Capricorn + Gemini</a>
+                    <a class="directory-pill" href="cancer-and-capricorn.html">Capricorn + Cancer</a>
+                    <a class="directory-pill" href="leo-and-capricorn.html">Capricorn + Leo</a>
+                    <a class="directory-pill" href="virgo-and-capricorn.html">Capricorn + Virgo</a>
+                    <a class="directory-pill" href="libra-and-capricorn.html">Capricorn + Libra</a>
+                    <a class="directory-pill" href="scorpio-and-capricorn.html">Capricorn + Scorpio</a>
+                    <a class="directory-pill" href="sagittarius-and-capricorn.html">Capricorn + Sagittarius</a>
+                    <a class="directory-pill" href="capricorn-and-capricorn.html">Capricorn + Capricorn</a>
+                    <a class="directory-pill" href="capricorn-and-aquarius.html">Capricorn + Aquarius</a>
+                    <a class="directory-pill" href="capricorn-and-pisces.html">Capricorn + Pisces</a>
+                    </div>
+                </div>
+            </details>
+            <details class="grimoire-drawer" id="compat-aquarius">
+                <summary class="grimoire-drawer-toggle">
+                    <span class="grimoire-toggle-left">
+                        <span style="color:#06b6d4; font-size:1.3rem;"></span>
+                        <span class="directory-label">Aquarius Compatibility Matches</span>
+                    </span>
+                    <span class="grimoire-toggle-right">
+                        <span class="grimoire-count">12 Matches</span>
+                        <span class="grimoire-chevron" aria-hidden="true">&#9662;</span>
+                    </span>
+                </summary>
+                <div class="grimoire-drawer-body">
+                    <div class="directory-pills">
+                    <a class="directory-pill" href="aries-and-aquarius.html">Aquarius + Aries</a>
+                    <a class="directory-pill" href="taurus-and-aquarius.html">Aquarius + Taurus</a>
+                    <a class="directory-pill" href="gemini-and-aquarius.html">Aquarius + Gemini</a>
+                    <a class="directory-pill" href="cancer-and-aquarius.html">Aquarius + Cancer</a>
+                    <a class="directory-pill" href="leo-and-aquarius.html">Aquarius + Leo</a>
+                    <a class="directory-pill" href="virgo-and-aquarius.html">Aquarius + Virgo</a>
+                    <a class="directory-pill" href="libra-and-aquarius.html">Aquarius + Libra</a>
+                    <a class="directory-pill" href="scorpio-and-aquarius.html">Aquarius + Scorpio</a>
+                    <a class="directory-pill" href="sagittarius-and-aquarius.html">Aquarius + Sagittarius</a>
+                    <a class="directory-pill" href="capricorn-and-aquarius.html">Aquarius + Capricorn</a>
+                    <a class="directory-pill" href="aquarius-and-aquarius.html">Aquarius + Aquarius</a>
+                    <a class="directory-pill" href="aquarius-and-pisces.html">Aquarius + Pisces</a>
+                    </div>
+                </div>
+            </details>
+            <details class="grimoire-drawer" id="compat-pisces">
+                <summary class="grimoire-drawer-toggle">
+                    <span class="grimoire-toggle-left">
+                        <span style="color:#3b82f6; font-size:1.3rem;"></span>
+                        <span class="directory-label">Pisces Compatibility Matches</span>
+                    </span>
+                    <span class="grimoire-toggle-right">
+                        <span class="grimoire-count">12 Matches</span>
+                        <span class="grimoire-chevron" aria-hidden="true">&#9662;</span>
+                    </span>
+                </summary>
+                <div class="grimoire-drawer-body">
+                    <div class="directory-pills">
+                    <a class="directory-pill" href="aries-and-pisces.html">Pisces + Aries</a>
+                    <a class="directory-pill" href="taurus-and-pisces.html">Pisces + Taurus</a>
+                    <a class="directory-pill" href="gemini-and-pisces.html">Pisces + Gemini</a>
+                    <a class="directory-pill" href="cancer-and-pisces.html">Pisces + Cancer</a>
+                    <a class="directory-pill" href="leo-and-pisces.html">Pisces + Leo</a>
+                    <a class="directory-pill" href="virgo-and-pisces.html">Pisces + Virgo</a>
+                    <a class="directory-pill" href="libra-and-pisces.html">Pisces + Libra</a>
+                    <a class="directory-pill" href="scorpio-and-pisces.html">Pisces + Scorpio</a>
+                    <a class="directory-pill" href="sagittarius-and-pisces.html">Pisces + Sagittarius</a>
+                    <a class="directory-pill" href="capricorn-and-pisces.html">Pisces + Capricorn</a>
+                    <a class="directory-pill" href="aquarius-and-pisces.html">Pisces + Aquarius</a>
+                    <a class="directory-pill" href="pisces-and-pisces.html">Pisces + Pisces</a>
+                    </div>
+                </div>
+            </details>
+            </div>
+        </section>
+    </div>
+    <footer class="site-footer">
+        <p>&copy; 2026 Astro Insight. All rights reserved.</p>
+        <p style="font-size: 0.8rem; color: var(--text-muted, #94a3b8); margin: 6px 0 12px; opacity: 0.85;">For entertainment and self-reflection purposes only. Not medical, legal, or financial advice.</p>
+        <div class="footer-links">
+            <a href="../pages/about.html">About</a><span class="divider">|</span>
+            <a href="../pages/privacy.html">Privacy Policy</a><span class="divider">|</span>
+            <a href="../pages/terms.html">Terms &amp; Conditions</a><span class="divider">|</span>
+            <a href="../pages/helpcenter.html">Help Center</a><span class="divider">|</span>
+            <a href="../pages/support.html">Contact Support</a><span class="divider">|</span>
+            <a href="#" onclick="if(window.showCookieBanner) window.showCookieBanner(); return false;">Cookie Settings</a>
+        </div>
+        <div class="social-links">
+            <a href="https://www.instagram.com/_astroinsight_/" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://www.facebook.com/profile.php?id=61589576716944" target="_blank" rel="noopener">Facebook</a>
+            <a href="https://x.com/_Astro_Insight_" target="_blank" rel="noopener">X</a>
+            <a href="https://www.pinterest.com/astroinsightspace/" target="_blank" rel="noopener">Pinterest</a>
+            <a href=\"https://www.threads.com/@_astroinsight_\" target=\"_blank\" rel=\"noopener\">Threads</a>
+        </div>
+    </footer>
+    <script src="../js/utils.js" defer></script>
+    <script src="../js/canvas.js" defer></script>
+    <script src="../js/ui.js" defer></script>
+    <script src="../js/widgets.js" defer></script>
+    <script src="../js/cookie-consent.js" defer></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const s = new URLSearchParams(window.location.search).get('sign');
+            if (s) {
+                const el = document.getElementById('compat-' + s.toLowerCase());
+                if (el) { el.open = true; el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+            }
+        });
+    </script>
+</body>
+</html>

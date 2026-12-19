@@ -271,6 +271,19 @@ async function calculateCompatibility() {
             if (weatherDetailsEl) weatherDetailsEl.innerText = data.weather.transitDetails;
         }
 
+        window.__lastSynastryResult = {
+            sign1, sign2, date1, date2,
+            score: data.synastry.score,
+            title: data.synastry.title,
+            verdict: data.synastry.verdict,
+            details: data.synastry.details,
+            p1: data.person1,
+            p2: data.person2,
+            weather: data.weather || null
+        };
+        const synActions = document.getElementById('synastryActions');
+        if (synActions) synActions.style.display = 'flex';
+
     } catch (error) {
         console.error("Natal Engine Communication Failure:", error);
         scoreSpan.innerText = "---";
@@ -362,12 +375,19 @@ function renderTarotCards(spread, flipped = false) {
 
     let htmlOutput = "";
     layout.forEach(item => {
+        const svgArt = typeof window.getTarotCardSvg === 'function' ? window.getTarotCardSvg(item.data) : '';
         htmlOutput += `
             <div class="tarot-card ${flipped ? 'flipped' : ''}" onclick="handleTarotCardFlip(this)">
                 <div class="tarot-inner">
-                    <div class="tarot-front">✧</div>
+                    <div class="tarot-front">
+                        <div class="tarot-front-frame">
+                            <span class="tarot-front-star">✧</span>
+                            <span class="tarot-front-label">${item.label}</span>
+                        </div>
+                    </div>
                     <div class="tarot-back">
                         <div class="tarot-position-label">${item.label}</div>
+                        ${svgArt}
                         <div class="tarot-card-title">${item.data.name}</div>
                         <div class="tarot-card-type">${item.data.type}</div>
                     </div>
@@ -378,6 +398,8 @@ function renderTarotCards(spread, flipped = false) {
     return htmlOutput;
 }
 
+let pendingTarotDraw = null;
+
 window.handleTarotCardFlip = function(card) {
     card.classList.toggle('flipped');
     const container = document.getElementById('tarotResult');
@@ -385,15 +407,21 @@ window.handleTarotCardFlip = function(card) {
     
     const allCards = container.querySelectorAll('.tarot-card');
     const flippedCards = container.querySelectorAll('.tarot-card.flipped');
-    const readingBox = document.getElementById('tarot-interpretation');
+    let readingBox = document.getElementById('tarot-interpretation');
     
-    if (readingBox) {
-        if (allCards.length > 0 && flippedCards.length === allCards.length) {
+    if (allCards.length > 0 && flippedCards.length === allCards.length) {
+        if (pendingTarotDraw) {
+            const { spread, rateLimit } = pendingTarotDraw;
+            pendingTarotDraw = null;
+            fetchTarotReading(spread, rateLimit);
+            return;
+        }
+        if (readingBox) {
             readingBox.style.display = 'block';
             readingBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        } else {
-            readingBox.style.display = 'none';
         }
+    } else if (readingBox) {
+        readingBox.style.display = 'none';
     }
 }
 
@@ -420,13 +448,12 @@ function drawTarot() {
         if (savedSpread && savedReading) {
             const spreadData = safeJsonParse(savedSpread, null);
             if (spreadData) {
-                container.innerHTML = renderTarotCards(spreadData, true);
-                readingBox.style.display = 'block';
+                container.innerHTML = renderTarotCards(spreadData, false);
+                readingBox.style.display = 'none';
                 readingBox.innerHTML = `
                     <div class="reading-error" style="margin-bottom: 20px;">The cards are resting. ${escapeHtml(rateLimit.message)}</div>
                     <div class="reading-content">${sanitizeHtml(savedReading)}</div>
                 `;
-                readingBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
                 return;
             }
         }
@@ -439,8 +466,13 @@ function drawTarot() {
 
     const spread = drawArcanaSpread();
     container.innerHTML = renderTarotCards(spread, false);
+    pendingTarotDraw = { spread, rateLimit };
 
-    fetchTarotReading(spread, rateLimit);
+    const existingBox = document.getElementById('tarot-interpretation');
+    if (existingBox) {
+        existingBox.style.display = 'none';
+        existingBox.innerHTML = '';
+    }
 }
 
 async function fetchTarotReading(spread, existingRateLimit = null) {
@@ -468,13 +500,14 @@ async function fetchTarotReading(spread, existingRateLimit = null) {
     isDrawingTarot = true;
     if (drawBtn) drawBtn.disabled = true;
 
-    // Hide initially until cards are flipped
-    readingBox.style.display = 'none';
+    // Cards are already flipped when fetchTarotReading runs; show loader now
+    readingBox.style.display = 'block';
     readingBox.innerHTML = `
         <div class="oracle-loader">
             <span class="glow-text">The Oracle is consulting the ether...</span>
         </div>
     `;
+    readingBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 
     try {
         const response = await fetch("https://tarot-oracle-api.astroinsight.workers.dev/", {
@@ -497,7 +530,15 @@ async function fetchTarotReading(spread, existingRateLimit = null) {
         if (data.error) throw new Error(data.error);
 
         const safeReading = sanitizeHtml(data.reading);
-        readingBox.innerHTML = `<div class="reading-content">${safeReading}</div>`;
+        const tarotPlainText = (() => { const d = document.createElement('div'); d.innerHTML = safeReading; return d.textContent || d.innerText || ''; })();
+        window.__lastTarotResult = { spread, reading: tarotPlainText, html: safeReading };
+        readingBox.innerHTML = `
+            <div class="reading-content">${safeReading}</div>
+            <div class="share-card-actions" style="margin-top: 20px;">
+                <button type="button" class="glow-btn" onclick="generateTarotShareCard(this)">Share Spread Card ✦</button>
+                <button type="button" class="glow-btn outline" onclick="saveTarotToGrimoire(this)">Inscribe to Grimoire</button>
+            </div>
+        `;
         // Scroll into view if already revealed
         if (readingBox.style.display === 'block') {
             readingBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -545,17 +586,29 @@ function initDailyTarotState() {
         }
         readingBox.style.display = 'block';
         
+        const safeSaved = sanitizeHtml(savedReading);
+        const savedPlainText = (() => { const d = document.createElement('div'); d.innerHTML = safeSaved; return d.textContent || d.innerText || ''; })();
+        window.__lastTarotResult = { spread: spreadData, reading: savedPlainText, html: safeSaved };
+        const tarotActionsHtml = `
+            <div class="share-card-actions" style="margin-top: 20px;">
+                <button type="button" class="glow-btn" onclick="generateTarotShareCard(this)">Share Spread Card ✦</button>
+                <button type="button" class="glow-btn outline" onclick="saveTarotToGrimoire(this)">Inscribe to Grimoire</button>
+            </div>
+        `;
+        
         if (!rateLimit.allowed) {
             readingBox.innerHTML = `
                 <div class="reading-error" style="margin-bottom: 20px;">The cards are resting. ${escapeHtml(rateLimit.message)}</div>
-                <div class="reading-content">${sanitizeHtml(savedReading)}</div>
+                <div class="reading-content">${safeSaved}</div>
+                ${tarotActionsHtml}
             `;
         } else {
             readingBox.innerHTML = `
                 <div class="reading-content">
                     <div style="margin-bottom: 15px; font-style: italic; color: #fbbf24; text-align: center;">This is your previous reading. You can draw new cards for today!</div>
-                    ${sanitizeHtml(savedReading)}
+                    ${safeSaved}
                 </div>
+                ${tarotActionsHtml}
             `;
         }
     }
@@ -573,7 +626,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const siteTitle = document.getElementById("site-title-container"); 
 
     const introPlayed = safeStorageGet(sessionStorage, 'introPlayed');
-    const shouldPlayIntro = !introPlayed && preloader && introLogo && siteLogo;
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const shouldPlayIntro = !introPlayed && !prefersReducedMotion && preloader && introLogo && siteLogo;
 
     if (!shouldPlayIntro) {
         if (siteLogo) siteLogo.style.opacity = '1';
@@ -591,35 +645,31 @@ document.addEventListener("DOMContentLoaded", () => {
             if (siteLogo) siteLogo.innerHTML = svgData;
 
             if (shouldPlayIntro) {
-                document.body.classList.add('no-scroll');
                 introLogo.innerHTML = svgData;
                 
                 siteLogo.style.opacity = '0';
                 if (siteTitle) siteTitle.style.opacity = '0'; 
 
-                // Várunk, amíg a bevezető animáció kibontakozik
+                // Fast, non-blocking intro reveal for strong LCP
                 setTimeout(() => {
-                    // 1. A középső preloader elegánsan elhalványul
                     preloader.style.opacity = '0';
                     preloader.style.pointerEvents = 'none';
                     
-                    // 2. A navigációs sáv logója és szövege ezzel egyidőben megjelenik
-                    siteLogo.style.transition = 'opacity 1.2s ease';
+                    siteLogo.style.transition = 'opacity 0.4s ease';
                     siteLogo.style.opacity = '1'; 
                     
                     if (siteTitle) {
-                        siteTitle.style.transition = 'opacity 1.2s ease';
+                        siteTitle.style.transition = 'opacity 0.4s ease';
                         siteTitle.style.opacity = '1';
                     }
 
-                    // 3. A preloader teljes eltávolítása a háttérből
                     setTimeout(() => {
                         preloader.remove(); 
                         document.body.classList.remove('no-scroll'); 
                         safeStorageSet(sessionStorage, 'introPlayed', 'true'); 
-                    }, 1200);
+                    }, 400);
 
-                }, 1800);
+                }, 350);
             }
         })
         .catch(error => {

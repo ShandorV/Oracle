@@ -50,7 +50,7 @@
     </script>
 
     <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtm.js?id=G-3JWNX7110N"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3JWNX7110N"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
@@ -67,6 +67,10 @@
     <meta property="og:title" content="Gemini Zodiac Sign (May 21–Jun 20): Traits, Love & Matches">
     <meta property="og:description" content="Born May 21–Jun 20? Discover the Gemini star sign: Mercury-ruled air traits, quick wit, restless duality, communication style & best zodiac matches.">
     <meta property="og:image" content="https://astroinsight.space/image/mercury.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Gemini Zodiac Sign (May 21–Jun 20): Traits, Love &amp; Matches">
+    <meta name="twitter:description" content="Born May 21–Jun 20? Discover the Gemini star sign: Mercury-ruled air traits, quick wit, restless duality, communication style &amp; best zodiac matches.">
+    <meta name="twitter:image" content="https://astroinsight.space/image/mercury.webp">
 
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json">
@@ -151,7 +155,7 @@
 
 
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../../css/style.css?v=20261129">
+    <link rel="stylesheet" href="../../css/style.css?v=20261217d">
 <!-- === ASTRO INSIGHT FAVICON & APP SET === -->
 <link rel="icon" type="image/x-icon" href="../../icon/logo.ico">
 <link rel="icon" type="image/png" sizes="192x192" href="../../icon/icon-192.png">
@@ -162,7 +166,7 @@
     <canvas id="starlight-canvas"></canvas>
 
    <nav class="navbar">
-        <a href="/" class="nav-logo-link" style="text-decoration: none; color: inherit; display: inline-flex;">
+        <a href="../../index.html" class="nav-logo-link" style="text-decoration: none; color: inherit; display: inline-flex;">
             <div class="nav-logo">
                 <div class="logo-svg-container" id="site-logo-container"></div>
                 <span class="nav-title">Astro Insight</span>
@@ -170,7 +174,9 @@
         </a>
 
         <div class="nav-links" id="desktopNav">
-            <a href="/">Home</a>
+            <a href="../../horoscopes/index.html">Horoscopes</a>
+            <a href="../../compatibility/index.html">Compatibility</a>
+            <a href="../../pages/calculators.html">Calculators</a>
             <a href="../../pages/games.html">Astro Games</a>
             <a href="../../pages/articles.html">Articles</a>
         </div> 
@@ -181,11 +187,18 @@
     </nav>
 
     <div class="mobile-menu" id="mobileMenu">
-        <span class="close-menu" onclick="toggleMobileMenu()">&times;</span>
-        
-        <a href="/" onclick="toggleMobileMenu()">Home</a>
+        <span class="close-menu" role="button" aria-label="Close menu" tabindex="0" onclick="toggleMobileMenu()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleMobileMenu();}">&times;</span>
+
+        <a href="../../horoscopes/index.html" onclick="toggleMobileMenu()">Horoscopes</a>
+        <a href="../../compatibility/index.html" onclick="toggleMobileMenu()">Compatibility</a>
+        <a href="../../pages/calculators.html" onclick="toggleMobileMenu()">Calculators</a>
         <a href="../../pages/games.html" onclick="toggleMobileMenu()">Astro Games</a>
         <a href="../../pages/articles.html" onclick="toggleMobileMenu()">Articles</a>
+
+        <button class="reset-btn" onclick="clearAura(); toggleMobileMenu()"
+            style="margin-top: 15px; font-size: 1.2rem; padding: 10px 20px;">
+            Clear Aura ✦
+        </button>
     </div>
 
     <div class="privacy-container" style="max-width: 850px;">
@@ -198,7 +211,7 @@
             <img src="../../image/mercury.webp" alt="Mercury planetary artwork symbolizing Gemini curiosity and intellect" width="1254" height="1254" loading="eager">
         </figure>
         <div class="quick-answer-box" style="padding: 16px 20px; border-left: 3px solid var(--glow-color); background: rgba(255,255,255,0.03); border-radius: 0 8px 8px 0; margin-bottom: 28px; font-family: sans-serif; font-size: 1rem; line-height: 1.6; color: var(--text-muted);">
-            <strong style="color: var(--glow-color);">Quick Answer:</strong> Anyone born between <strong style="color: var(--text-main);">May 21 – June 20</strong> is a <strong style="color: var(--text-main);">Gemini star sign</strong>—a Mutable Air sign ruled by Mercury. <a href="/#sync">Test your Gemini synastry compatibility &rarr;</a>
+            <strong style="color: var(--glow-color);">Quick Answer:</strong> Anyone born between <strong style="color: var(--text-main);">May 21 – June 20</strong> is a <strong style="color: var(--text-main);">Gemini star sign</strong>—a Mutable Air sign ruled by Mercury. <a href="../../index.html#sync">Test your Gemini synastry compatibility &rarr;</a>
         </div>
 
         <div class="privacy-intro-summary">
@@ -287,10 +300,26 @@
                 <a class="directory-pill" href="../guides/retrograde-planets.html">Natal Retrograde Planets</a>
                 <a class="directory-pill" href="../guides/tarot-spreads.html">3-Card Tarot Spreads</a>
                 <a class="directory-pill" href="../../pages/intro-astrology-guide.html">Astrology for Beginners</a>
+                <a class="directory-pill" href="../../compatibility/gemini-and-libra.html">Gemini &amp; Libra Compatibility</a>
+                <a class="directory-pill" href="../../compatibility/gemini-and-aquarius.html">Gemini &amp; Aquarius Compatibility</a>
+                <a class="directory-pill" href="../../compatibility/aries-and-gemini.html">Gemini &amp; Aries Compatibility</a>
+                <a class="directory-pill" href="../../compatibility/gemini-and-leo.html">Gemini &amp; Leo Compatibility</a>
+                <a class="directory-pill" href="../../horoscopes/gemini-daily-horoscope.html">Gemini Daily Horoscope</a>
             </div>
         </div>
 
-        <hr class="hr-divider">
+        
+        <div class="article-tool-cta">
+            <h3>Explore Your Live Gemini Cosmic Tools</h3>
+            <p>Check today's Gemini horoscope, calculate your multi-planetary synastry compatibility, or find your Moon &amp; Venus signs.</p>
+            <div class="article-tool-cta-buttons">
+                <a href="../../horoscopes/gemini-daily-horoscope.html" class="glow-btn" style="text-decoration:none;">Today's Gemini Horoscope</a>
+                <a href="../../compatibility/index.html?sign=gemini" class="glow-btn outline" style="text-decoration:none;">Test Gemini Compatibility</a>
+                <a href="../../pages/calculators.html" class="glow-btn outline" style="text-decoration:none;">Astrology Calculators</a>
+            </div>
+        </div>
+
+<hr class="hr-divider">
 
         <div style="text-align: center; margin-top: 30px;">
             <a href="../../pages/articles.html" class="glow-btn outline" style="text-decoration: none; display: inline-block;">&larr; Back to All Articles</a>
@@ -331,6 +360,7 @@
              <a href="https://www.facebook.com/profile.php?id=61589576716944" target="_blank" rel="noopener">Facebook</a>
              <a href="https://x.com/_Astro_Insight_" target="_blank" rel="noopener">X</a>
              <a href="https://www.pinterest.com/astroinsightspace/" target="_blank" rel="noopener">Pinterest</a>
+             <a href=\"https://www.threads.com/@_astroinsight_\" target=\"_blank\" rel=\"noopener\">Threads</a>
         </div>
     </footer>
 

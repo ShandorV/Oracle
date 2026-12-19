@@ -59,7 +59,7 @@
     </script>
 
     <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtm.js?id=G-3JWNX7110N"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3JWNX7110N"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
@@ -79,13 +79,13 @@
     <meta property="og:description"
         content="Discover daily horoscopes, synastry compatibility, and tarot readings. Align with the cosmos today.">
     <meta property="og:url" content="https://astroinsight.space/">
-    <meta property="og:image" content="https://astroinsight.space/image/cica.webp">
+    <meta property="og:image" content="https://astroinsight.space/image/og-astro-insight.png">
     <!-- Twitter Card Data -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Astro Insight | Free Horoscopes, Zodiac Compatibility & Tarot">
     <meta name="twitter:description"
         content="Discover daily horoscopes, synastry compatibility, and tarot readings. Align with the cosmos today.">
-    <meta name="twitter:image" content="https://astroinsight.space/image/cica.webp">
+    <meta name="twitter:image" content="https://astroinsight.space/image/og-astro-insight.png">
 
     <!-- Strukturált adat (JSON-LD) a Google Keresőhöz -->
     <script type="application/ld+json">
@@ -127,7 +127,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css?v=20261202b">
+    <link rel="stylesheet" href="css/style.css?v=20261217d">
     <link rel="stylesheet" href="css/sub.css">
 
     <!-- === ASTRO INSIGHT FAVICON & APP SET === -->
@@ -135,6 +135,7 @@
     <link rel="icon" type="image/png" sizes="48x48" href="/icon/icon-48.png">
     <link rel="icon" type="image/png" sizes="192x192" href="/icon/icon-192.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/icon/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#0f172a">
 </head>
 
@@ -150,7 +151,7 @@
     <canvas id="starlight-canvas" aria-hidden="true"></canvas>
 
     <nav class="navbar">
-        <a href="/" class="nav-logo-link" aria-label="Astro Insight Home" style="text-decoration: none; color: inherit; display: inline-flex;">
+        <a href="index.html" class="nav-logo-link" aria-label="Astro Insight Home" style="text-decoration: none; color: inherit; display: inline-flex;">
             <div class="nav-logo">
                 <div class="logo-svg-container" id="site-logo-container"></div>
                 <span class="nav-title" id="site-title-container">Astro Insight</span>
@@ -158,6 +159,9 @@
         </a>
 
         <div class="nav-links" id="desktopNav">
+            <a href="horoscopes/index.html">Horoscopes</a>
+            <a href="compatibility/index.html">Compatibility</a>
+            <a href="pages/calculators.html">Calculators</a>
             <a href="pages/games.html">Astro Games</a>
             <a href="pages/articles.html">Articles</a>
         </div>
@@ -170,6 +174,9 @@
     <div class="mobile-menu" id="mobileMenu">
         <span class="close-menu" role="button" aria-label="Close menu" tabindex="0" onclick="toggleMobileMenu()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleMobileMenu();}">&times;</span>
 
+        <a href="horoscopes/index.html" onclick="toggleMobileMenu()">Horoscopes</a>
+        <a href="compatibility/index.html" onclick="toggleMobileMenu()">Compatibility</a>
+        <a href="pages/calculators.html" onclick="toggleMobileMenu()">Calculators</a>
         <a href="pages/games.html" onclick="toggleMobileMenu()">Astro Games</a>
         <a href="pages/articles.html" onclick="toggleMobileMenu()">Articles</a>
 
@@ -184,6 +191,22 @@
             <h1>Your Traditional Guide to the Stars</h1>
         </header>
 
+        <div class="cosmic-weather-bar" id="cosmicWeatherBar" aria-label="Today's live sky">
+            <div class="sky-metric">
+                <span class="sky-label">Lunar Phase</span>
+                <strong class="sky-value" id="weatherMoon">Calculating...</strong>
+            </div>
+            <div class="sky-metric">
+                <span class="sky-label">Solar Season</span>
+                <strong class="sky-value" id="weatherSeason">—</strong>
+            </div>
+            <div class="sky-metric">
+                <span class="sky-label">Planetary Motion</span>
+                <strong class="sky-value" id="weatherRx">—</strong>
+            </div>
+            <div class="sky-metric sky-profile-metric" id="cosmicProfilePill" style="display: none;"></div>
+        </div>
+
         <section class="omen-box" id="itOmen">
             <span class="omen-label">Cosmic Insight:</span>
             <span id="omenText">A daily-changing cosmic message that (sets the mood of the page and) gives you a small
@@ -196,7 +219,7 @@
             <h3>Celestial Readings <span class="info-tooltip"
                     data-tooltip="Choose a zodiac sign to open its daily, weekly, and monthly readings. This also changes the page’s aura to match the selected sign." tabindex="0" role="tooltip">?</span>
             </h3>
-            <p class="subtitle">Select your sign to align the stars and reveal your destiny.</p>
+            <p class="subtitle">Select your sign to align the stars and reveal your destiny, or browse our <a href="horoscopes/index.html" style="color: var(--glow-color); text-decoration: underline;">12 dedicated daily horoscope pages</a>.</p>
             <div class="zodiac-grid" id="zodiacGrid"></div>
         </section>
 
@@ -206,7 +229,7 @@
                 <h2>Cosmic Resonance Engine <span class="info-tooltip"
                         data-tooltip="A compatibility tool that compares two people using their signs, birth dates, the planetary positions on those birth dates, and today’s planetary movement." tabindex="0" role="tooltip">?</span>
                 </h2>
-                <p class="compatibility-subtitle">Multi-Planetary Synastry based on Exact Birth Dates</p>
+                <p class="compatibility-subtitle">Multi-Planetary Synastry based on Exact Birth Dates &bull; <a href="compatibility/index.html" style="color: var(--glow-color); text-decoration: underline;">Browse all 78 Sign Matches →</a></p>
 
                 <div class="compatibility-form">
                     <div class="select-group">
@@ -290,6 +313,11 @@
                                 </div>
                             </div>
                         </div>
+                    </div>
+
+                    <div id="synastryActions" class="share-card-actions" style="display: none;">
+                        <button type="button" class="glow-btn" onclick="generateSynastryShareCard(this)">Share Result Card ✦</button>
+                        <button type="button" class="glow-btn outline" onclick="saveSynastryToGrimoire(this)">Inscribe to Grimoire</button>
                     </div>
                 </div>
 
@@ -549,6 +577,14 @@
             <form id="newsletterForm" class="newsletter-form">
                 <div class="sub-input-row">
                     <input type="email" id="subscriberEmail" required placeholder="Enter your email...">
+                    <div class="custom-select sub-sign-select" id="custom-dropdown-newsletter" style="min-width: 210px; text-align: left;">
+                        <input type="hidden" id="subscriberSign" value="">
+                        <div class="select-trigger" role="combobox" aria-expanded="false" aria-controls="custom-options-newsletter" tabindex="0" aria-label="Your Zodiac Sign (optional)">
+                            <div class="selected-content">Your Sign (optional)</div>
+                            <span class="arrow" aria-hidden="true">▼</span>
+                        </div>
+                        <ul class="custom-options" id="custom-options-newsletter" role="listbox"></ul>
+                    </div>
                     <button type="submit" id="subBtn" class="glow-btn">Subscribe</button>
                 </div>
                 
@@ -616,9 +652,15 @@
                     </div>
 
                     <div class="btn-with-tooltip">
-                        <button id="shareBtn" class="glow-btn outline" onclick="shareDestiny()">Share Fate</button>
+                        <button id="shareBtn" class="glow-btn outline" onclick="shareDestiny()">Share Link</button>
                         <span class="info-tooltip"
-                            data-tooltip="Copies your current horoscope reading and custom cosmic aura link directly to your clipboard." tabindex="0" role="tooltip">?</span>
+                            data-tooltip="Copies your current horoscope reading and direct sign link to your clipboard." tabindex="0" role="tooltip">?</span>
+                    </div>
+
+                    <div class="btn-with-tooltip">
+                        <button id="shareCardBtn" class="glow-btn outline" onclick="generateHoroscopeShareCard(this)">Story Card ✦</button>
+                        <span class="info-tooltip"
+                            data-tooltip="Generates a branded 1080x1350 cosmic reading card ready for Instagram Stories, WhatsApp, or Pinterest." tabindex="0" role="tooltip">?</span>
                     </div>
                 </div>
             </div>
@@ -649,15 +691,18 @@
             <a href="https://www.facebook.com/profile.php?id=61589576716944" target="_blank" rel="noopener">Facebook</a>
             <a href="https://x.com/_Astro_Insight_" target="_blank" rel="noopener">X</a>
             <a href="https://www.pinterest.com/astroinsightspace/" target="_blank" rel="noopener">Pinterest</a>
+            <a href=\"https://www.threads.com/@_astroinsight_\" target=\"_blank\" rel=\"noopener\">Threads</a>
         </div>
     </footer>
 
     <script src="js/utils.js?v=20261124" defer></script>
     <script src="js/canvas.js?v=20261128" defer></script>
-    <script src="js/ui.js?v=20261209" defer></script>
-    <script src="js/widgets.js?v=20261124" defer></script>
-    <script src="js/celestial-readings.js?v=20261124" defer></script>
-    <script src="js/sub.js?v=20261124" defer></script>
+    <script src="js/ui.js?v=20261219" defer></script>
+    <script src="js/tarot-art.js?v=20261217" defer></script>
+    <script src="js/widgets.js?v=20261219" defer></script>
+    <script src="js/celestial-readings.js?v=20261219" defer></script>
+    <script src="js/share-cards.js?v=20261219" defer></script>
+    <script src="js/sub.js?v=20261219" defer></script>
     <script src="js/cookie-consent.js?v=20261216" defer></script>
 </body>
 

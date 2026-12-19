@@ -51,7 +51,7 @@
     </script>
 
     <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtm.js?id=G-3JWNX7110N"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3JWNX7110N"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
@@ -185,7 +185,7 @@
     <canvas id="starlight-canvas"></canvas>
 
     <nav class="navbar">
-        <a href="/" class="nav-logo-link" style="text-decoration: none; color: inherit; display: inline-flex;">
+        <a href="../../index.html" class="nav-logo-link" style="text-decoration: none; color: inherit; display: inline-flex;">
             <div class="nav-logo">
                 <div class="logo-svg-container" id="site-logo-container"></div>
                 <span class="nav-title">Astro Insight</span>
@@ -193,7 +193,9 @@
         </a>
 
         <div class="nav-links" id="desktopNav">
-            <a href="/">Home</a>
+            <a href="../../horoscopes/index.html">Horoscopes</a>
+            <a href="../../compatibility/index.html">Compatibility</a>
+            <a href="../../pages/calculators.html">Calculators</a>
             <a href="../../pages/games.html">Astro Games</a>
             <a href="../../pages/articles.html">Articles</a>
         </div>
@@ -204,11 +206,18 @@
     </nav>
 
     <div class="mobile-menu" id="mobileMenu">
-        <span class="close-menu" onclick="toggleMobileMenu()">&times;</span>
+        <span class="close-menu" role="button" aria-label="Close menu" tabindex="0" onclick="toggleMobileMenu()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleMobileMenu();}">&times;</span>
 
-        <a href="/" onclick="toggleMobileMenu()">Home</a>
+        <a href="../../horoscopes/index.html" onclick="toggleMobileMenu()">Horoscopes</a>
+        <a href="../../compatibility/index.html" onclick="toggleMobileMenu()">Compatibility</a>
+        <a href="../../pages/calculators.html" onclick="toggleMobileMenu()">Calculators</a>
         <a href="../../pages/games.html" onclick="toggleMobileMenu()">Astro Games</a>
         <a href="../../pages/articles.html" onclick="toggleMobileMenu()">Articles</a>
+
+        <button class="reset-btn" onclick="clearAura(); toggleMobileMenu()"
+            style="margin-top: 15px; font-size: 1.2rem; padding: 10px 20px;">
+            Clear Aura ✦
+        </button>
     </div>
 
     <div class="privacy-container" style="max-width: 850px;">
@@ -241,7 +250,7 @@
                 <li><strong>For a night chart</strong> (Sun below the horizon): $\text{Ascendant} + \text{Sun} - \text{Moon}$</li>
             </ul>
             <p>Because it fuses all three luminaries and angles, astrologers treat the Part of Fortune as a point of worldly harmony—where your instincts, identity, and daily environment cooperate instead of pulling in opposite directions.</p>
-            <p>(Not sure which house your Part of Fortune occupies? Run your exact birth time through our <a href="../../index.html#core" style="color: var(--glow-color);">free astrology calculators</a> to confirm your Rising sign and Arabic Parts.)</p>
+            <p>(Not sure which house your Part of Fortune occupies? Run your exact birth time through our <a href="../../pages/calculators.html" style="color: var(--glow-color);">free astrology calculators</a> to confirm your Rising sign and Arabic Parts.)</p>
         </div>
 
         <div class="privacy-section">
@@ -300,7 +309,7 @@
         <div class="privacy-section">
             <h2>Find Your Exact Part of Fortune Placement</h2>
             <p>A hidden chart point will never replace clear numbers, honest pricing, or steady effort—and we will never pretend it does. What it offers is a sharp mirror showing where your energy naturally compounds instead of leaking sideways.</p>
-            <p>Confirm your exact <strong>Part of Fortune</strong>, Rising sign, and <strong>2nd House</strong> ruler using our <a href="../../index.html#core" style="color: var(--glow-color);">free chart calculator</a>, then review how current transits activate your money houses inside our <a href="astrological-houses.html" style="color: var(--glow-color);"><strong>astrological houses</strong> guide</a> on Astro Insight.</p>
+            <p>Confirm your exact <strong>Part of Fortune</strong>, Rising sign, and <strong>2nd House</strong> ruler using our <a href="../../pages/calculators.html" style="color: var(--glow-color);">free chart calculator</a>, then review how current transits activate your money houses inside our <a href="astrological-houses.html" style="color: var(--glow-color);"><strong>astrological houses</strong> guide</a> on Astro Insight.</p>
         </div>
 
         <div class="privacy-section static-related-guides">
@@ -315,7 +324,17 @@
             </div>
         </div>
 
-        <hr class="hr-divider">
+        <div class="article-tool-cta">
+            <h3>Calculate Your Personal Cosmic Blueprint</h3>
+            <p>Confirm your Rising sign, 2nd House ruler, Moon &amp; Venus placements, or follow today&rsquo;s active transits for free.</p>
+            <div class="article-tool-cta-buttons">
+                <a href="../../pages/calculators.html" class="glow-btn" style="text-decoration:none;">Free Astrology Calculators ✦</a>
+                <a href="../../index.html#core" class="glow-btn outline" style="text-decoration:none;">Daily Horoscopes →</a>
+                <a href="../../index.html#tarot" class="glow-btn outline" style="text-decoration:none;">Free Tarot Spread 🔮</a>
+            </div>
+        </div>
+
+<hr class="hr-divider">
 
         <div style="text-align: center; margin-top: 30px;">
             <a href="../../pages/articles.html" class="glow-btn outline" style="text-decoration: none; display: inline-block;">&larr; Back to All Articles</a>
@@ -357,6 +376,7 @@
             <a href="https://www.facebook.com/profile.php?id=61589576716944" target="_blank" rel="noopener">Facebook</a>
             <a href="https://x.com/_Astro_Insight_" target="_blank" rel="noopener">X</a>
             <a href="https://www.pinterest.com/astroinsightspace/" target="_blank" rel="noopener">Pinterest</a>
+            <a href="https://www.threads.com/@_astroinsight_" target="_blank" rel="noopener">Threads</a>
         </div>
     </footer>
 

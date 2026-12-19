@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        window.gtag = gtag;
+        (function () {
+            var COOKIE_KEY = 'astro_cookie_consent';
+            var isGPCActivated = !!(navigator.globalPrivacyControl || window.globalPrivacyControl);
+            var savedConsent = null;
+            try { savedConsent = localStorage.getItem(COOKIE_KEY); } catch (e) {}
+            function getConsentPayload(state) {
+                var isGranted = state === 'granted';
+                var isNecessary = state === 'necessary';
+                return {
+                    'analytics_storage': isGranted ? 'granted' : 'denied',
+                    'ad_storage': isGranted ? 'granted' : 'denied',
+                    'ad_user_data': isGranted ? 'granted' : 'denied',
+                    'ad_personalization': isGranted ? 'granted' : 'denied',
+                    'functionality_storage': (isGranted || isNecessary) ? 'granted' : 'denied',
+                    'personalization_storage': (isGranted || isNecessary) ? 'granted' : 'denied',
+                    'security_storage': 'granted',
+                    'restricted_data_processing': !isGranted
+                };
+            }
+            var initialState = isGPCActivated ? 'denied' : ((savedConsent === 'granted' || savedConsent === 'denied' || savedConsent === 'necessary') ? savedConsent : 'denied');
+            if (isGPCActivated) { try { localStorage.setItem(COOKIE_KEY, 'denied'); } catch (e) {} }
+            gtag('consent', 'default', getConsentPayload(initialState));
+            window.__astroConsent = { COOKIE_KEY: COOKIE_KEY, isGPCActivated: isGPCActivated, savedConsent: savedConsent, getConsentPayload: getConsentPayload };
+        })();
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3JWNX7110N"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-3JWNX7110N');
+    </script>
+    <title>Gemini Horoscope Today: Daily & Weekly | Astro Insight</title>
+    <meta name="description" content="Read your free Gemini daily horoscope, weekly aspects, and monthly lunar forecast. Explore Gemini's ruling planet, lucky numbers, and love matches.">
+    <link rel="canonical" href="https://astroinsight.space/horoscopes/gemini-daily-horoscope.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Gemini Horoscope Today: Daily & Weekly | Astro Insight">
+    <meta property="og:description" content="Read your free Gemini daily horoscope, weekly aspects, and monthly lunar forecast. Explore Gemini's ruling planet, lucky numbers, and love matches.">
+    <meta property="og:url" content="https://astroinsight.space/horoscopes/gemini-daily-horoscope.html">
+    <meta property="og:image" content="https://astroinsight.space/image/og-astro-insight.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Gemini Horoscope Today: Daily &amp; Weekly | Astro Insight">
+    <meta name="twitter:description" content="Read your free Gemini daily horoscope, weekly aspects, and monthly lunar forecast. Explore Gemini&#x27;s ruling planet, lucky numbers, and love matches.">
+    <meta name="twitter:image" content="https://astroinsight.space/image/og-astro-insight.png">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What are the Gemini zodiac sign dates?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Gemini season spans May 21 – Jun 20. Gemini is a Mutable Air sign ruled by Mercury." }
+        },
+        {
+          "@type": "Question",
+          "name": "How often is the Gemini horoscope updated on Astro Insight?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Your Gemini Insight Transit updates daily, Weekly Aspects refresh every week, and Lunar Cycle readings update each month." }
+        }
+      ]
+    }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css?v=20261217d">
+    <link rel="stylesheet" href="../css/sub.css">
+    <link rel="manifest" href="../manifest.json">
+    <link rel="icon" href="../favicon.ico" sizes="48x48">
+    <meta name="theme-color" content="#0f172a">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://astroinsight.space/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Horoscopes",
+      "item": "https://astroinsight.space/horoscopes/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Gemini Horoscope Today: Daily & Weekly",
+      "item": "https://astroinsight.space/horoscopes/gemini-daily-horoscope.html"
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <canvas id="starlight-canvas" aria-hidden="true"></canvas>
+    <nav class="navbar">
+        <a href="../index.html" class="nav-logo-link" aria-label="Astro Insight Home" style="text-decoration: none; color: inherit; display: inline-flex;">
+            <div class="nav-logo">
+                <div class="logo-svg-container" id="site-logo-container"></div>
+                <span class="nav-title" id="site-title-container">Astro Insight</span>
+            </div>
+        </a>
+        <div class="nav-links" id="desktopNav">
+            <a href="index.html">Horoscopes</a>
+            <a href="../compatibility/index.html">Compatibility</a>
+            <a href="../pages/calculators.html">Calculators</a>
+            <a href="../pages/games.html">Astro Games</a>
+            <a href="../pages/articles.html">Articles</a>
+        </div>
+        <div class="hamburger" role="button" aria-label="Toggle mobile menu" aria-expanded="false" tabindex="0" onclick="toggleMobileMenu()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleMobileMenu();}">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu">
+        <span class="close-menu" role="button" aria-label="Close menu" tabindex="0" onclick="toggleMobileMenu()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleMobileMenu();}">&times;</span>
+
+        <a href="index.html" onclick="toggleMobileMenu()">Horoscopes</a>
+        <a href="../compatibility/index.html" onclick="toggleMobileMenu()">Compatibility</a>
+        <a href="../pages/calculators.html" onclick="toggleMobileMenu()">Calculators</a>
+        <a href="../pages/games.html" onclick="toggleMobileMenu()">Astro Games</a>
+        <a href="../pages/articles.html" onclick="toggleMobileMenu()">Articles</a>
+
+        <button class="reset-btn" onclick="clearAura(); toggleMobileMenu()"
+            style="margin-top: 15px; font-size: 1.2rem; padding: 10px 20px;">
+            Clear Aura ✦
+        </button>
+    </div>
+    <div class="container" style="margin-top: 130px; margin-bottom: 60px;">
+        <header>
+            <span class="editorial-eyebrow">Daily Horoscope</span>
+            <h1 style="font-size: 2.7rem; color: #eab308;">Gemini Horoscope Today</h1>
+            <p class="subtitle">May 21 – Jun 20 &bull; Mutable Air &bull; Ruled by Mercury</p>
+        </header>
+
+        <section style="border-color: #eab308;">
+            <div class="modal-tabs" style="margin-bottom: 20px;">
+                <button type="button" class="tab-btn active" onclick="loadStandaloneHoroscope('Gemini', 'daily', this)">Daily Transit</button>
+                <button type="button" class="tab-btn" onclick="loadStandaloneHoroscope('Gemini', 'weekly', this)">Weekly Aspects</button>
+                <button type="button" class="tab-btn" onclick="loadStandaloneHoroscope('Gemini', 'monthly', this)">Monthly Lunar</button>
+            </div>
+
+            <div class="lucky-attributes">
+                <div class="attribute-box"><span class="attr-label">Planet:</span> <a href="../articles/planets/mercury.html" class="attr-value" style="color: var(--glow-color);">Mercury</a></div>
+                <div class="attribute-box"><span class="attr-label">Element:</span> <a href="../articles/elements/air.html" class="attr-value" style="color: var(--glow-color);">Air</a></div>
+                <div class="attribute-box"><span class="attr-label">Aura:</span> <span class="attr-value" style="color: #eab308;">Amber</span></div>
+                <div class="attribute-box"><span class="attr-label">Lucky Numbers:</span> <span class="attr-value">3, 5, 14</span></div>
+            </div>
+
+            <div id="standaloneHoroscopeBody" style="text-align: left; font-size: 1.15rem; line-height: 1.8; min-height: 110px; padding: 10px 4px; color: var(--text-main);">
+                Aligning Gemini cosmic frequencies... ⟡
+            </div>
+
+            <div class="share-card-actions">
+                <button type="button" class="glow-btn" onclick="generateHoroscopeShareCard(this, 'Gemini')">Save Story Card</button>
+                <a href="../articles/zodiac/gemini.html" class="glow-btn outline" style="text-decoration:none;">Full Gemini Sign Guide</a>
+                <a href="../compatibility/index.html?sign=gemini" class="glow-btn outline" style="text-decoration:none;">Gemini Compatibility Matches</a>
+                <a href="../index.html#tarot" class="glow-btn" style="text-decoration:none;">3-Card Tarot Spread</a>
+            </div>
+        </section>
+
+        <section>
+            <h3>About Gemini (May 21 – Jun 20)</h3>
+            <p style="color: var(--text-muted); line-height: 1.75; max-width: 720px; margin: 0 auto 18px;">
+                As a <strong>Mutable Air</strong> sign ruled by <strong>Mercury</strong>, Gemini channels the guiding motto: <em>"Follow curiosity where conversations open doors."</em>
+                Check back daily for refreshed transit guidance, or calculate your exact Moon, Venus, and Mars placements in our free Birth Calculators.
+            </p>
+            <div class="directory-pills" style="justify-content: center;">
+                <a class="directory-pill" href="aries-daily-horoscope.html">Aries</a>
+                <a class="directory-pill" href="taurus-daily-horoscope.html">Taurus</a>
+                <a class="directory-pill" href="cancer-daily-horoscope.html">Cancer</a>
+                <a class="directory-pill" href="leo-daily-horoscope.html">Leo</a>
+                <a class="directory-pill" href="virgo-daily-horoscope.html">Virgo</a>
+                <a class="directory-pill" href="libra-daily-horoscope.html">Libra</a>
+                <a class="directory-pill" href="scorpio-daily-horoscope.html">Scorpio</a>
+                <a class="directory-pill" href="sagittarius-daily-horoscope.html">Sagittarius</a>
+                <a class="directory-pill" href="capricorn-daily-horoscope.html">Capricorn</a>
+                <a class="directory-pill" href="aquarius-daily-horoscope.html">Aquarius</a>
+                <a class="directory-pill" href="pisces-daily-horoscope.html">Pisces</a>
+            </div>
+        </section>
+
+</div>
+    <footer class="site-footer">
+        <p>&copy; 2026 Astro Insight. All rights reserved.</p>
+        <p style="font-size: 0.8rem; color: var(--text-muted, #94a3b8); margin: 6px 0 12px; opacity: 0.85;">For entertainment and self-reflection purposes only. Not medical, legal, or financial advice.</p>
+        <div class="footer-links">
+            <a href="../pages/about.html">About</a><span class="divider">|</span>
+            <a href="../pages/privacy.html">Privacy Policy</a><span class="divider">|</span>
+            <a href="../pages/terms.html">Terms &amp; Conditions</a><span class="divider">|</span>
+            <a href="../pages/helpcenter.html">Help Center</a><span class="divider">|</span>
+            <a href="../pages/support.html">Contact Support</a><span class="divider">|</span>
+            <a href="#" onclick="if(window.showCookieBanner) window.showCookieBanner(); return false;">Cookie Settings</a>
+        </div>
+        <div class="social-links">
+            <a href="https://www.instagram.com/_astroinsight_/" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://www.facebook.com/profile.php?id=61589576716944" target="_blank" rel="noopener">Facebook</a>
+            <a href="https://x.com/_Astro_Insight_" target="_blank" rel="noopener">X</a>
+            <a href="https://www.pinterest.com/astroinsightspace/" target="_blank" rel="noopener">Pinterest</a>
+            <a href=\"https://www.threads.com/@_astroinsight_\" target=\"_blank\" rel=\"noopener\">Threads</a>
+        </div>
+    </footer>
+    <script src="../js/utils.js" defer></script>
+    <script src="../js/canvas.js" defer></script>
+    <script src="../js/ui.js" defer></script>
+    <script src="../js/widgets.js" defer></script>
+    <script src="../js/share-cards.js?v=20261217" defer></script>
+    <script src="../js/cookie-consent.js" defer></script>
+    <script>
+        (function() {
+            const WORKER = "https://celestialreadings.astroinsight.workers.dev/";
+            const cache = {};
+            function getCb(type) {
+                const d = new Date();
+                if (type === 'monthly') return `${d.getUTCFullYear()}-${d.getUTCMonth() + 1}`;
+                if (type === 'weekly') {
+                    const start = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+                    return `${d.getUTCFullYear()}-W${Math.floor((d - start) / 604800000) + 1}`;
+                }
+                return `${d.getUTCFullYear()}-${d.getUTCMonth() + 1}-${d.getUTCDate()}`;
+            }
+            window.loadStandaloneHoroscope = async function(sign, type, btn) {
+                document.querySelectorAll('.modal-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+                if (btn) btn.classList.add('active');
+                const body = document.getElementById('standaloneHoroscopeBody');
+                if (!body) return;
+                if (cache[type]) { body.textContent = cache[type]; return; }
+                body.textContent = "Consulting planetary spheres... ⟡";
+                try {
+                    const res = await fetch(`${WORKER}?sign=${encodeURIComponent(sign)}&type=${encodeURIComponent(type)}&cb=${encodeURIComponent(getCb(type))}`);
+                    if (!res.ok) throw new Error('Unavailable');
+                    const data = await res.json();
+                    cache[type] = data.reading || "The stars are aligning—please refresh in a moment.";
+                    body.textContent = cache[type];
+                } catch (e) {
+                    body.textContent = "The cosmic currents are shifting. Please try again in a moment.";
+                }
+            };
+            document.addEventListener('DOMContentLoaded', () => {
+                if (typeof applyAuraColor === 'function') applyAuraColor('#eab308');
+                window.loadStandaloneHoroscope('Gemini', 'daily', document.querySelector('.modal-tabs .tab-btn'));
+            });
+        })();
+    </script>
+</body>
+</html>

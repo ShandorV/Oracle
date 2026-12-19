@@ -53,14 +53,14 @@
     </script>
 
     <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtm.js?id=G-3JWNX7110N"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3JWNX7110N"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
         gtag('js', new Date());
         gtag('config', 'G-3JWNX7110N');
     </script>
-    <title>Tarot Spreads for Beginners: Simple 3-Card Layouts | Astro Insight</title>
+    <title>3-Card Tarot Spreads for Beginners | Astro Insight</title>
     <meta name="description" content="Learn simple 3-card Tarot spreads for beginners: Mind-Body-Focus, Decision-Maker layouts, a quick reference table, and common reading pitfalls to avoid.">
     <link rel="canonical" href="https://astroinsight.space/articles/guides/tarot-spreads.html">
 
@@ -70,6 +70,10 @@
     <meta property="og:title" content="Tarot Spreads for Beginners: Simple 3-Card Layouts for Daily Clarity and Tough Decisions">
     <meta property="og:description" content="Simple 3-card Tarot spreads for beginners: daily check-ins, decision-maker layouts, and how to turn quick pulls into real self-reflection.">
     <meta property="og:image" content="https://astroinsight.space/image/tarot-spreads.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tarot Spreads for Beginners: Simple 3-Card Layouts for Daily Clarity and Tough Decisions">
+    <meta name="twitter:description" content="Simple 3-card Tarot spreads for beginners: daily check-ins, decision-maker layouts, and how to turn quick pulls into real self-reflection.">
+    <meta name="twitter:image" content="https://astroinsight.space/image/tarot-spreads.webp">
 
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json">
@@ -129,7 +133,7 @@
     </script>
 
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../../css/style.css?v=20261129">
+    <link rel="stylesheet" href="../../css/style.css?v=20261217d">
     <!-- === ASTRO INSIGHT FAVICON & APP SET === -->
     <link rel="icon" type="image/x-icon" href="../../icon/logo.ico">
     <link rel="icon" type="image/png" sizes="192x192" href="../../icon/icon-192.png">
@@ -141,7 +145,7 @@
     <canvas id="starlight-canvas"></canvas>
 
     <nav class="navbar">
-        <a href="/" class="nav-logo-link" style="text-decoration: none; color: inherit; display: inline-flex;">
+        <a href="../../index.html" class="nav-logo-link" style="text-decoration: none; color: inherit; display: inline-flex;">
             <div class="nav-logo">
                 <div class="logo-svg-container" id="site-logo-container"></div>
                 <span class="nav-title">Astro Insight</span>
@@ -149,7 +153,9 @@
         </a>
 
         <div class="nav-links" id="desktopNav">
-            <a href="/">Home</a>
+            <a href="../../horoscopes/index.html">Horoscopes</a>
+            <a href="../../compatibility/index.html">Compatibility</a>
+            <a href="../../pages/calculators.html">Calculators</a>
             <a href="../../pages/games.html">Astro Games</a>
             <a href="../../pages/articles.html">Articles</a>
         </div>
@@ -160,11 +166,18 @@
     </nav>
 
     <div class="mobile-menu" id="mobileMenu">
-        <span class="close-menu" onclick="toggleMobileMenu()">&times;</span>
+        <span class="close-menu" role="button" aria-label="Close menu" tabindex="0" onclick="toggleMobileMenu()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleMobileMenu();}">&times;</span>
 
-        <a href="/" onclick="toggleMobileMenu()">Home</a>
+        <a href="../../horoscopes/index.html" onclick="toggleMobileMenu()">Horoscopes</a>
+        <a href="../../compatibility/index.html" onclick="toggleMobileMenu()">Compatibility</a>
+        <a href="../../pages/calculators.html" onclick="toggleMobileMenu()">Calculators</a>
         <a href="../../pages/games.html" onclick="toggleMobileMenu()">Astro Games</a>
         <a href="../../pages/articles.html" onclick="toggleMobileMenu()">Articles</a>
+
+        <button class="reset-btn" onclick="clearAura(); toggleMobileMenu()"
+            style="margin-top: 15px; font-size: 1.2rem; padding: 10px 20px;">
+            Clear Aura ✦
+        </button>
     </div>
 
     <div class="privacy-container" style="max-width: 850px;">
@@ -255,7 +268,7 @@
                 <a class="directory-pill" href="tarot-cards-for-money-bowl.html">Best Tarot Cards for a Money Bowl</a>
                 <a class="directory-pill" href="money-blockage-tarot-spread.html">Money Blockage Tarot Spread</a>
                 <a class="directory-pill" href="how-to-keep-a-modern-grimoire.html">How to Keep a Modern Grimoire</a>
-                <a class="directory-pill" href="/#tarot">Interactive 3-Card Tarot Draw</a>
+                <a class="directory-pill" href="../../index.html#tarot">Interactive 3-Card Tarot Draw</a>
                 <a class="directory-pill" href="../planets/neptune.html">Neptune & Intuition</a>
                 <a class="directory-pill" href="../planets/moon.html">The Moon & Subconscious</a>
                 <a class="directory-pill" href="../elements/water.html">Water Element (Cups)</a>
@@ -265,7 +278,18 @@
             </div>
         </div>
 
-        <hr class="hr-divider">
+        
+        <div class="article-tool-cta">
+            <h3>Consult the Interactive Arcana Spread</h3>
+            <p>Put this guide into practice—draw a free 3-card Past, Present &amp; Future Tarot spread or discover your Major Arcana archetype.</p>
+            <div class="article-tool-cta-buttons">
+                <a href="../../index.html#tarot" class="glow-btn" style="text-decoration:none;">3-Card Tarot Spread</a>
+                <a href="../../pages/games.html" class="glow-btn outline" style="text-decoration:none;">Major Arcana Quiz</a>
+                <a href="../../pages/calculators.html" class="glow-btn outline" style="text-decoration:none;">Astrology Calculators</a>
+            </div>
+        </div>
+
+<hr class="hr-divider">
 
         <div style="text-align: center; margin-top: 30px;">
             <a href="../../pages/articles.html" class="glow-btn outline" style="text-decoration: none; display: inline-block;">&larr; Back to All Articles</a>
@@ -307,6 +331,7 @@
             <a href="https://www.facebook.com/profile.php?id=61589576716944" target="_blank" rel="noopener">Facebook</a>
             <a href="https://x.com/_Astro_Insight_" target="_blank" rel="noopener">X</a>
             <a href="https://www.pinterest.com/astroinsightspace/" target="_blank" rel="noopener">Pinterest</a>
+            <a href=\"https://www.threads.com/@_astroinsight_\" target=\"_blank\" rel=\"noopener\">Threads</a>
         </div>
     </footer>
 

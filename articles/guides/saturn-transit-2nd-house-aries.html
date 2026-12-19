@@ -51,7 +51,7 @@
     </script>
 
     <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtm.js?id=G-3JWNX7110N"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3JWNX7110N"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
@@ -185,7 +185,7 @@
     <canvas id="starlight-canvas"></canvas>
 
     <nav class="navbar">
-        <a href="/" class="nav-logo-link" style="text-decoration: none; color: inherit; display: inline-flex;">
+        <a href="../../index.html" class="nav-logo-link" style="text-decoration: none; color: inherit; display: inline-flex;">
             <div class="nav-logo">
                 <div class="logo-svg-container" id="site-logo-container"></div>
                 <span class="nav-title">Astro Insight</span>
@@ -193,7 +193,9 @@
         </a>
 
         <div class="nav-links" id="desktopNav">
-            <a href="/">Home</a>
+            <a href="../../horoscopes/index.html">Horoscopes</a>
+            <a href="../../compatibility/index.html">Compatibility</a>
+            <a href="../../pages/calculators.html">Calculators</a>
             <a href="../../pages/games.html">Astro Games</a>
             <a href="../../pages/articles.html">Articles</a>
         </div>
@@ -204,11 +206,18 @@
     </nav>
 
     <div class="mobile-menu" id="mobileMenu">
-        <span class="close-menu" onclick="toggleMobileMenu()">&times;</span>
+        <span class="close-menu" role="button" aria-label="Close menu" tabindex="0" onclick="toggleMobileMenu()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleMobileMenu();}">&times;</span>
 
-        <a href="/" onclick="toggleMobileMenu()">Home</a>
+        <a href="../../horoscopes/index.html" onclick="toggleMobileMenu()">Horoscopes</a>
+        <a href="../../compatibility/index.html" onclick="toggleMobileMenu()">Compatibility</a>
+        <a href="../../pages/calculators.html" onclick="toggleMobileMenu()">Calculators</a>
         <a href="../../pages/games.html" onclick="toggleMobileMenu()">Astro Games</a>
         <a href="../../pages/articles.html" onclick="toggleMobileMenu()">Articles</a>
+
+        <button class="reset-btn" onclick="clearAura(); toggleMobileMenu()"
+            style="margin-top: 15px; font-size: 1.2rem; padding: 10px 20px;">
+            Clear Aura ✦
+        </button>
     </div>
 
     <div class="privacy-container" style="max-width: 850px;">
@@ -230,7 +239,7 @@
         <div class="privacy-section">
             <p>Search <strong>saturn transit 2nd house aries</strong> at midnight, and half the internet will convince you to buy canned beans, cancel your hobbies, and brace for two years of financial famine. In pop astrology, Saturn gets cast as the cosmic debt collector who shows up unannounced to freeze your debit card and audit your coffee habit.</p>
             <p>To keep both feet on the ground, astrology is not a banking forecast, and we will never pretend that a ringed planet orbiting in Aries magically shrinks your paycheck or forces an empty wallet. What a <strong>saturn transit 2nd house experience</strong> actually delivers—running from <strong>February 13, 2026 to April 13, 2028</strong>—is a rigorous financial audit. It strips away shaky income streams, exposes sloppy spending habits, and pressures you to build something sturdy enough to survive real life.</p>
-            <p>(Want to verify whether Aries actually rules your 2nd House? Confirm your exact Rising sign with our <a href="../../index.html#core" style="color: var(--glow-color);">free chart calculator</a> before diving into the timeline.)</p>
+            <p>(Want to verify whether Aries actually rules your 2nd House? Confirm your exact Rising sign with our <a href="../../pages/calculators.html" style="color: var(--glow-color);">free chart calculator</a> before diving into the timeline.)</p>
         </div>
 
         <div class="privacy-section">
@@ -306,7 +315,7 @@
         <div class="privacy-section">
             <h2>Audit Your Chart for the 2026–2028 Money Cycle</h2>
             <p>Saturn never punishes honest effort—it simply refuses to subsidize habits you have outgrown. That is the entire philosophy behind Astro Insight: explaining symbolic systems in a simple, clear, and human way, without pretending they are something they are not.</p>
-            <p>Double-check your Rising sign and exact house rulers with our <a href="../../index.html#core" style="color: var(--glow-color);">free astrology calculators</a>, then follow how the <strong>Saturn transit 2nd house Aries</strong> cycle interacts with your personal placements inside <a href="../../index.html#core" style="color: var(--glow-color);"><strong>Celestial Readings</strong></a> on Astro Insight.</p>
+            <p>Double-check your Rising sign and exact house rulers with our <a href="../../pages/calculators.html" style="color: var(--glow-color);">free astrology calculators</a>, then follow how the <strong>Saturn transit 2nd house Aries</strong> cycle interacts with your personal placements inside <a href="../../index.html#core" style="color: var(--glow-color);"><strong>Celestial Readings</strong></a> on Astro Insight.</p>
         </div>
 
         <div class="privacy-section static-related-guides">
@@ -321,7 +330,17 @@
             </div>
         </div>
 
-        <hr class="hr-divider">
+        <div class="article-tool-cta">
+            <h3>Calculate Your Personal Cosmic Blueprint</h3>
+            <p>Confirm your Rising sign, 2nd House ruler, Moon &amp; Venus placements, or follow today&rsquo;s active transits for free.</p>
+            <div class="article-tool-cta-buttons">
+                <a href="../../pages/calculators.html" class="glow-btn" style="text-decoration:none;">Free Astrology Calculators ✦</a>
+                <a href="../../index.html#core" class="glow-btn outline" style="text-decoration:none;">Daily Horoscopes →</a>
+                <a href="../../index.html#tarot" class="glow-btn outline" style="text-decoration:none;">Free Tarot Spread 🔮</a>
+            </div>
+        </div>
+
+<hr class="hr-divider">
 
         <div style="text-align: center; margin-top: 30px;">
             <a href="../../pages/articles.html" class="glow-btn outline" style="text-decoration: none; display: inline-block;">&larr; Back to All Articles</a>
@@ -363,6 +382,7 @@
             <a href="https://www.facebook.com/profile.php?id=61589576716944" target="_blank" rel="noopener">Facebook</a>
             <a href="https://x.com/_Astro_Insight_" target="_blank" rel="noopener">X</a>
             <a href="https://www.pinterest.com/astroinsightspace/" target="_blank" rel="noopener">Pinterest</a>
+            <a href="https://www.threads.com/@_astroinsight_" target="_blank" rel="noopener">Threads</a>
         </div>
     </footer>
 

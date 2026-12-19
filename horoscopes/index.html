@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        window.gtag = gtag;
+        (function () {
+            var COOKIE_KEY = 'astro_cookie_consent';
+            var isGPCActivated = !!(navigator.globalPrivacyControl || window.globalPrivacyControl);
+            var savedConsent = null;
+            try { savedConsent = localStorage.getItem(COOKIE_KEY); } catch (e) {}
+            function getConsentPayload(state) {
+                var isGranted = state === 'granted';
+                var isNecessary = state === 'necessary';
+                return {
+                    'analytics_storage': isGranted ? 'granted' : 'denied',
+                    'ad_storage': isGranted ? 'granted' : 'denied',
+                    'ad_user_data': isGranted ? 'granted' : 'denied',
+                    'ad_personalization': isGranted ? 'granted' : 'denied',
+                    'functionality_storage': (isGranted || isNecessary) ? 'granted' : 'denied',
+                    'personalization_storage': (isGranted || isNecessary) ? 'granted' : 'denied',
+                    'security_storage': 'granted',
+                    'restricted_data_processing': !isGranted
+                };
+            }
+            var initialState = isGPCActivated ? 'denied' : ((savedConsent === 'granted' || savedConsent === 'denied' || savedConsent === 'necessary') ? savedConsent : 'denied');
+            if (isGPCActivated) { try { localStorage.setItem(COOKIE_KEY, 'denied'); } catch (e) {} }
+            gtag('consent', 'default', getConsentPayload(initialState));
+            window.__astroConsent = { COOKIE_KEY: COOKIE_KEY, isGPCActivated: isGPCActivated, savedConsent: savedConsent, getConsentPayload: getConsentPayload };
+        })();
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3JWNX7110N"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-3JWNX7110N');
+    </script>
+    <title>Daily, Weekly &amp; Monthly Horoscopes (12 Signs) | Astro Insight</title>
+    <meta name="description" content="Read free daily, weekly, and monthly horoscopes for all 12 zodiac signs. Choose your sign for today's transit forecast, lucky numbers, and planetary insights.">
+    <link rel="canonical" href="https://astroinsight.space/horoscopes/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Free Daily, Weekly &amp; Monthly Horoscopes | Astro Insight">
+    <meta property="og:description" content="Select your zodiac sign for today's live celestial transit forecast.">
+    <meta property="og:url" content="https://astroinsight.space/horoscopes/">
+    <meta property="og:image" content="https://astroinsight.space/image/og-astro-insight.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Daily, Weekly &amp; Monthly Horoscopes | Astro Insight">
+    <meta name="twitter:description" content="Select your zodiac sign for today&#x27;s live celestial transit forecast.">
+    <meta name="twitter:image" content="https://astroinsight.space/image/og-astro-insight.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css?v=20261217d">
+    <link rel="stylesheet" href="../css/sub.css">
+    <link rel="manifest" href="../manifest.json">
+    <link rel="icon" href="../favicon.ico" sizes="48x48">
+    <meta name="theme-color" content="#0f172a">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Daily, Weekly & Monthly Horoscopes for All 12 Signs",
+  "url": "https://astroinsight.space/horoscopes/",
+  "description": "Free daily, weekly, and monthly horoscopes for all 12 zodiac signs on Astro Insight.",
+  "isPartOf": {
+    "@id": "https://astroinsight.space/#website"
+  }
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://astroinsight.space/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Horoscopes",
+      "item": "https://astroinsight.space/horoscopes/"
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <canvas id="starlight-canvas" aria-hidden="true"></canvas>
+    <nav class="navbar">
+        <a href="../index.html" class="nav-logo-link" aria-label="Astro Insight Home" style="text-decoration: none; color: inherit; display: inline-flex;">
+            <div class="nav-logo">
+                <div class="logo-svg-container" id="site-logo-container"></div>
+                <span class="nav-title" id="site-title-container">Astro Insight</span>
+            </div>
+        </a>
+        <div class="nav-links" id="desktopNav">
+            <a href="index.html">Horoscopes</a>
+            <a href="../compatibility/index.html">Compatibility</a>
+            <a href="../pages/calculators.html">Calculators</a>
+            <a href="../pages/games.html">Astro Games</a>
+            <a href="../pages/articles.html">Articles</a>
+        </div>
+        <div class="hamburger" role="button" aria-label="Toggle mobile menu" aria-expanded="false" tabindex="0" onclick="toggleMobileMenu()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleMobileMenu();}">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu">
+        <span class="close-menu" role="button" aria-label="Close menu" tabindex="0" onclick="toggleMobileMenu()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleMobileMenu();}">&times;</span>
+
+        <a href="index.html" onclick="toggleMobileMenu()">Horoscopes</a>
+        <a href="../compatibility/index.html" onclick="toggleMobileMenu()">Compatibility</a>
+        <a href="../pages/calculators.html" onclick="toggleMobileMenu()">Calculators</a>
+        <a href="../pages/games.html" onclick="toggleMobileMenu()">Astro Games</a>
+        <a href="../pages/articles.html" onclick="toggleMobileMenu()">Articles</a>
+
+        <button class="reset-btn" onclick="clearAura(); toggleMobileMenu()"
+            style="margin-top: 15px; font-size: 1.2rem; padding: 10px 20px;">
+            Clear Aura ✦
+        </button>
+    </div>
+    <div class="container" style="margin-top: 130px; margin-bottom: 60px;">
+        <header>
+            <h1 style="font-size: 2.8rem;">Daily, Weekly &amp; Monthly Horoscopes</h1>
+            <p class="subtitle">Select your zodiac sign to open its dedicated daily transit, weekly aspects, and lunar cycle forecast.</p>
+        </header>
+        <section>
+            <div class="zodiac-grid" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));">
+                <a href="aries-daily-horoscope.html" class="card" style="text-decoration:none; color:inherit; border-color:#ef444455;">
+                    <div class="icon" style="color:#ef4444;" data-zodiac-icon="Aries"></div>
+                    <h3 style="color:#ef4444;">Aries</h3>
+                    <div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:6px;">Mar 21 – Apr 19</div>
+                    <span class="sign-motto">Read Daily, Weekly &amp; Monthly →</span>
+                </a>
+                <a href="taurus-daily-horoscope.html" class="card" style="text-decoration:none; color:inherit; border-color:#22c55e55;">
+                    <div class="icon" style="color:#22c55e;" data-zodiac-icon="Taurus"></div>
+                    <h3 style="color:#22c55e;">Taurus</h3>
+                    <div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:6px;">Apr 20 – May 20</div>
+                    <span class="sign-motto">Read Daily, Weekly &amp; Monthly →</span>
+                </a>
+                <a href="gemini-daily-horoscope.html" class="card" style="text-decoration:none; color:inherit; border-color:#eab30855;">
+                    <div class="icon" style="color:#eab308;" data-zodiac-icon="Gemini"></div>
+                    <h3 style="color:#eab308;">Gemini</h3>
+                    <div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:6px;">May 21 – Jun 20</div>
+                    <span class="sign-motto">Read Daily, Weekly &amp; Monthly →</span>
+                </a>
+                <a href="cancer-daily-horoscope.html" class="card" style="text-decoration:none; color:inherit; border-color:#94a3b855;">
+                    <div class="icon" style="color:#94a3b8;" data-zodiac-icon="Cancer"></div>
+                    <h3 style="color:#94a3b8;">Cancer</h3>
+                    <div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:6px;">Jun 21 – Jul 22</div>
+                    <span class="sign-motto">Read Daily, Weekly &amp; Monthly →</span>
+                </a>
+                <a href="leo-daily-horoscope.html" class="card" style="text-decoration:none; color:inherit; border-color:#f59e0b55;">
+                    <div class="icon" style="color:#f59e0b;" data-zodiac-icon="Leo"></div>
+                    <h3 style="color:#f59e0b;">Leo</h3>
+                    <div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:6px;">Jul 23 – Aug 22</div>
+                    <span class="sign-motto">Read Daily, Weekly &amp; Monthly →</span>
+                </a>
+                <a href="virgo-daily-horoscope.html" class="card" style="text-decoration:none; color:inherit; border-color:#10b98155;">
+                    <div class="icon" style="color:#10b981;" data-zodiac-icon="Virgo"></div>
+                    <h3 style="color:#10b981;">Virgo</h3>
+                    <div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:6px;">Aug 23 – Sep 22</div>
+                    <span class="sign-motto">Read Daily, Weekly &amp; Monthly →</span>
+                </a>
+                <a href="libra-daily-horoscope.html" class="card" style="text-decoration:none; color:inherit; border-color:#ec489955;">
+                    <div class="icon" style="color:#ec4899;" data-zodiac-icon="Libra"></div>
+                    <h3 style="color:#ec4899;">Libra</h3>
+                    <div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:6px;">Sep 23 – Oct 22</div>
+                    <span class="sign-motto">Read Daily, Weekly &amp; Monthly →</span>
+                </a>
+                <a href="scorpio-daily-horoscope.html" class="card" style="text-decoration:none; color:inherit; border-color:#9333ea55;">
+                    <div class="icon" style="color:#9333ea;" data-zodiac-icon="Scorpio"></div>
+                    <h3 style="color:#9333ea;">Scorpio</h3>
+                    <div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:6px;">Oct 23 – Nov 21</div>
+                    <span class="sign-motto">Read Daily, Weekly &amp; Monthly →</span>
+                </a>
+                <a href="sagittarius-daily-horoscope.html" class="card" style="text-decoration:none; color:inherit; border-color:#8b5cf655;">
+                    <div class="icon" style="color:#8b5cf6;" data-zodiac-icon="Sagittarius"></div>
+                    <h3 style="color:#8b5cf6;">Sagittarius</h3>
+                    <div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:6px;">Nov 22 – Dec 21</div>
+                    <span class="sign-motto">Read Daily, Weekly &amp; Monthly →</span>
+                </a>
+                <a href="capricorn-daily-horoscope.html" class="card" style="text-decoration:none; color:inherit; border-color:#64748b55;">
+                    <div class="icon" style="color:#64748b;" data-zodiac-icon="Capricorn"></div>
+                    <h3 style="color:#64748b;">Capricorn</h3>
+                    <div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:6px;">Dec 22 – Jan 19</div>
+                    <span class="sign-motto">Read Daily, Weekly &amp; Monthly →</span>
+                </a>
+                <a href="aquarius-daily-horoscope.html" class="card" style="text-decoration:none; color:inherit; border-color:#06b6d455;">
+                    <div class="icon" style="color:#06b6d4;" data-zodiac-icon="Aquarius"></div>
+                    <h3 style="color:#06b6d4;">Aquarius</h3>
+                    <div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:6px;">Jan 20 – Feb 18</div>
+                    <span class="sign-motto">Read Daily, Weekly &amp; Monthly →</span>
+                </a>
+                <a href="pisces-daily-horoscope.html" class="card" style="text-decoration:none; color:inherit; border-color:#3b82f655;">
+                    <div class="icon" style="color:#3b82f6;" data-zodiac-icon="Pisces"></div>
+                    <h3 style="color:#3b82f6;">Pisces</h3>
+                    <div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:6px;">Feb 19 – Mar 20</div>
+                    <span class="sign-motto">Read Daily, Weekly &amp; Monthly →</span>
+                </a>
+            </div>
+        </section>
+    </div>
+    <footer class="site-footer">
+        <p>&copy; 2026 Astro Insight. All rights reserved.</p>
+        <p style="font-size: 0.8rem; color: var(--text-muted, #94a3b8); margin: 6px 0 12px; opacity: 0.85;">For entertainment and self-reflection purposes only. Not medical, legal, or financial advice.</p>
+        <div class="footer-links">
+            <a href="../pages/about.html">About</a><span class="divider">|</span>
+            <a href="../pages/privacy.html">Privacy Policy</a><span class="divider">|</span>
+            <a href="../pages/terms.html">Terms &amp; Conditions</a><span class="divider">|</span>
+            <a href="../pages/helpcenter.html">Help Center</a><span class="divider">|</span>
+            <a href="../pages/support.html">Contact Support</a><span class="divider">|</span>
+            <a href="#" onclick="if(window.showCookieBanner) window.showCookieBanner(); return false;">Cookie Settings</a>
+        </div>
+        <div class="social-links">
+            <a href="https://www.instagram.com/_astroinsight_/" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://www.facebook.com/profile.php?id=61589576716944" target="_blank" rel="noopener">Facebook</a>
+            <a href="https://x.com/_Astro_Insight_" target="_blank" rel="noopener">X</a>
+            <a href="https://www.pinterest.com/astroinsightspace/" target="_blank" rel="noopener">Pinterest</a>
+            <a href=\"https://www.threads.com/@_astroinsight_\" target=\"_blank\" rel=\"noopener\">Threads</a>
+        </div>
+    </footer>
+    <script src="../js/utils.js" defer></script>
+    <script src="../js/canvas.js" defer></script>
+    <script src="../js/ui.js" defer></script>
+    <script src="../js/widgets.js" defer></script>
+    <script src="../js/cookie-consent.js" defer></script>
+</body>
+</html>

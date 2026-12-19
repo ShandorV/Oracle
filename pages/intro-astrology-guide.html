@@ -50,7 +50,7 @@
     </script>
 
     <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtm.js?id=G-3JWNX7110N"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3JWNX7110N"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
@@ -58,7 +58,7 @@
         gtag('config', 'G-3JWNX7110N');
     </script>
     <!-- SEO Meta Tags -->
-    <title>Astrology for Beginners: Zodiac Signs, Birth Charts & Stars | Astro Insight</title>
+    <title>Astrology for Beginners: Signs &amp; Birth Charts | Astro Insight</title>
     <meta name="description" content="A comprehensive beginner's guide to astrology vs astronomy, zodiac signs, birth charts, and the deeper symbolic meanings behind the stars.">
     <link rel="canonical" href="https://astroinsight.space/pages/intro-astrology-guide.html">
 
@@ -68,6 +68,10 @@
     <meta property="og:title" content="Astrology for Beginners: Zodiac Signs, Birth Charts, and the Meaning Behind the Stars">
     <meta property="og:description" content="Discover the foundations of astrology, how birth charts work, and why the sky mirrors the world inside us.">
     <meta property="og:image" content="https://astroinsight.space/image/cica.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Astrology for Beginners: Zodiac Signs, Birth Charts, and the Meaning Behind the Stars">
+    <meta name="twitter:description" content="Discover the foundations of astrology, how birth charts work, and why the sky mirrors the world inside us.">
+    <meta name="twitter:image" content="https://astroinsight.space/image/cica.webp">
     <!-- Structured Data (Schema.org) for Google Indexing -->
     <script type="application/ld+json">
 {
@@ -99,19 +103,39 @@
     </script>
 
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/style.css?v=20261129">
+    <link rel="stylesheet" href="../css/style.css?v=20261217d">
 <!-- === ASTRO INSIGHT FAVICON & APP SET === -->
 <link rel="icon" type="image/x-icon" href="../icon/logo.ico">
 <link rel="icon" type="image/png" sizes="192x192" href="../icon/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../icon/apple-touch-icon.png">
-<meta name="theme-color" content="#0f172a"> </head>
+<meta name="theme-color" content="#0f172a">     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://astroinsight.space/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Astrology for Beginners: Zodiac Signs, Birth Charts & Stars",
+      "item": "https://astroinsight.space/pages/intro-astrology-guide.html"
+    }
+  ]
+}
+    </script>
+</head>
 <body>
     
     <canvas id="starlight-canvas"></canvas>
 
     <!-- Navigation -->
    <nav class="navbar">
-        <a href="/" class="nav-logo-link" style="text-decoration: none; color: inherit; display: inline-flex;">
+        <a href="../index.html" class="nav-logo-link" style="text-decoration: none; color: inherit; display: inline-flex;">
             <div class="nav-logo">
                 <div class="logo-svg-container" id="site-logo-container"></div>
                 <span class="nav-title">Astro Insight</span>
@@ -119,7 +143,9 @@
         </a>
 
         <div class="nav-links" id="desktopNav">
-            <a href="/">Home</a>
+            <a href="../horoscopes/index.html">Horoscopes</a>
+            <a href="../compatibility/index.html">Compatibility</a>
+            <a href="../pages/calculators.html">Calculators</a>
             <a href="../pages/games.html">Astro Games</a>
             <a href="../pages/articles.html">Articles</a>
         </div> 
@@ -130,11 +156,18 @@
     </nav>
 
     <div class="mobile-menu" id="mobileMenu">
-        <span class="close-menu" onclick="toggleMobileMenu()">&times;</span>
-        
-        <a href="/" onclick="toggleMobileMenu()">Home</a>
+        <span class="close-menu" role="button" aria-label="Close menu" tabindex="0" onclick="toggleMobileMenu()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleMobileMenu();}">&times;</span>
+
+        <a href="../horoscopes/index.html" onclick="toggleMobileMenu()">Horoscopes</a>
+        <a href="../compatibility/index.html" onclick="toggleMobileMenu()">Compatibility</a>
+        <a href="../pages/calculators.html" onclick="toggleMobileMenu()">Calculators</a>
         <a href="../pages/games.html" onclick="toggleMobileMenu()">Astro Games</a>
         <a href="../pages/articles.html" onclick="toggleMobileMenu()">Articles</a>
+
+        <button class="reset-btn" onclick="clearAura(); toggleMobileMenu()"
+            style="margin-top: 15px; font-size: 1.2rem; padding: 10px 20px;">
+            Clear Aura ✦
+        </button>
     </div>
 
     <!-- Main Article Body -->
@@ -314,6 +347,7 @@
              <a href="https://www.facebook.com/profile.php?id=61589576716944" target="_blank" rel="noopener">Facebook</a>
              <a href="https://x.com/_Astro_Insight_" target="_blank" rel="noopener">X</a>
              <a href="https://www.pinterest.com/astroinsightspace/" target="_blank" rel="noopener">Pinterest</a>
+             <a href=\"https://www.threads.com/@_astroinsight_\" target=\"_blank\" rel=\"noopener\">Threads</a>
         </div>
     </footer>
 

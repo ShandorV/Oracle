@@ -50,7 +50,7 @@
     </script>
 
     <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtm.js?id=G-3JWNX7110N"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3JWNX7110N"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
@@ -58,13 +58,13 @@
         gtag('config', 'G-3JWNX7110N');
     </script>
     <title>Terms and Conditions | Astro Insight</title>
-    <meta name="description" content="Terms and Conditions governing the use of Astro Insight website, free services, and digital products.">
+    <meta name="description" content="Terms and Conditions governing the use of Astro Insight website, free astrology tools, horoscopes, Tarot spreads, and cosmic guides.">
     <link rel="canonical" href="https://astroinsight.space/pages/terms.html">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://astroinsight.space/pages/terms.html">
     <meta property="og:title" content="Terms and Conditions | Astro Insight">
-    <meta property="og:description" content="Terms and Conditions governing the use of Astro Insight website, free services, and digital products.">
-    <meta property="og:image" content="https://astroinsight.space/image/cica.webp">
+    <meta property="og:description" content="Terms and Conditions governing the use of Astro Insight website, free astrology tools, horoscopes, Tarot spreads, and cosmic guides.">
+    <meta property="og:image" content="https://astroinsight.space/image/og-astro-insight.png">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/style.css?v=20261129">
 <!-- === ASTRO INSIGHT FAVICON & APP SET === -->
@@ -76,7 +76,7 @@
     <canvas id="starlight-canvas"></canvas>
 
     <nav class="navbar">
-        <a href="/" class="nav-logo-link" style="text-decoration: none; color: inherit; display: inline-flex;">
+        <a href="../index.html" class="nav-logo-link" style="text-decoration: none; color: inherit; display: inline-flex;">
             <div class="nav-logo">
                 <div class="logo-svg-container" id="site-logo-container"></div>
                 <span class="nav-title">Astro Insight</span>
@@ -84,7 +84,9 @@
         </a>
 
         <div class="nav-links" id="desktopNav">
-            <a href="/">Home</a>
+            <a href="../horoscopes/index.html">Horoscopes</a>
+            <a href="../compatibility/index.html">Compatibility</a>
+            <a href="../pages/calculators.html">Calculators</a>
             <a href="../pages/games.html">Astro Games</a>
             <a href="../pages/articles.html">Articles</a>
         </div> 
@@ -95,17 +97,24 @@
     </nav>
 
     <div class="mobile-menu" id="mobileMenu">
-        <span class="close-menu" onclick="toggleMobileMenu()">&times;</span>
-        
-        <a href="/" onclick="toggleMobileMenu()">Home</a>
+        <span class="close-menu" role="button" aria-label="Close menu" tabindex="0" onclick="toggleMobileMenu()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleMobileMenu();}">&times;</span>
+
+        <a href="../horoscopes/index.html" onclick="toggleMobileMenu()">Horoscopes</a>
+        <a href="../compatibility/index.html" onclick="toggleMobileMenu()">Compatibility</a>
+        <a href="../pages/calculators.html" onclick="toggleMobileMenu()">Calculators</a>
         <a href="../pages/games.html" onclick="toggleMobileMenu()">Astro Games</a>
         <a href="../pages/articles.html" onclick="toggleMobileMenu()">Articles</a>
+
+        <button class="reset-btn" onclick="clearAura(); toggleMobileMenu()"
+            style="margin-top: 15px; font-size: 1.2rem; padding: 10px 20px;">
+            Clear Aura ✦
+        </button>
     </div>
 
     <main class="terms-container">
         <header class="terms-header">
             <h1>Terms and Conditions</h1>
-            <p class="last-updated">Last Updated: September 2026</p>
+            <p class="last-updated">Last Updated: December 2026</p>
         </header>
 
         <section class="terms-section">
@@ -115,23 +124,24 @@
 
         <section class="terms-section">
             <h2>2. Description of Services</h2>
-            <p>Astro Insight provides free astrological content, horoscopes, and interactive celestial readings. All tools and readings are mathematically and symbolically generated based on user-provided data.</p>
+            <p>Astro Insight provides 100% free astrological content and interactive tools, including daily, weekly, and monthly horoscopes, Cosmic Resonance natal synastry, interactive Tarot spreads, astrology calculators (Moon, Venus, Mars, Saturn Return, and Life Path), Astro Games, downloadable share cards, educational articles, and an optional weekly horoscope newsletter. All tools and readings are mathematically and symbolically generated based on user-provided data, with no user account or payment required.</p>
         </section>
 
         <section class="terms-section">
-            <h2>3. Entertainment & Medical Disclaimer</h2>
-            <p>All content, readings, and games provided by Astro Insight are strictly for entertainment, educational, and self-reflection purposes only.</p>
+            <h2>3. Entertainment, Financial &amp; Medical Disclaimer</h2>
+            <p>All content, readings, calculators, Tarot spreads, and games provided by Astro Insight are strictly for entertainment, educational, and self-reflection purposes only.</p>
             <ul>
-                <li>Astrology is not an exact science.</li>
-                <li>Our content does not constitute, and should not be used as a substitute for, professional medical, legal, financial, or psychological advice, diagnosis, or treatment.</li>
+                <li>Astrology, Tarot, and numerology are symbolic systems, not exact sciences.</li>
+                <li>Our content—including financial astrology and wealth-themed articles—does not constitute, and should not be used as a substitute for, professional medical, legal, financial, investment, or psychological advice, diagnosis, or treatment.</li>
                 <li>Astro Insight assumes no liability for any actions, decisions, or life changes you make based on our content. Always consult a licensed professional for serious matters.</li>
             </ul>
         </section>
 
         <section class="terms-section">
-            <h2>4. Intellectual Property & Acceptable Use</h2>
-            <p>All content on Astro Insight (text, logos, graphics, and algorithms) is the exclusive property of Astro Insight and is protected by international copyright laws.</p>
+            <h2>4. Intellectual Property &amp; Acceptable Use</h2>
+            <p>All content on Astro Insight (text, logos, custom zodiac graphics, share-card templates, and algorithms) is the exclusive property of Astro Insight and is protected by international copyright laws.</p>
             <ul>
+                <li><strong>Personal Sharing:</strong> You are welcome to share generated Astro Insight Story/Share Cards on personal social media (such as Instagram, Threads, X, Facebook, or Pinterest) with attribution intact.</li>
                 <li><strong>Prohibited Use:</strong> You may not resell, redistribute, modify, or commercially exploit our content. Furthermore, you may not use bots, scrapers, or automated tools to extract data from our website.</li>
             </ul>
         </section>
@@ -180,6 +190,7 @@
         <a href="https://www.facebook.com/profile.php?id=61589576716944" target="_blank" rel="noopener">Facebook</a>
         <a href="https://x.com/_Astro_Insight_" target="_blank" rel="noopener">X</a>
         <a href="https://www.pinterest.com/astroinsightspace/" target="_blank" rel="noopener">Pinterest</a>
+        <a href="https://www.threads.com/@_astroinsight_" target="_blank" rel="noopener">Threads</a>
     </div>
 </footer> <script src="../js/utils.js" defer></script>
     <script src="../js/canvas.js" defer></script>
