@@ -551,7 +551,15 @@ document.addEventListener("DOMContentLoaded", () => {
         { slug: "how-to-keep-a-modern-grimoire.html", title: "How to Keep a Modern Grimoire", badge: "Guide", type: "img", src: "how-to-keep-a-modern-grimoire.webp", desc: "Journaling transits, Tarot pulls, and personal patterns without the fluff." },
         { slug: "name-numerology-explained.html", title: "Name Numerology Explained", badge: "Guide", type: "img", src: "name-numerology-explained.webp", desc: "Pythagorean letters, Expression, Soul Urge, and Personality numbers decoded." },
         { slug: "scrying-seers-sphere-guide.html", title: "Scrying & The Seer’s Sphere", badge: "Guide", type: "img", src: "scrying-seers-sphere-guide.webp", desc: "What crystal balls and scrying symbolize for stillness and intuitive focus." },
-        { slug: "four-elements-astrology-tarot.html", title: "Four Elements in Astrology & Tarot", badge: "Guide", type: "img", src: "four-elements-astrology-tarot.webp", desc: "Balancing Fire (Wands), Earth (Pentacles), Air (Swords), and Water (Cups)." }
+        { slug: "four-elements-astrology-tarot.html", title: "Four Elements in Astrology & Tarot", badge: "Guide", type: "img", src: "four-elements-astrology-tarot.webp", desc: "Balancing Fire (Wands), Earth (Pentacles), Air (Swords), and Water (Cups)." },
+        { slug: "tarot-cards-for-money-bowl.html", title: "Best Tarot Cards for a Money Bowl", badge: "Guide", type: "img", src: "tarot-cards-for-money-bowl.webp", desc: "Top Pentacles & Major Arcana for abundance, safe setup tips, and cards to avoid." },
+        { slug: "money-blockage-tarot-spread.html", title: "Money Blockage Tarot Spread", badge: "Guide", type: "img", src: "money-blockage-tarot-spread.webp", desc: "A 5-card diagnostic reading to spot hidden financial blocks by Tarot suit." },
+        { slug: "jupiter-transit-2nd-house-leo.html", title: "Jupiter Transit 2nd House in Leo (2026–2027)", badge: "Guide", type: "img", src: "jupiter-transit-2nd-house-leo.webp", desc: "Money growth, the Dec 2026–Apr 2027 retrograde audit, and Rising sign impacts." },
+        { slug: "saturn-transit-2nd-house-aries.html", title: "Saturn Transit 2nd House in Aries (2026–2028)", badge: "Guide", type: "img", src: "saturn-transit-2nd-house-aries.webp", desc: "Surviving the 2026–2028 financial squeeze, key dates, and building durable wealth." },
+        { slug: "pluto-in-aquarius-money.html", title: "Pluto in Aquarius & Money (2027)", badge: "Guide", type: "img", src: "pluto-in-aquarius-money.webp", desc: "Generational wealth, the AI shift, and Pluto in the 2nd House for 2027." },
+        { slug: "north-node-uranus-2nd-house-transit.html", title: "North Node & Uranus in 2nd House", badge: "Guide", type: "img", src: "north-node-uranus-2nd-house-transit.webp", desc: "Financial autonomy, sudden Uranus income shifts, and navigating 2nd House transits." },
+        { slug: "part-of-fortune-in-2nd-house.html", title: "Part of Fortune in the 2nd House", badge: "Guide", type: "img", src: "part-of-fortune-in-2nd-house.webp", desc: "The hidden Hellenistic wealth indicator in your birth chart decoded by sign and element." },
+        { slug: "does-saturn-in-2nd-house-give-wealth.html", title: "Does Saturn in the 2nd House Give Wealth?", badge: "Guide", type: "img", src: "does-saturn-in-2nd-house-give-wealth.webp", desc: "The grounded truth about natal Saturn in the 2nd House, self-worth, and lasting wealth." }
     ];
 
     const currentPath = window.location.pathname.split("/").pop() || "index.html";
@@ -582,7 +590,10 @@ document.addEventListener("DOMContentLoaded", () => {
             "mutable-fire-ninth-house-sagittarius.html", "cardinal-water-fourth-house-cancer.html", "cardinal-earth-winter-solstice-capricorn.html",
             "eclipse-season-explained.html", "mercury-retrograde-survival-guide.html", "saturn-return-coming-of-age.html", "venus-retrograde-guide.html",
             "new-moon-vs-full-moon-rituals.html", "how-tarot-actually-works.html", "how-to-keep-a-modern-grimoire.html",
-            "name-numerology-explained.html", "scrying-seers-sphere-guide.html", "four-elements-astrology-tarot.html"
+            "name-numerology-explained.html", "scrying-seers-sphere-guide.html", "four-elements-astrology-tarot.html",
+            "tarot-cards-for-money-bowl.html", "money-blockage-tarot-spread.html", "jupiter-transit-2nd-house-leo.html",
+            "saturn-transit-2nd-house-aries.html", "pluto-in-aquarius-money.html", "north-node-uranus-2nd-house-transit.html",
+            "part-of-fortune-in-2nd-house.html", "does-saturn-in-2nd-house-give-wealth.html"
         ];
         let folder = "zodiac/";
         if (planets.includes(slug)) folder = "planets/";
