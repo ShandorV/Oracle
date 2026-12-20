@@ -159,7 +159,7 @@
                 <div class="calc-pill"><span>Second Saturn Return</span><strong>${fmt(secondStart)} – ${fmt(secondEnd)}</strong><small>Exact peak around ${fmt(secondPeak)}</small></div>
             </div>
             <div class="share-card-actions">
-                <a href="../articles/guides/saturn-return-coming-of-age.html" class="glow-btn outline" style="text-decoration:none;">Read the Saturn Return Guide</a>
+                <a href="../articles/guides/saturn-return.html" class="glow-btn outline" style="text-decoration:none;">Read the Saturn Return Guide</a>
             </div>
         `;
     };

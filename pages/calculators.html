@@ -68,6 +68,29 @@
       "description": "Free Moon Sign, Venus Sign, Mars Sign, Saturn Return, and Life Path Number calculators."
     }
     </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do I need my exact birth time for Moon, Venus, and Mars signs?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Venus and Mars move slowly enough that your birth date alone identifies their sign accurately on most days. The Moon changes sign roughly every 2.5 days, so if you were born near a cusp day, adding an exact birth time later can double-check the boundary." }
+        },
+        {
+          "@type": "Question",
+          "name": "When do your first and second Saturn Returns happen?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Because Saturn takes roughly 29.5 years to orbit the Sun, most people experience their first Saturn Return between ages 27 and 30, their second between ages 56 and 60, and (if fortunate) a third between ages 84 and 88." }
+        },
+        {
+          "@type": "Question",
+          "name": "How is a Life Path Number calculated?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Pythagorean numerology reduces your birth month, day, and year separately to single digits—while preserving Master Numbers 11, 22, and 33—and sums them into your core Life Path number." }
+        }
+      ]
+    }
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -191,6 +214,30 @@
                 <button type="button" class="glow-btn" onclick="calculateLifePath()">Reveal Number</button>
             </div>
             <div id="lifePathResult" class="calc-output"></div>
+        </section>
+
+        <section style="max-width: 780px; margin: 36px auto 0; text-align: left; line-height: 1.75; color: var(--text-muted);">
+            <h2 style="font-size: 1.45rem; color: var(--glow-color); margin-bottom: 14px;">About These Calculators</h2>
+            <h3 style="font-size: 1.1rem; color: var(--text-main); margin: 16px 0 6px;">Moon, Venus &amp; Mars Placements</h3>
+            <p style="margin-bottom: 12px;">Your Sun sign is only the opening line of a natal chart. The <strong>Moon</strong> describes your emotional habits and what makes you feel safe; <strong>Venus</strong> shows how you attract, value, and give affection; and <strong>Mars</strong> governs drive, desire, and how you handle friction. Enter any birth date above to compute all three alongside your Sun sign—then compare two charts inside our <a href="../compatibility/index.html" style="color: var(--glow-color);">Compatibility Matrix</a>.</p>
+            <h3 style="font-size: 1.1rem; color: var(--text-main); margin: 16px 0 6px;">Saturn Return Timeline</h3>
+            <p style="margin-bottom: 12px;">Saturn takes about 29.5 years to circle the zodiac and return to the exact sign it occupied when you were born. Those windows—ages 27–30 and 56–60—act as structural reality checks around career, relationships, and boundaries. Read our full <a href="../articles/guides/saturn-return.html" style="color: var(--glow-color);">Saturn Return Guide</a> for how to work with the transit instead of fighting it.</p>
+            <h3 style="font-size: 1.1rem; color: var(--text-main); margin: 16px 0 6px;">Life Path Number (Numerology)</h3>
+            <p style="margin-bottom: 20px;">Using traditional Pythagorean reduction, your birth date condenses into a single digit from 1 to 9—or a preserved Master Number (11, 22, or 33). Explore how numerology complements astrology in our <a href="../articles/guides/name-numerology-explained.html" style="color: var(--glow-color);">Name Numerology Explained</a> guide.</p>
+
+            <h2 style="font-size: 1.45rem; color: var(--glow-color); margin: 26px 0 12px;">Frequently Asked Questions</h2>
+            <details style="margin-bottom: 12px; background: rgba(255,255,255,0.03); border: 1px solid rgba(212,175,55,0.2); border-radius: 10px; padding: 12px 16px;">
+                <summary style="cursor: pointer; color: var(--text-main); font-weight: 600;">Do I need my exact birth time for Moon, Venus, and Mars signs?</summary>
+                <p style="margin: 10px 0 0;">Venus and Mars move slowly enough that your birth date alone identifies their sign accurately on most days. The Moon changes sign roughly every 2.5 days, so if you were born near a cusp day, double-checking with an exact birth time can confirm the boundary.</p>
+            </details>
+            <details style="margin-bottom: 12px; background: rgba(255,255,255,0.03); border: 1px solid rgba(212,175,55,0.2); border-radius: 10px; padding: 12px 16px;">
+                <summary style="cursor: pointer; color: var(--text-main); font-weight: 600;">When do your first and second Saturn Returns happen?</summary>
+                <p style="margin: 10px 0 0;">Most people experience their first Saturn Return between ages 27 and 30, their second between ages 56 and 60, and a third between ages 84 and 88.</p>
+            </details>
+            <details style="background: rgba(255,255,255,0.03); border: 1px solid rgba(212,175,55,0.2); border-radius: 10px; padding: 12px 16px;">
+                <summary style="cursor: pointer; color: var(--text-main); font-weight: 600;">How is a Life Path Number calculated?</summary>
+                <p style="margin: 10px 0 0;">Pythagorean numerology reduces your birth month, day, and year separately to single digits—while preserving Master Numbers 11, 22, and 33—and sums them into your core Life Path number.</p>
+            </details>
         </section>
 
     </div>
