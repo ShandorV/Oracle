@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        window.gtag = gtag;
+        (function () {
+            var COOKIE_KEY = 'astro_cookie_consent';
+            var isGPCActivated = !!(navigator.globalPrivacyControl || window.globalPrivacyControl);
+            var savedConsent = null;
+            try { savedConsent = localStorage.getItem(COOKIE_KEY); } catch (e) {}
+            function getConsentPayload(state) {
+                var isGranted = state === 'granted';
+                var isNecessary = state === 'necessary';
+                return {
+                    'analytics_storage': isGranted ? 'granted' : 'denied',
+                    'ad_storage': isGranted ? 'granted' : 'denied',
+                    'ad_user_data': isGranted ? 'granted' : 'denied',
+                    'ad_personalization': isGranted ? 'granted' : 'denied',
+                    'functionality_storage': (isGranted || isNecessary) ? 'granted' : 'denied',
+                    'personalization_storage': (isGranted || isNecessary) ? 'granted' : 'denied',
+                    'security_storage': 'granted',
+                    'restricted_data_processing': !isGranted
+                };
+            }
+            var initialState = isGPCActivated ? 'denied' : ((savedConsent === 'granted' || savedConsent === 'denied' || savedConsent === 'necessary') ? savedConsent : 'denied');
+            if (isGPCActivated) { try { localStorage.setItem(COOKIE_KEY, 'denied'); } catch (e) {} }
+            gtag('consent', 'default', getConsentPayload(initialState));
+            window.__astroConsent = { COOKIE_KEY: COOKIE_KEY, isGPCActivated: isGPCActivated, savedConsent: savedConsent, getConsentPayload: getConsentPayload };
+        })();
+    </script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3JWNX7110N"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-3JWNX7110N');
+    </script>
+
+    <title>Astrology Eclipse Calculator (2026–2028): Solar &amp; Lunar Impact | Astro Insight</title>
+    <meta name="description" content="Free astrology eclipse calculator for 2026–2028. Enter your birth date and optional Rising sign to see exact Solar &amp; Lunar eclipses activating your chart, aspects, and houses.">
+    <link rel="canonical" href="https://astroinsight.space/eclipse-calculator">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Astrology Eclipse Calculator (2026–2028) | Astro Insight">
+    <meta property="og:description" content="Discover which 2026–2028 Solar and Lunar eclipses activate your Sun sign, degree, and Whole Sign House for free.">
+    <meta property="og:url" content="https://astroinsight.space/eclipse-calculator">
+    <meta property="og:image" content="https://astroinsight.space/image/eclipse-season-explained.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Astrology Eclipse Calculator (2026–2028) | Astro Insight">
+    <meta name="twitter:description" content="See which Solar and Lunar eclipses aspect your birth chart and activate your houses in 2026, 2027, and 2028.">
+    <meta name="twitter:image" content="https://astroinsight.space/image/eclipse-season-explained.webp">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Astro Insight Eclipse Calculator (2026–2028)",
+      "url": "https://astroinsight.space/eclipse-calculator",
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "All",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "description": "Free astrology eclipse calculator showing how 2026–2028 Solar and Lunar eclipses aspect your natal Sun and activate your Whole Sign Houses."
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I know if a 2026–2028 eclipse affects my birth chart?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Enter your birth date in the calculator above. It estimates your natal Sun sign and degree and flags every 2026–2028 Solar and Lunar eclipse that forms a tight conjunction (0°), opposition (180°), square (90°), trine (120°), or sextile (60°) within a 5° orb." }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between a Solar Eclipse and a Lunar Eclipse in astrology?",
+          "acceptedAnswer": { "@type": "Answer", "text": "A Solar Eclipse is a supercharged New Moon that typically opens new chapters, external beginnings, or sudden course corrections. A Lunar Eclipse is a supercharged Full Moon that brings emotional clarity, culminations, and endings." }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need my birth time to use an eclipse calculator?",
+          "acceptedAnswer": { "@type": "Answer", "text": "You can check Sun-sign degree aspects with just your birth date. Adding your Rising sign (Ascendant) lets the calculator map each eclipse to its exact Whole Sign House—showing the specific area of life (career, love, home, finances) being activated." }
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://astroinsight.space/" },
+        { "@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://astroinsight.space/pages/calculators.html" },
+        { "@type": "ListItem", "position": 3, "name": "Eclipse Calculator", "item": "https://astroinsight.space/eclipse-calculator" }
+      ]
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css?v=20261217d">
+    <link rel="stylesheet" href="../css/sub.css">
+
+    <link rel="manifest" href="../manifest.json">
+    <link rel="icon" href="../favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="48x48" href="../icon/icon-48.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="../icon/icon-192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../icon/apple-touch-icon.png">
+    <meta name="theme-color" content="#0f172a">
+    <style>
+        .eclipse-card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 20px; }
+        .eclipse-card { background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(212, 175, 55, 0.28); border-radius: 12px; padding: 18px; text-align: left; }
+        .eclipse-card.strong { border-color: rgba(212, 175, 55, 0.75); box-shadow: 0 0 18px rgba(212, 175, 55, 0.12); }
+        .eclipse-badge { display: inline-block; font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; margin-bottom: 8px; }
+        .eclipse-badge.solar { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
+        .eclipse-badge.lunar { background: rgba(147, 51, 234, 0.18); color: #d8b4fe; border: 1px solid rgba(147, 51, 234, 0.4); }
+        .eclipse-meta { font-size: 0.88rem; color: var(--text-muted); margin: 4px 0; }
+        .eclipse-table-wrap { overflow-x: auto; margin-top: 18px; }
+        .eclipse-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.94rem; }
+        .eclipse-table th { padding: 12px 10px; color: var(--glow-color); border-bottom: 2px solid rgba(212, 175, 55, 0.45); white-space: nowrap; }
+        .eclipse-table td { padding: 11px 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); color: var(--text-main); }
+        .eclipse-filter-bar { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 14px 0 6px; }
+    </style>
+</head>
+
+<body>
+    <canvas id="starlight-canvas" aria-hidden="true"></canvas>
+
+    <nav class="navbar">
+        <a href="../index.html" class="nav-logo-link" aria-label="Astro Insight Home" style="text-decoration: none; color: inherit; display: inline-flex;">
+            <div class="nav-logo">
+                <div class="logo-svg-container" id="site-logo-container"></div>
+                <span class="nav-title" id="site-title-container">Astro Insight</span>
+            </div>
+        </a>
+
+        <div class="nav-links" id="desktopNav">
+            <a href="../horoscopes/index.html">Horoscopes</a>
+            <a href="../compatibility/index.html">Compatibility</a>
+            <a href="../pages/calculators.html">Calculators</a>
+            <a href="../pages/games.html">Astro Games</a>
+            <a href="../pages/articles.html">Articles</a>
+        </div>
+
+        <div class="hamburger" role="button" aria-label="Toggle mobile menu" aria-expanded="false" tabindex="0" onclick="toggleMobileMenu()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleMobileMenu();}">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <span class="close-menu" role="button" aria-label="Close menu" tabindex="0" onclick="toggleMobileMenu()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleMobileMenu();}">&times;</span>
+        <a href="../horoscopes/index.html" onclick="toggleMobileMenu()">Horoscopes</a>
+        <a href="../compatibility/index.html" onclick="toggleMobileMenu()">Compatibility</a>
+        <a href="../pages/calculators.html" onclick="toggleMobileMenu()">Calculators</a>
+        <a href="../pages/games.html" onclick="toggleMobileMenu()">Astro Games</a>
+        <a href="../pages/articles.html" onclick="toggleMobileMenu()">Articles</a>
+        <button class="reset-btn" onclick="clearAura(); toggleMobileMenu()" style="margin-top: 15px; font-size: 1.2rem; padding: 10px 20px;">Clear Aura</button>
+    </div>
+
+    <div class="container arcade-shell">
+        <header class="arcade-hub-header">
+            <span class="editorial-eyebrow">Transit Tool &bull; 2026–2028</span>
+            <h1>Astrology Eclipse Calculator</h1>
+            <p class="subtitle">Enter your birth date (and optional Rising sign) to see which upcoming Solar &amp; Lunar eclipses aspect your natal Sun and activate your Whole Sign Houses.</p>
+        </header>
+
+        <section class="calc-panel active" style="display:block;">
+            <h2>Check Your Personal Eclipse Transits</h2>
+            <p class="subtitle">Calculates exact major aspects (Conjunction, Opposition, Square, Trine, Sextile) within a 5° orb across all 14 eclipses from 2026 to 2028.</p>
+            <div class="calc-input-bar" style="flex-wrap: wrap;">
+                <div class="calc-field">
+                    <label for="ecBirthDate">Birth Date</label>
+                    <input type="date" id="ecBirthDate" value="1997-08-20" min="1900-01-01" max="2028-12-31">
+                </div>
+                <div class="calc-field">
+                    <label for="ecRising">Rising Sign (Optional, for Houses)</label>
+                    <select id="ecRising" style="background: rgba(15,23,42,0.85); color: var(--text-main); border: 1px solid rgba(212,175,55,0.35); border-radius: 8px; padding: 10px 12px; font-size: 0.96rem;">
+                        <option value="">Unknown / Skip Houses</option>
+                        <option value="0">Aries Rising</option>
+                        <option value="1">Taurus Rising</option>
+                        <option value="2">Gemini Rising</option>
+                        <option value="3">Cancer Rising</option>
+                        <option value="4">Leo Rising</option>
+                        <option value="5">Virgo Rising</option>
+                        <option value="6">Libra Rising</option>
+                        <option value="7">Scorpio Rising</option>
+                        <option value="8">Sagittarius Rising</option>
+                        <option value="9">Capricorn Rising</option>
+                        <option value="10">Aquarius Rising</option>
+                        <option value="11">Pisces Rising</option>
+                    </select>
+                </div>
+                <button type="button" class="glow-btn" onclick="calculateEclipseImpact()">Calculate Eclipses</button>
+            </div>
+            <div id="eclipseResult" class="calc-output" style="margin-top: 22px;"></div>
+        </section>
+
+        <section style="max-width: 900px; margin: 36px auto 0;">
+            <h2 style="font-size: 1.55rem; color: var(--glow-color);">2026–2028 Solar &amp; Lunar Eclipse Calendar</h2>
+            <p class="subtitle">Western tropical zodiac degrees. Click a filter to browse Solar or Lunar eclipses only.</p>
+            <div class="eclipse-filter-bar">
+                <button type="button" class="glow-btn" onclick="renderEclipseTable('all', this)">All (14)</button>
+                <button type="button" class="glow-btn outline" onclick="renderEclipseTable('solar', this)">Solar Eclipses</button>
+                <button type="button" class="glow-btn outline" onclick="renderEclipseTable('lunar', this)">Lunar Eclipses</button>
+            </div>
+            <div class="eclipse-table-wrap">
+                <table class="eclipse-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Type</th>
+                            <th>Zodiac Sign &amp; Degree</th>
+                            <th>Axis / Polarity</th>
+                        </tr>
+                    </thead>
+                    <tbody id="eclipseTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section style="max-width: 780px; margin: 40px auto 0; text-align: left; line-height: 1.75; color: var(--text-muted);">
+            <h2 style="font-size: 1.45rem; color: var(--glow-color); margin-bottom: 12px;">How to Read Eclipse Transits in Your Chart</h2>
+            <p style="margin-bottom: 12px;">In astrology, eclipses act like accelerated turning points along the <strong>North and South Lunar Nodes</strong>. Instead of happening in a vacuum, they arrive in pairs roughly every six months. <strong>Solar Eclipses</strong> (New Moons near the Nodes) often initiate new external chapters, while <strong>Lunar Eclipses</strong> (Full Moons near the Nodes) tend to bring culminations, revelations, or emotional releases.</p>
+            <p style="margin-bottom: 16px;">Tight aspects (within <strong>0°–3°</strong>) to your natal Sun feel loudest and most personal. Adding your Rising sign above maps each eclipse using <strong>Whole Sign Houses</strong>—showing whether the spotlight lands on your career (10th House), relationships (7th House), finances (2nd/8th House), or personal identity (1st House).</p>
+
+            <div class="directory-pills" style="margin: 18px 0 26px;">
+                <a class="directory-pill" href="../articles/guides/eclipse-season-explained.html">Eclipse Season Explained</a>
+                <a class="directory-pill" href="../articles/guides/lunar-nodes.html">North &amp; South Lunar Nodes</a>
+                <a class="directory-pill" href="../pages/calculators.html">Moon, Venus &amp; Saturn Calculators</a>
+                <a class="directory-pill" href="../horoscopes/index.html">Daily &amp; Weekly Horoscopes</a>
+            </div>
+
+            <h2 style="font-size: 1.4rem; color: var(--glow-color); margin-bottom: 12px;">Frequently Asked Questions</h2>
+            <details style="margin-bottom: 12px; background: rgba(255,255,255,0.03); border: 1px solid rgba(212,175,55,0.2); border-radius: 10px; padding: 12px 16px;">
+                <summary style="cursor: pointer; color: var(--text-main); font-weight: 600;">How do I know if a 2026–2028 eclipse affects my birth chart?</summary>
+                <p style="margin: 10px 0 0;">Enter your birth date above to estimate your natal Sun degree and highlight every Solar and Lunar eclipse forming a conjunction, opposition, square, trine, or sextile within a 5° orb.</p>
+            </details>
+            <details style="margin-bottom: 12px; background: rgba(255,255,255,0.03); border: 1px solid rgba(212,175,55,0.2); border-radius: 10px; padding: 12px 16px;">
+                <summary style="cursor: pointer; color: var(--text-main); font-weight: 600;">What is the difference between a Solar Eclipse and a Lunar Eclipse?</summary>
+                <p style="margin: 10px 0 0;">Solar Eclipses fall on New Moons and signal fresh starts or redirected momentum. Lunar Eclipses fall on Full Moons and mark endings, breakthroughs, or emotional clarity.</p>
+            </details>
+            <details style="background: rgba(255,255,255,0.03); border: 1px solid rgba(212,175,55,0.2); border-radius: 10px; padding: 12px 16px;">
+                <summary style="cursor: pointer; color: var(--text-main); font-weight: 600;">Do I need my birth time to use this eclipse calculator?</summary>
+                <p style="margin: 10px 0 0;">No—your birth date alone covers Sun-sign degree aspects. Selecting your Rising sign unlocks Whole Sign House placements so you can see the exact area of life each eclipse activates.</p>
+            </details>
+        </section>
+    </div>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Astro Insight. All rights reserved.</p>
+        <p style="font-size: 0.8rem; color: var(--text-muted, #94a3b8); margin: 6px 0 12px; opacity: 0.85;">For entertainment and self-reflection purposes only. Not medical, legal, or financial advice.</p>
+        <div class="footer-links">
+            <a href="../pages/about.html">About</a><span class="divider">|</span>
+            <a href="../pages/privacy.html">Privacy Policy</a><span class="divider">|</span>
+            <a href="../pages/terms.html">Terms &amp; Conditions</a><span class="divider">|</span>
+            <a href="../pages/helpcenter.html">Help Center</a><span class="divider">|</span>
+            <a href="../pages/support.html">Contact Support</a><span class="divider">|</span>
+            <a href="#" onclick="if(window.showCookieBanner) window.showCookieBanner(); return false;">Cookie Settings</a>
+        </div>
+        <div class="social-links">
+            <a href="https://www.instagram.com/_astroinsight_/" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://www.facebook.com/profile.php?id=61589576716944" target="_blank" rel="noopener">Facebook</a>
+            <a href="https://x.com/_Astro_Insight_" target="_blank" rel="noopener">X</a>
+            <a href="https://www.pinterest.com/astroinsightspace/" target="_blank" rel="noopener">Pinterest</a>
+            <a href="https://www.threads.com/@_astroinsight_" target="_blank" rel="noopener">Threads</a>
+        </div>
+    </footer>
+
+    <script src="../js/utils.js" defer></script>
+    <script src="../js/canvas.js" defer></script>
+    <script src="../js/ui.js" defer></script>
+    <script src="../js/widgets.js" defer></script>
+    <script src="../js/cookie-consent.js" defer></script>
+    <script>
+        (function () {
+            const SIGNS = ['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
+            const HOUSE_THEMES = {
+                1: 'Identity, vitality & fresh personal direction',
+                2: 'Income, pricing, self-worth & resources',
+                3: 'Communication, siblings, writing & local moves',
+                4: 'Home, family roots & emotional foundations',
+                5: 'Romance, creativity, joy & visibility',
+                6: 'Daily routines, health habits & work systems',
+                7: 'Partnerships, marriage, contracts & mirrors',
+                8: 'Shared finances, intimacy & deep transformation',
+                9: 'Travel, higher learning, publishing & worldview',
+                10: 'Career, reputation, leadership & milestones',
+                11: 'Community, friendships & long-range goals',
+                12: 'Rest, closure, solitude & subconscious resets'
+            };
+
+            const ECLIPSES = [
+                { date: '2026-02-17', label: 'Feb 17, 2026', kind: 'solar', subtype: 'Annular Solar Eclipse', sign: 'Aquarius', signIdx: 10, deg: 28.92, axis: 'Aquarius–Leo' },
+                { date: '2026-03-03', label: 'Mar 3, 2026',  kind: 'lunar', subtype: 'Total Lunar Eclipse',   sign: 'Virgo',    signIdx: 5,  deg: 12.85, axis: 'Virgo–Pisces' },
+                { date: '2026-08-12', label: 'Aug 12, 2026', kind: 'solar', subtype: 'Total Solar Eclipse',   sign: 'Leo',      signIdx: 4,  deg: 20.10, axis: 'Leo–Aquarius' },
+                { date: '2026-08-28', label: 'Aug 28, 2026', kind: 'lunar', subtype: 'Partial Lunar Eclipse', sign: 'Pisces',   signIdx: 11, deg: 4.83,  axis: 'Pisces–Virgo' },
+                { date: '2027-02-06', label: 'Feb 6, 2027',  kind: 'solar', subtype: 'Annular Solar Eclipse', sign: 'Aquarius', signIdx: 10, deg: 17.62, axis: 'Aquarius–Leo' },
+                { date: '2027-02-20', label: 'Feb 20, 2027', kind: 'lunar', subtype: 'Penumbral Lunar Eclipse', sign: 'Virgo',  signIdx: 5,  deg: 2.08,  axis: 'Virgo–Pisces' },
+                { date: '2027-07-18', label: 'Jul 18, 2027', kind: 'lunar', subtype: 'Penumbral Lunar Eclipse', sign: 'Capricorn', signIdx: 9, deg: 25.80, axis: 'Capricorn–Cancer' },
+                { date: '2027-08-02', label: 'Aug 2, 2027',  kind: 'solar', subtype: 'Total Solar Eclipse',   sign: 'Leo',      signIdx: 4,  deg: 9.92,  axis: 'Leo–Aquarius' },
+                { date: '2027-08-17', label: 'Aug 17, 2027', kind: 'lunar', subtype: 'Penumbral Lunar Eclipse', sign: 'Aquarius', signIdx: 10, deg: 24.18, axis: 'Aquarius–Leo' },
+                { date: '2028-01-12', label: 'Jan 11–12, 2028', kind: 'lunar', subtype: 'Partial Lunar Eclipse', sign: 'Cancer', signIdx: 3, deg: 21.45, axis: 'Cancer–Capricorn' },
+                { date: '2028-01-26', label: 'Jan 26, 2028', kind: 'solar', subtype: 'Annular Solar Eclipse', sign: 'Aquarius', signIdx: 10, deg: 6.13, axis: 'Aquarius–Leo' },
+                { date: '2028-07-06', label: 'Jul 6, 2028',  kind: 'lunar', subtype: 'Partial Lunar Eclipse', sign: 'Capricorn', signIdx: 9, deg: 15.18, axis: 'Capricorn–Cancer' },
+                { date: '2028-07-22', label: 'Jul 21–22, 2028', kind: 'solar', subtype: 'Total Solar Eclipse', sign: 'Cancer', signIdx: 3, deg: 29.77, axis: 'Cancer–Capricorn' },
+                { date: '2028-12-31', label: 'Dec 31, 2028', kind: 'lunar', subtype: 'Total Lunar Eclipse',   sign: 'Cancer',   signIdx: 3,  deg: 10.53, axis: 'Cancer–Capricorn' }
+            ];
+
+            function norm360(x) { return ((x % 360) + 360) % 360; }
+
+            // Low-order solar ecliptic longitude (~0.02° accuracy, plenty for Sun-degree eclipse orbs)
+            function estimateSunLon(dateStr) {
+                const parts = dateStr.split('-').map(Number);
+                const y = parts[0], m = parts[1], d = parts[2];
+                const jd = Date.UTC(y, m - 1, d, 12, 0, 0) / 86400000 + 2440587.5;
+                const n = jd - 2451545.0;
+                const L = norm360(280.460 + 0.9856474 * n);
+                const g = norm360(357.528 + 0.9856003 * n) * Math.PI / 180;
+                return norm360(L + 1.915 * Math.sin(g) + 0.020 * Math.sin(2 * g));
+            }
+
+            function fmtDeg(d) {
+                const deg = Math.floor(d);
+                const min = Math.round((d - deg) * 60);
+                return `${deg}°${String(min === 60 ? 59 : min).padStart(2, '0')}′`;
+            }
+
+            function findAspect(sunLon, ecLon) {
+                let diff = Math.abs(sunLon - ecLon);
+                if (diff > 180) diff = 360 - diff;
+                const targets = [
+                    { name: 'Conjunction', angle: 0,   orb: 5, tone: 'Direct spotlight — a major reset or turning point on your natal Sun.' },
+                    { name: 'Opposition',  angle: 180, orb: 5, tone: 'Mirror & culmination — relationships, visibility, or competing priorities peak.' },
+                    { name: 'Square',      angle: 90,  orb: 4.5, tone: 'Dynamic friction — pushes a stalled decision into action.' },
+                    { name: 'Trine',       angle: 120, orb: 4.5, tone: 'Supportive flow — doors open more easily when you say yes.' },
+                    { name: 'Sextile',     angle: 60,  orb: 4, tone: 'Opportunity nudge — rewards initiative and conversations.' }
+                ];
+                for (const t of targets) {
+                    const delta = Math.abs(diff - t.angle);
+                    if (delta <= t.orb) return { name: t.name, orb: delta, tone: t.tone };
+                }
+                return null;
+            }
+
+            window.calculateEclipseImpact = function () {
+                const dateVal = document.getElementById('ecBirthDate').value;
+                const risingVal = document.getElementById('ecRising').value;
+                const out = document.getElementById('eclipseResult');
+                if (!dateVal) {
+                    out.innerHTML = '<p style="color:#ef4444;">Please enter a valid birth date.</p>';
+                    return;
+                }
+                const sunLon = estimateSunLon(dateVal);
+                const sunSignIdx = Math.floor(sunLon / 30);
+                const sunSign = SIGNS[sunSignIdx];
+                const sunDeg = sunLon - sunSignIdx * 30;
+                const hasRising = risingVal !== '';
+                const risingIdx = hasRising ? parseInt(risingVal, 10) : -1;
+
+                const hits = [];
+                for (const ec of ECLIPSES) {
+                    const ecLon = ec.signIdx * 30 + ec.deg;
+                    const asp = findAspect(sunLon, ecLon);
+                    if (asp) {
+                        const house = hasRising ? ((ec.signIdx - risingIdx + 12) % 12) + 1 : null;
+                        hits.push({ ec, asp, house });
+                    }
+                }
+
+                let html = `
+                    <div style="background: rgba(212,175,55,0.08); border: 1px solid rgba(212,175,55,0.3); border-radius: 12px; padding: 16px; text-align: center; margin-bottom: 16px;">
+                        <div style="font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em;">Estimated Natal Sun</div>
+                        <div style="font-size: 1.7rem; font-weight: 700; color: var(--glow-color); margin: 4px 0;">${sunSign} at ${fmtDeg(sunDeg)}</div>
+                        <div style="font-size: 0.9rem; color: var(--text-muted);">${hits.length} direct aspect${hits.length === 1 ? '' : 's'} found across 2026–2028 eclipses${hasRising ? ` &bull; ${SIGNS[risingIdx]} Rising Houses` : ''}</div>
+                    </div>
+                `;
+
+                if (hits.length === 0) {
+                    html += `<p style="color: var(--text-muted); text-align:center;">No tight major aspect falls directly on your natal Sun degree from 2026–2028—meaning you’ll mostly feel these eclipses indirectly through your Rising sign house, Moon, Venus, or Mars placements.</p>`;
+                } else {
+                    html += '<div class="eclipse-card-grid">';
+                    for (const h of hits) {
+                        const strong = h.asp.orb <= 2.5 ? ' strong' : '';
+                        const houseLine = h.house
+                            ? `<div class="eclipse-meta"><strong style="color:var(--text-main);">House ${h.house}:</strong> ${HOUSE_THEMES[h.house]}</div>`
+                            : '';
+                        html += `
+                            <article class="eclipse-card${strong}">
+                                <span class="eclipse-badge ${h.ec.kind}">${h.ec.subtype}</span>
+                                <h3 style="margin: 2px 0 6px; font-size: 1.12rem; color: var(--text-main);">${h.ec.label}</h3>
+                                <div class="eclipse-meta"><strong>${fmtDeg(h.ec.deg)} ${h.ec.sign}</strong> &bull; ${h.asp.name} (orb ${h.asp.orb.toFixed(1)}°)</div>
+                                ${houseLine}
+                                <p style="margin: 10px 0 0; font-size: 0.9rem; color: var(--text-muted); line-height: 1.55;">${h.asp.tone}</p>
+                            </article>
+                        `;
+                    }
+                    html += '</div>';
+                }
+                out.innerHTML = html;
+            };
+
+            window.renderEclipseTable = function (filter, btn) {
+                if (btn) {
+                    btn.parentElement.querySelectorAll('button').forEach(b => b.classList.add('outline'));
+                    btn.classList.remove('outline');
+                }
+                const tbody = document.getElementById('eclipseTableBody');
+                const list = filter === 'all' ? ECLIPSES : ECLIPSES.filter(e => e.kind === filter);
+                tbody.innerHTML = list.map(ec => `
+                    <tr>
+                        <td style="white-space:nowrap;">${ec.label}</td>
+                        <td><span class="eclipse-badge ${ec.kind}" style="margin:0;">${ec.subtype}</span></td>
+                        <td><strong>${fmtDeg(ec.deg)} ${ec.sign}</strong></td>
+                        <td style="color:var(--text-muted);">${ec.axis}</td>
+                    </tr>
+                `).join('');
+            };
+
+            document.addEventListener('DOMContentLoaded', () => {
+                window.renderEclipseTable('all');
+                window.calculateEclipseImpact();
+            });
+        })();
+    </script>
+</body>
+</html>

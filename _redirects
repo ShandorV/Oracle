@@ -42,3 +42,7 @@
 
 # Consolidated duplicate guides
 /articles/guides/saturn-return-coming-of-age.html /articles/guides/saturn-return.html 301
+
+# Eclipse calculator canonical aliases
+/eclipse-calculator.html /eclipse-calculator 301
+/pages/eclipse-calculator.html /eclipse-calculator 301
