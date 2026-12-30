@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        window.gtag = gtag;
+
+        (function () {
+            var COOKIE_KEY = 'astro_cookie_consent';
+            var isGPCActivated = !!(navigator.globalPrivacyControl || window.globalPrivacyControl);
+            var savedConsent = null;
+            try { savedConsent = localStorage.getItem(COOKIE_KEY); } catch (e) {}
+
+            function getConsentPayload(state) {
+                var isGranted = state === 'granted';
+                var isNecessary = state === 'necessary';
+                return {
+                    'analytics_storage': isGranted ? 'granted' : 'denied',
+                    'ad_storage': isGranted ? 'granted' : 'denied',
+                    'ad_user_data': isGranted ? 'granted' : 'denied',
+                    'ad_personalization': isGranted ? 'granted' : 'denied',
+                    'functionality_storage': (isGranted || isNecessary) ? 'granted' : 'denied',
+                    'personalization_storage': (isGranted || isNecessary) ? 'granted' : 'denied',
+                    'security_storage': 'granted',
+                    'restricted_data_processing': !isGranted
+                };
+            }
+
+            var initialState;
+            if (isGPCActivated) {
+                try { localStorage.setItem(COOKIE_KEY, 'denied'); } catch (e) {}
+                initialState = 'denied';
+            } else if (savedConsent === 'granted' || savedConsent === 'denied' || savedConsent === 'necessary') {
+                initialState = savedConsent;
+            } else {
+                initialState = 'denied';
+            }
+            gtag('consent', 'default', getConsentPayload(initialState));
+
+            window.__astroConsent = {
+                COOKIE_KEY: COOKIE_KEY,
+                isGPCActivated: isGPCActivated,
+                savedConsent: savedConsent,
+                getConsentPayload: getConsentPayload
+            };
+        })();
+    </script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3JWNX7110N"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-3JWNX7110N');
+    </script>
+    <title>Cosmic Articles & Astrology Guides | Astro Insight</title>
+    <meta name="description" content="Deep dive into astrology. Explore our comprehensive guides on zodiac signs, planetary transits, and celestial readings.">
+    <!-- Оновлено canonical link -->
+    <link rel="canonical" href="https://astroinsight.space/pages/articles.html">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://astroinsight.space/pages/articles.html">
+    <meta property="og:title" content="Cosmic Articles & Astrology Guides | Astro Insight">
+    <meta property="og:description" content="Deep dive into astrology. Explore our comprehensive guides on zodiac signs, planetary transits, and celestial readings.">
+    <meta property="og:image" content="https://astroinsight.space/image/og-astro-insight.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Cosmic Articles &amp; Astrology Guides | Astro Insight">
+    <meta name="twitter:description" content="Deep dive into astrology. Explore our comprehensive guides on zodiac signs, planetary transits, and celestial readings.">
+    <meta name="twitter:image" content="https://astroinsight.space/image/og-astro-insight.png">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css?v=20261229-articles">
+<!-- === ASTRO INSIGHT FAVICON & APP SET === -->
+<link rel="icon" type="image/x-icon" href="../icon/logo.ico">
+<link rel="icon" type="image/png" sizes="192x192" href="../icon/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../icon/apple-touch-icon.png">
+<meta name="theme-color" content="#0f172a"> 
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Cosmic Articles & Astrology Guides",
+  "url": "https://astroinsight.space/pages/articles.html",
+  "description": "Complete library of zodiac sign profiles, planetary guides, elemental archetypes, and tarot articles.",
+  "isPartOf": {
+    "@id": "https://astroinsight.space/#website"
+  }
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://astroinsight.space/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Cosmic Articles & Astrology Guides",
+      "item": "https://astroinsight.space/pages/articles.html"
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <!-- Твій кастомний курсор та зірковий фон -->
+    
+    <canvas id="starlight-canvas"></canvas>
+
+    <!-- Навігація -->
+   <nav class="navbar">
+        <a href="../index.html" class="nav-logo-link" style="text-decoration: none; color: inherit; display: inline-flex;">
+            <div class="nav-logo">
+                <div class="logo-svg-container" id="site-logo-container"></div>
+                <span class="nav-title">Astro Insight</span>
+            </div>
+        </a>
+
+        <div class="nav-links" id="desktopNav">
+            <a href="../horoscopes/index.html">Horoscopes</a>
+            <a href="../compatibility/index.html">Compatibility</a>
+            <a href="../pages/calculators.html">Calculators</a>
+            <a href="../pages/games.html">Astro Games</a>
+            <a href="../pages/articles.html">Articles</a>
+        </div> 
+
+        <div class="hamburger" onclick="toggleMobileMenu()">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <span class="close-menu" role="button" aria-label="Close menu" tabindex="0" onclick="toggleMobileMenu()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleMobileMenu();}">&times;</span>
+
+        <a href="../horoscopes/index.html" onclick="toggleMobileMenu()">Horoscopes</a>
+        <a href="../compatibility/index.html" onclick="toggleMobileMenu()">Compatibility</a>
+        <a href="../pages/calculators.html" onclick="toggleMobileMenu()">Calculators</a>
+        <a href="../pages/games.html" onclick="toggleMobileMenu()">Astro Games</a>
+        <a href="../pages/articles.html" onclick="toggleMobileMenu()">Articles</a>
+
+    </div>
+
+    <!-- Головна частина -->
+    <div class="container" style="margin-top: 120px;">
+        <header>
+            <h1>Cosmic Grimoires</h1>
+            <p class="subtitle">Unlock the secrets of the stars through our celestial guides</p>
+        </header>
+
+        <!-- Фільтри -->
+        <div class="selector-group" style="margin-bottom: 40px;">
+            <button class="glow-btn outline active-filter" data-filter="all">All Grimoires</button>
+            <button class="glow-btn outline" data-filter="zodiac">Zodiac Signs</button>
+            <button class="glow-btn outline" data-filter="planets">Planetary Forces</button>
+            <button class="glow-btn outline" data-filter="elements">Elemental Forces</button>
+            <button class="glow-btn outline" data-filter="guides">Cosmic Guides</button>
+            <!-- <button class="glow-btn outline" data-filter="compatibility">Cosmic Matches</button> -->
+        </div>
+
+        <!-- Сітка статей -->
+        <div class="insights-grid" id="insightsGrid">
+            
+            <!-- 1. ГОЛОВНА ІНТРО СТАТТЯ -->
+            <article class="insight-card featured-card" data-category="intro" style="grid-column: 1 / -1;">
+                <a href="intro-astrology-guide.html">
+                    <div class="insight-img-box" style="height: 240px;">
+                        <img src="../image/cica.webp" alt="Welcome to astrology guide with celestial background" loading="lazy">
+                        <span class="insight-badge" style="background: var(--glow-color); color: var(--bg-body); font-weight: bold;">Main Guide</span>
+                    </div>
+                    <div class="insight-body">
+                        <h2>The Foundations of Celestial Astrology</h2>
+                        <p>An essential introduction to understanding natal charts, planetary motions, and cosmic energetic influences.</p>
+                        <div class="insight-footer"><span>10 min read</span><span class="read-more">Read Essential Guide &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <!-- 2. 12 СТАТЕЙ ЗОДІАКУ (Посилаються на свої одойменні .html файли) -->
+            <article class="insight-card" data-category="zodiac" data-zodiac="Aries">
+                <a href="../articles/zodiac/aries.html">
+                    <div class="insight-img-box svg-box"><span class="insight-badge">Zodiac</span></div>
+                    <div class="insight-body">
+                        <h3>Aries</h3>
+                        <p>Traits, elemental energy, and spiritual path of the Ram.</p>
+                        <div class="insight-footer"><span>5 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="zodiac" data-zodiac="Taurus">
+                <a href="../articles/zodiac/taurus.html">
+                    <div class="insight-img-box svg-box"><span class="insight-badge">Zodiac</span></div>
+                    <div class="insight-body">
+                        <h3>Taurus</h3>
+                        <p>Sensual appreciation, stability, and material mastery.</p>
+                        <div class="insight-footer"><span>5 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="zodiac" data-zodiac="Gemini">
+                <a href="../articles/zodiac/gemini.html">
+                    <div class="insight-img-box svg-box"><span class="insight-badge">Zodiac</span></div>
+                    <div class="insight-body">
+                        <h3>Gemini</h3>
+                        <p>Intellectual agility, curiosity, and dual perception.</p>
+                        <div class="insight-footer"><span>5 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="zodiac" data-zodiac="Cancer">
+                <a href="../articles/zodiac/cancer.html">
+                    <div class="insight-img-box svg-box"><span class="insight-badge">Zodiac</span></div>
+                    <div class="insight-body">
+                        <h3>Cancer</h3>
+                        <p>Intuitive depth, ancestral protection, and lunar wisdom.</p>
+                        <div class="insight-footer"><span>5 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="zodiac" data-zodiac="Leo">
+                <a href="../articles/zodiac/leo.html">
+                    <div class="insight-img-box svg-box"><span class="insight-badge">Zodiac</span></div>
+                    <div class="insight-body">
+                        <h3>Leo</h3>
+                        <p>Creative passion, royal heart energy, and solar vitality.</p>
+                        <div class="insight-footer"><span>5 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="zodiac" data-zodiac="Virgo">
+                <a href="../articles/zodiac/virgo.html">
+                    <div class="insight-img-box svg-box"><span class="insight-badge">Zodiac</span></div>
+                    <div class="insight-body">
+                        <h3>Virgo</h3>
+                        <p>Precision, analytical power, and sacred order.</p>
+                        <div class="insight-footer"><span>5 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="zodiac" data-zodiac="Libra">
+                <a href="../articles/zodiac/libra.html">
+                    <div class="insight-img-box svg-box"><span class="insight-badge">Zodiac</span></div>
+                    <div class="insight-body">
+                        <h3>Libra</h3>
+                        <p>Harmony, relational alchemy, and inner balance.</p>
+                        <div class="insight-footer"><span>5 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="zodiac" data-zodiac="Scorpio">
+                <a href="../articles/zodiac/scorpio.html">
+                    <div class="insight-img-box svg-box"><span class="insight-badge">Zodiac</span></div>
+                    <div class="insight-body">
+                        <h3>Scorpio</h3>
+                        <p>Transformation, emotional power, and hidden truths.</p>
+                        <div class="insight-footer"><span>5 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="zodiac" data-zodiac="Sagittarius">
+                <a href="../articles/zodiac/sagittarius.html">
+                    <div class="insight-img-box svg-box"><span class="insight-badge">Zodiac</span></div>
+                    <div class="insight-body">
+                        <h3>Sagittarius</h3>
+                        <p>Philosophical expansion, freedom, and optimism.</p>
+                        <div class="insight-footer"><span>5 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="zodiac" data-zodiac="Capricorn">
+                <a href="../articles/zodiac/capricorn.html">
+                    <div class="insight-img-box svg-box"><span class="insight-badge">Zodiac</span></div>
+                    <div class="insight-body">
+                        <h3>Capricorn</h3>
+                        <p>Disciplined ambition, legacy, and structural mastery.</p>
+                        <div class="insight-footer"><span>5 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="zodiac" data-zodiac="Aquarius">
+                <a href="../articles/zodiac/aquarius.html">
+                    <div class="insight-img-box svg-box"><span class="insight-badge">Zodiac</span></div>
+                    <div class="insight-body">
+                        <h3>Aquarius</h3>
+                        <p>Visionary innovation, collective focus, and electric mind.</p>
+                        <div class="insight-footer"><span>5 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="zodiac" data-zodiac="Pisces">
+                <a href="../articles/zodiac/pisces.html">
+                    <div class="insight-img-box svg-box"><span class="insight-badge">Zodiac</span></div>
+                    <div class="insight-body">
+                        <h3>Pisces</h3>
+                        <p>Universal empathy, artistic dreams, and cosmic unity.</p>
+                        <div class="insight-footer"><span>5 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <!-- 3. 10 СТАТЕЙ ПРО ПЛАНЕТИ (.webp фото) -->
+            <article class="insight-card" data-category="planets">
+                <a href="../articles/planets/sun.html">
+                    <div class="insight-img-box"><img src="../image/sun.webp" alt="Sun celestial body representing core identity in astrology" loading="lazy"><span class="insight-badge">Planet</span></div>
+                    <div class="insight-body">
+                        <h3>Sun</h3>
+                        <p>Core identity, vitality, conscious spirit, and ego purpose.</p>
+                        <div class="insight-footer"><span>6 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="planets">
+                <a href="../articles/planets/moon.html">
+                    <div class="insight-img-box"><img src="../image/moon.webp" alt="Moon symbol representing inner emotions and subconscious" loading="lazy"><span class="insight-badge">Planet</span></div>
+                    <div class="insight-body">
+                        <h3>Moon</h3>
+                        <p>Inner realm, subconscious patterns, and emotional needs.</p>
+                        <div class="insight-footer"><span>6 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="planets">
+                <a href="../articles/planets/mercury.html">
+                    <div class="insight-img-box"><img src="../image/mercury.webp" alt="Mercury planet representing communication and intellect" loading="lazy"><span class="insight-badge">Planet</span></div>
+                    <div class="insight-body">
+                        <h3>Mercury</h3>
+                        <p>Intellectual processing, communication, and learning styles.</p>
+                        <div class="insight-footer"><span>6 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="planets">
+                <a href="../articles/planets/venus.html">
+                    <div class="insight-img-box"><img src="../image/venus.webp" alt="Venus planet representing love and aesthetics in the zodiac" loading="lazy"><span class="insight-badge">Planet</span></div>
+                    <div class="insight-body">
+                        <h3>Venus</h3>
+                        <p>Attraction, aesthetic values, relationships, and harmony.</p>
+                        <div class="insight-footer"><span>6 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="planets">
+                <a href="../articles/planets/mars.html">
+                    <div class="insight-img-box"><img src="../image/mars.webp" alt="Mars planet symbol representing drive and action in astrology" loading="lazy"><span class="insight-badge">Planet</span></div>
+                    <div class="insight-body">
+                        <h3>Mars</h3>
+                        <p>Drive, ambition, physical energy, and protective instincts.</p>
+                        <div class="insight-footer"><span>6 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="planets">
+                <a href="../articles/planets/jupiter.html">
+                    <div class="insight-img-box"><img src="../image/jupiter.webp" alt="Jupiter planet representing expansion and fortune in astrology" loading="lazy"><span class="insight-badge">Planet</span></div>
+                    <div class="insight-body">
+                        <h3>Jupiter</h3>
+                        <p>Expansion, higher learning, fortune, and philosophy.</p>
+                        <div class="insight-footer"><span>6 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="planets">
+                <a href="../articles/planets/saturn.html">
+                    <div class="insight-img-box"><img src="../image/saturn.webp" alt="Saturn planet representing discipline and time in the birth chart" loading="lazy"><span class="insight-badge">Planet</span></div>
+                    <div class="insight-body">
+                        <h3>Saturn</h3>
+                        <p>Discipline, karmic lessons, structure, and endurance.</p>
+                        <div class="insight-footer"><span>6 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="planets">
+                <a href="../articles/planets/uranus.html">
+                    <div class="insight-img-box"><img src="../image/uranus.webp" alt="Uranus planet representing sudden change and awakening" loading="lazy"><span class="insight-badge">Planet</span></div>
+                    <div class="insight-body">
+                        <h3>Uranus</h3>
+                        <p>Breakthroughs, individuality, intuition, and awakening.</p>
+                        <div class="insight-footer"><span>6 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="planets">
+                <a href="../articles/planets/neptune.html">
+                    <div class="insight-img-box"><img src="../image/neptune.webp" alt="Neptune planet representing dreams and intuition in the zodiac" loading="lazy"><span class="insight-badge">Planet</span></div>
+                    <div class="insight-body">
+                        <h3>Neptune</h3>
+                        <p>Dreams, mysticism, spiritual connection, and inspiration.</p>
+                        <div class="insight-footer"><span>6 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="planets">
+                <a href="../articles/planets/pluto.html">
+                    <div class="insight-img-box"><img src="../image/pluto.webp" alt="Pluto planet representing transformation and rebirth in astrology" loading="lazy"><span class="insight-badge">Planet</span></div>
+                    <div class="insight-body">
+                        <h3>Pluto</h3>
+                        <p>Rebirth, shadow work, evolution, and psychological depth.</p>
+                        <div class="insight-footer"><span>6 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <!-- 4. 4 СТАТТІ ПРО СТИХІЇ (.webp фото) -->
+            <article class="insight-card" data-category="elements">
+                <a href="../articles/elements/fire.html">
+                    <div class="insight-img-box"><img src="../image/fire.webp" alt="The Fire element representing spark, courage, and vitality in astrology" loading="lazy"><span class="insight-badge">Element</span></div>
+                    <div class="insight-body">
+                        <h3>Fire</h3>
+                        <p>Spark, courage, vitality, and the raw instinct to begin.</p>
+                        <div class="insight-footer"><span>6 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="elements">
+                <a href="../articles/elements/earth.html">
+                    <div class="insight-img-box"><img src="../image/earth.webp" alt="The Earth element representing patience, craft, and stability in astrology" loading="lazy"><span class="insight-badge">Element</span></div>
+                    <div class="insight-body">
+                        <h3>Earth</h3>
+                        <p>Patience, craft, stability, and the gravity of what lasts.</p>
+                        <div class="insight-footer"><span>6 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="elements">
+                <a href="../articles/elements/air.html">
+                    <div class="insight-img-box"><img src="../image/air.webp" alt="The Air element representing thought, curiosity, and connection in astrology" loading="lazy"><span class="insight-badge">Element</span></div>
+                    <div class="insight-body">
+                        <h3>Air</h3>
+                        <p>Thought, curiosity, perspective, and the space between things.</p>
+                        <div class="insight-footer"><span>6 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="elements">
+                <a href="../articles/elements/water.html">
+                    <div class="insight-img-box"><img src="../image/water.webp" alt="The Water element representing depth, intuition, and emotion in astrology" loading="lazy"><span class="insight-badge">Element</span></div>
+                    <div class="insight-body">
+                        <h3>Water</h3>
+                        <p>Depth, intuition, empathy, and the tide beneath words.</p>
+                        <div class="insight-footer"><span>6 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <!-- 5. COSMIC GUIDES (.webp фото) -->
+            <article class="insight-card" data-category="guides">
+                <a href="../articles/guides/big-three.html">
+                    <div class="insight-img-box"><img src="../image/big-three.webp" alt="Sun, Moon, and Rising signs representing the Big Three in astrology" loading="lazy"><span class="insight-badge">Guide</span></div>
+                    <div class="insight-body">
+                        <h3>Beyond Your Sun Sign: The Big Three</h3>
+                        <p>Why your Sun, Moon, and Rising signs together tell the real story of your chart.</p>
+                        <div class="insight-footer"><span>6 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="guides">
+                <a href="../articles/guides/astrological-houses.html">
+                    <div class="insight-img-box"><img src="../image/astrological-houses.webp" alt="The 12 astrological houses representing different rooms of life in a birth chart" loading="lazy"><span class="insight-badge">Guide</span></div>
+                    <div class="insight-body">
+                        <h3>The 12 Astrological Houses</h3>
+                        <p>What each house in astrology actually means: the 12 rooms of your everyday life.</p>
+                        <div class="insight-footer"><span>8 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="guides">
+                <a href="../articles/guides/retrograde-planets.html">
+                    <div class="insight-img-box"><img src="../image/retrograde-planets.webp" alt="Retrograde planets in a natal birth chart" loading="lazy"><span class="insight-badge">Guide</span></div>
+                    <div class="insight-body">
+                        <h3>Retrograde Planets in Your Natal Chart</h3>
+                        <p>What it really means if you were born during a planetary retrograde.</p>
+                        <div class="insight-footer"><span>7 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="guides">
+                <a href="../articles/guides/saturn-return.html">
+                    <div class="insight-img-box"><img src="../image/saturn-return.webp" alt="Saturn Return survival guide for ages 27 to 30" loading="lazy"><span class="insight-badge">Guide</span></div>
+                    <div class="insight-body">
+                        <h3>Saturn Return Survival Guide</h3>
+                        <p>Turning late-twenties life crises and pressure tests into lasting milestones (ages 27–30).</p>
+                        <div class="insight-footer"><span>6 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="guides">
+                <a href="../articles/guides/lunar-nodes.html">
+                    <div class="insight-img-box"><img src="../image/lunar-nodes.webp" alt="The North and South Lunar Nodes in astrology" loading="lazy"><span class="insight-badge">Guide</span></div>
+                    <div class="insight-body">
+                        <h3>The North &amp; South Nodes</h3>
+                        <p>Your karmic past and comfort zone versus your soul’s true growth edge.</p>
+                        <div class="insight-footer"><span>6 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="guides">
+                <a href="../articles/guides/tarot-spreads.html">
+                    <div class="insight-img-box"><img src="../image/tarot-spreads.webp" alt="Tarot spreads for beginners with three-card layouts" loading="lazy"><span class="insight-badge">Guide</span></div>
+                    <div class="insight-body">
+                        <h3>Tarot Spreads for Beginners</h3>
+                        <p>Simple 3-card layouts for daily clarity, self-reflection, and tough decisions.</p>
+                        <div class="insight-footer"><span>6 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="guides">
+                <a href="../articles/guides/venus-mars-chemistry.html">
+                    <div class="insight-img-box"><img src="../image/venus-mars-chemistry.webp" alt="Venus and Mars chemistry illustration showing flirting styles and romantic desire in astrology" loading="lazy"><span class="insight-badge">Guide</span></div>
+                    <div class="insight-body">
+                        <h3>Venus &amp; Mars Chemistry</h3>
+                        <p>How your Venus and Mars signs shape attraction, flirting style, and desire language.</p>
+                        <div class="insight-footer"><span>6 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="guides">
+                <a href="../articles/guides/synastry-vs-composite-charts.html">
+                    <div class="insight-img-box"><img src="../image/synastry-vs-composite-charts.webp" alt="Synastry vs. composite birth charts illustration for romantic compatibility in astrology" loading="lazy"><span class="insight-badge">Guide</span></div>
+                    <div class="insight-body">
+                        <h3>Synastry vs. Composite Charts</h3>
+                        <p>How to read personal chemistry versus the shared identity of a relationship.</p>
+                        <div class="insight-footer"><span>5 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="guides">
+                <a href="../articles/guides/zodiac-dating-flags.html">
+                    <div class="insight-img-box"><img src="../image/zodiac-dating-flags.webp" alt="Red flags vs. green flags for all twelve zodiac signs in modern dating" loading="lazy"><span class="insight-badge">Guide</span></div>
+                    <div class="insight-body">
+                        <h3>Zodiac Red Flags vs. Green Flags</h3>
+                        <p>What every zodiac sign brings to dating at their best—and what to watch for under stress.</p>
+                        <div class="insight-footer"><span>6 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="guides">
+                <a href="../articles/guides/karmic-relationships.html">
+                    <div class="insight-img-box"><img src="../image/karmic-relationships.webp" alt="Karmic relationships in astrology featuring Vertex, Chiron, and Pluto synastry connections" loading="lazy"><span class="insight-badge">Guide</span></div>
+                    <div class="insight-body">
+                        <h3>Karmic Relationships in Astrology</h3>
+                        <p>Spotting Vertex, Chiron, Saturn, and Pluto connections in synastry—and healthy boundaries.</p>
+                        <div class="insight-footer"><span>6 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="guides">
+                <a href="../articles/guides/sister-signs-astrology.html">
+                    <div class="insight-img-box"><img src="../image/sister-signs-astrology.webp" alt="Zodiac wheel illustration of opposite sister sign pairs in astrology" loading="lazy"><span class="insight-badge">Guide</span></div>
+                    <div class="insight-body">
+                        <h3>Why Sister Signs Attract &amp; Repel</h3>
+                        <p>Aries/Libra, Taurus/Scorpio, Gemini/Sagittarius, and every opposite zodiac axis explained.</p>
+                        <div class="insight-footer"><span>6 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="guides">
+                <a href="../articles/guides/sagittarius-compatibility.html">
+                    <div class="insight-img-box"><img src="../image/sagittarius-compatibility.webp" alt="Sagittarius compatibility illustration with fire and air zodiac connections" loading="lazy"><span class="insight-badge">Guide</span></div>
+                    <div class="insight-body">
+                        <h3>Sagittarius Compatibility Guide</h3>
+                        <p>Who can keep up with the zodiac’s explorer—and what Sagittarius actually needs in love.</p>
+                        <div class="insight-footer"><span>6 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="guides">
+                <a href="../articles/guides/temperance-and-the-archer.html">
+                    <div class="insight-img-box"><img src="../image/temperance-and-the-archer.webp" alt="Temperance Tarot card and Sagittarius Archer symbolism in astrology and Tarot" loading="lazy"><span class="insight-badge">Guide</span></div>
+                    <div class="insight-body">
+                        <h3>Temperance &amp; the Archer in Tarot</h3>
+                        <p>What Sagittarius energy teaches us through Major Arcana XIV: alchemy, aim, and patience.</p>
+                        <div class="insight-footer"><span>4 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="guides">
+                <a href="../articles/guides/sagittarius-season-guide.html">
+                    <div class="insight-img-box"><img src="../image/sagittarius-season-guide.webp" alt="Sagittarius season guide illustration showing mutable Fire energy and cosmic expansion" loading="lazy"><span class="insight-badge">Guide</span></div>
+                    <div class="insight-body">
+                        <h3>Sagittarius Season Guide</h3>
+                        <p>Dates, Jupiter-ruled traits, and what mutable Fire season means for your chart.</p>
+                        <div class="insight-footer"><span>5 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="guides">
+                <a href="../articles/guides/how-to-use-sagittarius-season.html">
+                    <div class="insight-img-box"><img src="../image/how-to-use-sagittarius-season.webp" alt="Five grounded ways to use Sagittarius season energy before the New Year" loading="lazy"><span class="insight-badge">Guide</span></div>
+                    <div class="insight-body">
+                        <h3>How to Use Sagittarius Season</h3>
+                        <p>5 grounded ways to expand your horizons and reset perspective before the New Year.</p>
+                        <div class="insight-footer"><span>4 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="guides">
+                <a href="../articles/guides/sagittarius-personality-decoded.html">
+                    <div class="insight-img-box"><img src="../image/sagittarius-personality-decoded.webp" alt="Sagittarius personality decoded illustration highlighting honesty, truth, and fire energy" loading="lazy"><span class="insight-badge">Guide</span></div>
+                    <div class="insight-body">
+                        <h3>Sagittarius Personality Decoded</h3>
+                        <p>Why their signature blunt honesty is both a refreshing superpower and a subtle trap.</p>
+                        <div class="insight-footer"><span>4 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="guides">
+                <a href="../articles/guides/mutable-fire-ninth-house-sagittarius.html">
+                    <div class="insight-img-box"><img src="../image/mutable-fire-ninth-house-sagittarius.webp" alt="Golden astrolabe piercing lunar phases in deep space representing Mutable Fire energy and Ninth House philosophy" loading="lazy"><span class="insight-badge">Guide</span></div>
+                    <div class="insight-body">
+                        <h3>Mutable Fire &amp; Ninth House Philosophy</h3>
+                        <p>A practical guide to Sagittarius season, rising sign house horoscopes, and New Moon intentions.</p>
+                        <div class="insight-footer"><span>6 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="guides">
+                <a href="../articles/guides/cardinal-water-fourth-house-cancer.html">
+                    <div class="insight-img-box"><img src="../image/cardinal-water-fourth-house-cancer.webp" alt="Silhouette holding a glowing lunar orb at the ocean tide representing Cancer Cardinal Water energy and lunar rituals" loading="lazy"><span class="insight-badge">Guide</span></div>
+                    <div class="insight-body">
+                        <h3>Cardinal Water &amp; Fourth House Home</h3>
+                        <p>A grounded guide to Cancer’s Moon rulership, rising sign lunar houses, and releasing vs. manifesting.</p>
+                        <div class="insight-footer"><span>6 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="guides">
+                <a href="../articles/guides/2027-transits-astrology.html">
+                    <div class="insight-img-box"><img src="../image/2027-transits-astrology.webp" alt="Celestial wheel illustrating major 2027 astrology transits, eclipses, and planetary retrogrades" loading="lazy"><span class="insight-badge">Guide</span></div>
+                    <div class="insight-body">
+                        <h3>2027 Transits Astrology Calendar</h3>
+                        <p>Every major 2027 transit, eclipse, retrograde, and sign ingress in one grounded calendar.</p>
+                        <div class="insight-footer"><span>7 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="guides">
+                <a href="../articles/guides/eclipses-2027-astrology-dates.html">
+                    <div class="insight-img-box"><img src="../image/eclipses-2027-astrology-dates.webp" alt="Solar and lunar eclipses of 2027 aligned across a starry midnight-navy sky" loading="lazy"><span class="insight-badge">Guide</span></div>
+                    <div class="insight-body">
+                        <h3>Eclipses 2027: Dates &amp; Meanings</h3>
+                        <p>Every solar and lunar eclipse in 2027 with exact dates, zodiac signs, and grounded guidance.</p>
+                        <div class="insight-footer"><span>7 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="guides">
+                <a href="../articles/guides/mercury-retrograde-2027-dates.html">
+                    <div class="insight-img-box"><img src="../image/mercury-retrograde-2027-dates.webp" alt="Mercury orbiting in golden celestial rings illustrating the 2027 Mercury retrograde calendar" loading="lazy"><span class="insight-badge">Guide</span></div>
+                    <div class="insight-body">
+                        <h3>Mercury Retrograde 2027 Dates</h3>
+                        <p>Exact 2027 Mercury retrograde calendar, shadow periods, signs affected, and grounded tips.</p>
+                        <div class="insight-footer"><span>6 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="guides">
+                <a href="../articles/guides/mars-retrograde-2027-shadow-period.html">
+                    <div class="insight-img-box"><img src="../image/mars-retrograde-2027-shadow-period.webp" alt="Warm crimson and gold celestial artwork representing the 2027 Mars retrograde shadow period" loading="lazy"><span class="insight-badge">Guide</span></div>
+                    <div class="insight-body">
+                        <h3>Mars Retrograde 2027 Shadow Period</h3>
+                        <p>Exact dates, degrees, and sign-by-sign meaning of the 2027 Mars retrograde shadow period.</p>
+                        <div class="insight-footer"><span>7 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="guides">
+                <a href="../articles/guides/venus-retrograde-2027-dates.html">
+                    <div class="insight-img-box"><img src="../image/venus-retrograde-2027-dates.webp" alt="Luminous Venus glowing in a starlit navy sky representing Venus staying direct throughout 2027" loading="lazy"><span class="insight-badge">Guide</span></div>
+                    <div class="insight-body">
+                        <h3>Venus Retrograde 2027 Dates</h3>
+                        <p>Why Venus stays direct all year in 2027, key love &amp; money dates, and what comes next.</p>
+                        <div class="insight-footer"><span>7 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="guides">
+                <a href="../articles/guides/full-moon-calendar-2027.html">
+                    <div class="insight-img-box"><img src="../image/full-moon-calendar-2027.webp" alt="Twelve glowing lunar phases arranged in a calendar wheel for the 2027 full moon schedule" loading="lazy"><span class="insight-badge">Guide</span></div>
+                    <div class="insight-body">
+                        <h3>Full Moon Calendar 2027</h3>
+                        <p>All 12 full moons of 2027 with peak times, zodiac signs, eclipses, and monthly prompts.</p>
+                        <div class="insight-footer"><span>6 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="guides">
+                <a href="../articles/guides/saturn-retrograde-2027.html">
+                    <div class="insight-img-box"><img src="../image/saturn-retrograde-2027.webp" alt="Golden ringed Saturn symbolizing the 2027 Saturn retrograde career and money audit" loading="lazy"><span class="insight-badge">Guide</span></div>
+                    <div class="insight-body">
+                        <h3>Saturn Retrograde 2027 Audit</h3>
+                        <p>Exact 2027 Saturn retrograde dates and a practical career, boundaries, and money audit.</p>
+                        <div class="insight-footer"><span>5 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="guides">
+                <a href="../articles/guides/saturn-transit-8th-house-aries.html">
+                    <div class="insight-img-box"><img src="../image/saturn-transit-8th-house-aries.webp" alt="Architectural golden rings representing Saturn transiting the 8th house in Aries" loading="lazy"><span class="insight-badge">Guide</span></div>
+                    <div class="insight-body">
+                        <h3>Saturn in 8th House Aries (2026–2028)</h3>
+                        <p>A practical debt and shared-finances detox guide for Saturn in the 8th house in Aries.</p>
+                        <div class="insight-footer"><span>6 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="guides">
+                <a href="../articles/guides/venus-square-saturn-money.html">
+                    <div class="insight-img-box"><img src="../image/venus-square-saturn-money.webp" alt="Balancing golden scales and planetary rings illustrating Venus square Saturn money themes" loading="lazy"><span class="insight-badge">Guide</span></div>
+                    <div class="insight-body">
+                        <h3>Venus Square Saturn &amp; Money</h3>
+                        <p>Overcoming scarcity mindset, undercharging, and money hesitation with Venus square Saturn.</p>
+                        <div class="insight-footer"><span>5 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="guides">
+                <a href="../articles/guides/full-moon-money-ritual.html">
+                    <div class="insight-img-box"><img src="../image/full-moon-money-ritual.webp" alt="Silver full moon reflecting over calm water symbolizing a grounded financial release ritual" loading="lazy"><span class="insight-badge">Guide</span></div>
+                    <div class="insight-body">
+                        <h3>Full Moon Money Ritual</h3>
+                        <p>A grounded Full Moon money ritual for releasing financial clutter and building steady habits.</p>
+                        <div class="insight-footer"><span>5 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="guides">
+                <a href="../articles/guides/cardinal-earth-winter-solstice-capricorn.html">
+                    <div class="insight-img-box"><img src="../image/cardinal-earth-winter-solstice-capricorn.webp" alt="Mythical Sea-Goat ascending an astral ocean under winter stars representing Capricorn Cardinal Earth energy and Winter Solstice 2026" loading="lazy"><span class="insight-badge">Guide</span></div>
+                    <div class="insight-body">
+                        <h3>Cardinal Earth &amp; Winter Solstice 2026</h3>
+                        <p>A grounded guide to Capricorn’s Saturn rulership, personality traits, and shadow patterns.</p>
+                        <div class="insight-footer"><span>5 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="guides">
+                <a href="../articles/guides/eclipse-season-explained.html">
+                    <div class="insight-img-box"><img src="../image/eclipse-season-explained.webp" alt="Solar and lunar eclipse celestial alignment illustrating eclipse season turning points in astrology" loading="lazy"><span class="insight-badge">Guide</span></div>
+                    <div class="insight-body">
+                        <h3>Eclipse Season Explained</h3>
+                        <p>Why solar and lunar eclipses arrive in pairs, feel like plot twists, and how to stay grounded.</p>
+                        <div class="insight-footer"><span>4 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="guides">
+                <a href="../articles/guides/mercury-retrograde-survival-guide.html">
+                    <div class="insight-img-box"><img src="../image/mercury-retrograde-survival-guide.webp" alt="Mercury retrograde celestial illustration symbolizing communication review, mythbusting, and hidden opportunities" loading="lazy"><span class="insight-badge">Guide</span></div>
+                    <div class="insight-body">
+                        <h3>Mercury Retrograde Survival Protocol</h3>
+                        <p>Mythbusting the panic, practical dos and don’ts, and mastering the hidden &ldquo;re-&rdquo; opportunities.</p>
+                        <div class="insight-footer"><span>5 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="guides">
+                <a href="../articles/guides/venus-retrograde-guide.html">
+                    <div class="insight-img-box"><img src="../image/venus-retrograde-guide.webp" alt="Luminous Venus retrograde illustration symbolizing love, self-worth, forgotten creative dreams, and reflection" loading="lazy"><span class="insight-badge">Guide</span></div>
+                    <div class="insight-body">
+                        <h3>Venus Retrograde Guide</h3>
+                        <p>Why old lovers, forgotten creative dreams, finances, and self-worth resurface for review.</p>
+                        <div class="insight-footer"><span>5 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="guides">
+                <a href="../articles/guides/new-moon-vs-full-moon-rituals.html">
+                    <div class="insight-img-box"><img src="../image/new-moon-vs-full-moon-rituals.webp" alt="New Moon and Full Moon phases over a dark starlit sky representing grounded monthly lunar rituals" loading="lazy"><span class="insight-badge">Guide</span></div>
+                    <div class="insight-body">
+                        <h3>New Moon vs. Full Moon Rituals</h3>
+                        <p>Grounded lunar practices without the woo-woo: setting concrete intentions, auditing progress, and release.</p>
+                        <div class="insight-footer"><span>5 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="guides">
+                <a href="../articles/guides/how-tarot-actually-works.html">
+                    <div class="insight-img-box"><img src="../image/how-tarot-actually-works.webp" alt="Golden Tarot cards representing Major and Minor Arcana spread across a dark starlit surface" loading="lazy"><span class="insight-badge">Guide</span></div>
+                    <div class="insight-body">
+                        <h3>How Tarot Actually Works</h3>
+                        <p>A grounded beginner’s guide to Major and Minor Arcana, the four suits, and &ldquo;scary&rdquo; cards.</p>
+                        <div class="insight-footer"><span>5 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="guides">
+                <a href="../articles/guides/how-to-keep-a-modern-grimoire.html">
+                    <div class="insight-img-box"><img src="../image/how-to-keep-a-modern-grimoire.webp" alt="Open modern grimoire journal with celestial charts and Tarot notes on a dark desk" loading="lazy"><span class="insight-badge">Guide</span></div>
+                    <div class="insight-body">
+                        <h3>How to Keep a Modern Grimoire</h3>
+                        <p>Journaling planetary transits, lunar cycles, Tarot pulls, and personal patterns without the fluff.</p>
+                        <div class="insight-footer"><span>5 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="guides">
+                <a href="../articles/guides/name-numerology-explained.html">
+                    <div class="insight-img-box"><img src="../image/name-numerology-explained.webp" alt="Golden geometric digits and alphabet glyphs illustrating Pythagorean name numerology patterns" loading="lazy"><span class="insight-badge">Guide</span></div>
+                    <div class="insight-body">
+                        <h3>Name Numerology Explained</h3>
+                        <p>How Pythagorean letters, Expression, Soul Urge, and Personality numbers map identity patterns.</p>
+                        <div class="insight-footer"><span>5 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="guides">
+                <a href="../articles/guides/scrying-seers-sphere-guide.html">
+                    <div class="insight-img-box"><img src="../image/scrying-seers-sphere-guide.webp" alt="Luminous crystal sphere resting in still starlight symbolizing scrying and intuitive focus" loading="lazy"><span class="insight-badge">Guide</span></div>
+                    <div class="insight-body">
+                        <h3>Scrying &amp; The Seer’s Sphere</h3>
+                        <p>What crystal balls and scrying actually symbolize: stillness, perspective, and cutting through mental noise.</p>
+                        <div class="insight-footer"><span>4 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="guides">
+                <a href="../articles/guides/four-elements-astrology-tarot.html">
+                    <div class="insight-img-box"><img src="../image/four-elements-astrology-tarot.webp" alt="Symbolic artwork of Fire, Earth, Air, and Water uniting astrology and the four Tarot suits" loading="lazy"><span class="insight-badge">Guide</span></div>
+                    <div class="insight-body">
+                        <h3>Four Elements in Astrology &amp; Tarot</h3>
+                        <p>How Fire (Wands), Earth (Pentacles), Air (Swords), and Water (Cups) guide daily balance.</p>
+                        <div class="insight-footer"><span>6 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="guides">
+                <a href="../articles/guides/tarot-cards-for-money-bowl.html">
+                    <div class="insight-img-box"><img src="../image/tarot-cards-for-money-bowl.webp" alt="Golden Pentacles and Major Arcana Tarot cards arranged beside a dark celestial money bowl with coins and starlight" loading="lazy"><span class="insight-badge">Guide</span></div>
+                    <div class="insight-body">
+                        <h3>Best Tarot Cards for a Money Bowl</h3>
+                        <p>Top Pentacles and Major Arcana for abundance, safe setup tips, and which cards to leave out.</p>
+                        <div class="insight-footer"><span>6 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="guides">
+                <a href="../articles/guides/money-blockage-tarot-spread.html">
+                    <div class="insight-img-box"><img src="../image/money-blockage-tarot-spread.webp" alt="Five golden Tarot cards laid out in a money blockage spread over a midnight-navy starlit surface" loading="lazy"><span class="insight-badge">Guide</span></div>
+                    <div class="insight-body">
+                        <h3>Money Blockage Tarot Spread</h3>
+                        <p>A diagnostic 5-card reading to uncover hidden financial blocks by suit, with a full example reading.</p>
+                        <div class="insight-footer"><span>6 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="guides">
+                <a href="../articles/guides/jupiter-transit-2nd-house-leo.html">
+                    <div class="insight-img-box"><img src="../image/jupiter-transit-2nd-house-leo.webp" alt="Golden Jupiter symbol illuminating Leo stars and a celestial 2nd House timeline for 2026 to 2027" loading="lazy"><span class="insight-badge">Guide</span></div>
+                    <div class="insight-body">
+                        <h3>Jupiter Transit 2nd House in Leo (2026–2027)</h3>
+                        <p>Exact 2026–2027 dates, the retrograde audit window, Cancer &amp; Capricorn Rising impacts, and income strategy.</p>
+                        <div class="insight-footer"><span>6 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="guides">
+                <a href="../articles/guides/saturn-transit-2nd-house-aries.html">
+                    <div class="insight-img-box"><img src="../image/saturn-transit-2nd-house-aries.webp" alt="Ringed golden Saturn above Aries constellations illustrating the 2026 to 2028 2nd House financial restructuring transit" loading="lazy"><span class="insight-badge">Guide</span></div>
+                    <div class="insight-body">
+                        <h3>Saturn Transit 2nd House in Aries (2026–2028)</h3>
+                        <p>Exact 2026–2028 dates, Pisces Rising money audit, fixing undercharging, and a 4-step Saturn wealth plan.</p>
+                        <div class="insight-footer"><span>6 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="guides">
+                <a href="../articles/guides/pluto-in-aquarius-money.html">
+                    <div class="insight-img-box"><img src="../image/pluto-in-aquarius-money.webp" alt="Luminous Pluto glyph amid Aquarius starlight circuits symbolizing generational wealth and financial astrology in 2027" loading="lazy"><span class="insight-badge">Guide</span></div>
+                    <div class="insight-body">
+                        <h3>Pluto in Aquarius &amp; Money (2027)</h3>
+                        <p>How Pluto in Aquarius reshapes generational wealth, the AI economy in 2027, and personal 2nd House power.</p>
+                        <div class="insight-footer"><span>5 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="guides">
+                <a href="../articles/guides/north-node-uranus-2nd-house-transit.html">
+                    <div class="insight-img-box"><img src="../image/north-node-uranus-2nd-house-transit.webp" alt="Golden North Node and Uranus celestial glyphs over a dark starlit 2nd House compass representing financial autonomy" loading="lazy"><span class="insight-badge">Guide</span></div>
+                    <div class="insight-body">
+                        <h3>North Node &amp; Uranus in 2nd House</h3>
+                        <p>Breaking financial dependence, navigating sudden Uranus shifts, Uranus in Gemini money themes, and a steady playbook.</p>
+                        <div class="insight-footer"><span>6 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="guides">
+                <a href="../articles/guides/part-of-fortune-in-2nd-house.html">
+                    <div class="insight-img-box"><img src="../image/part-of-fortune-in-2nd-house.webp" alt="Golden Part of Fortune wheel symbol glowing inside a celestial birth chart representing 2nd House abundance" loading="lazy"><span class="insight-badge">Guide</span></div>
+                    <div class="insight-body">
+                        <h3>Part of Fortune in the 2nd House</h3>
+                        <p>How the Lot of Fortune in the 2nd House signals natural earning flow, Capricorn placement, and chart wealth rulers.</p>
+                        <div class="insight-footer"><span>5 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+            <article class="insight-card" data-category="guides">
+                <a href="../articles/guides/does-saturn-in-2nd-house-give-wealth.html">
+                    <div class="insight-img-box"><img src="../image/does-saturn-in-2nd-house-give-wealth.webp" alt="Golden Saturn ring and balanced celestial scales over dark navy stars representing natal Saturn in the 2nd House and wealth" loading="lazy"><span class="insight-badge">Guide</span></div>
+                    <div class="insight-body">
+                        <h3>Does Saturn in the 2nd House Give Wealth?</h3>
+                        <p>The truth about natal Saturn in the 2nd House: early scarcity vs. late stability, self-worth traps, and sign styles.</p>
+                        <div class="insight-footer"><span>6 min read</span><span class="read-more">Read &rarr;</span></div>
+                    </div>
+                </a>
+            </article>
+
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Astro Insight. All rights reserved.</p>
+    <p style="font-size: 0.8rem; color: var(--text-muted, #94a3b8); margin: 6px 0 12px; opacity: 0.85;">For entertainment and self-reflection purposes only. Not medical, legal, or financial advice.</p>
+        <div class="footer-links">
+            <a href="about.html">About</a>
+            <span class="divider">|</span>
+            <a href="privacy.html">Privacy Policy</a>
+            <span class="divider">|</span>
+            <a href="terms.html">Terms & Conditions</a>
+            <span class="divider">|</span>
+            <a href="helpcenter.html">Help Center</a>
+            <span class="divider">|</span>
+            <a href="support.html">Contact Support</a>
+        <span class="divider">|</span>
+        <a href="#" onclick="if(window.showCookieBanner) window.showCookieBanner(); return false;">Cookie Settings</a>
+        </div>
+        
+        <div class="social-links">
+             <a href="https://www.instagram.com/_astroinsight_/" target="_blank" rel="noopener">Instagram</a>
+             <a href="https://www.facebook.com/profile.php?id=61589576716944" target="_blank" rel="noopener">Facebook</a>
+             <a href="https://x.com/_Astro_Insight_" target="_blank" rel="noopener">X</a>
+             <a href="https://www.pinterest.com/astroinsightspace/" target="_blank" rel="noopener">Pinterest</a>
+             <a href="https://www.threads.com/@_astroinsight_" target="_blank" rel="noopener">Threads</a>
+        </div>
+    </footer>
+
+    <script src="../js/utils.js?v=20261230a" defer></script>
+    <script src="../js/canvas.js" defer></script>
+    <script src="../js/ui.js" defer></script>
+    <script src="../js/widgets.js?v=20261230a" defer></script>
+<script src="../js/cookie-consent.js"></script>
+</body>
+</html>

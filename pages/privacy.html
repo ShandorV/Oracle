@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        window.gtag = gtag;
+
+        (function () {
+            var COOKIE_KEY = 'astro_cookie_consent';
+            var isGPCActivated = !!(navigator.globalPrivacyControl || window.globalPrivacyControl);
+            var savedConsent = null;
+            try { savedConsent = localStorage.getItem(COOKIE_KEY); } catch (e) {}
+
+            function getConsentPayload(state) {
+                var isGranted = state === 'granted';
+                var isNecessary = state === 'necessary';
+                return {
+                    'analytics_storage': isGranted ? 'granted' : 'denied',
+                    'ad_storage': isGranted ? 'granted' : 'denied',
+                    'ad_user_data': isGranted ? 'granted' : 'denied',
+                    'ad_personalization': isGranted ? 'granted' : 'denied',
+                    'functionality_storage': (isGranted || isNecessary) ? 'granted' : 'denied',
+                    'personalization_storage': (isGranted || isNecessary) ? 'granted' : 'denied',
+                    'security_storage': 'granted',
+                    'restricted_data_processing': !isGranted
+                };
+            }
+
+            var initialState;
+            if (isGPCActivated) {
+                try { localStorage.setItem(COOKIE_KEY, 'denied'); } catch (e) {}
+                initialState = 'denied';
+            } else if (savedConsent === 'granted' || savedConsent === 'denied' || savedConsent === 'necessary') {
+                initialState = savedConsent;
+            } else {
+                initialState = 'denied';
+            }
+            gtag('consent', 'default', getConsentPayload(initialState));
+
+            window.__astroConsent = {
+                COOKIE_KEY: COOKIE_KEY,
+                isGPCActivated: isGPCActivated,
+                savedConsent: savedConsent,
+                getConsentPayload: getConsentPayload
+            };
+        })();
+    </script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3JWNX7110N"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-3JWNX7110N');
+    </script>
+    <title>Privacy Policy | Astro Insight</title>
+    <meta name="description"
+        content="Read the Astro Insight Privacy Policy to understand how we protect your data, handle birth chart details, and comply with GDPR and CCPA standards.">
+    <link rel="canonical" href="https://astroinsight.space/pages/privacy.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Privacy Policy | Astro Insight">
+    <meta property="og:description"
+        content="Read the Astro Insight Privacy Policy to understand how we protect your data, handle birth chart details, and comply with GDPR and CCPA standards.">
+    <meta property="og:url" content="https://astroinsight.space/pages/privacy.html">
+    <meta property="og:image" content="https://astroinsight.space/image/og-astro-insight.png">
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css?v=20261229-articles">
+    <!-- === ASTRO INSIGHT FAVICON & APP SET === -->
+    <link rel="icon" type="image/x-icon" href="../icon/logo.ico">
+    <link rel="icon" type="image/png" sizes="192x192" href="../icon/icon-192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../icon/apple-touch-icon.png">
+    <meta name="theme-color" content="#0f172a">
+</head>
+
+<body>
+    <canvas id="starlight-canvas"></canvas>
+
+    <nav class="navbar">
+        <a href="../index.html" class="nav-logo-link"
+            style="text-decoration: none; color: inherit; display: inline-flex;">
+            <div class="nav-logo">
+                <div class="logo-svg-container" id="site-logo-container"></div>
+                <span class="nav-title">Astro Insight</span>
+            </div>
+        </a>
+
+        <div class="nav-links" id="desktopNav">
+            <a href="../horoscopes/index.html">Horoscopes</a>
+            <a href="../compatibility/index.html">Compatibility</a>
+            <a href="../pages/calculators.html">Calculators</a>
+            <a href="../pages/games.html">Astro Games</a>
+            <a href="../pages/articles.html">Articles</a>
+        </div>
+
+        <div class="hamburger" onclick="toggleMobileMenu()">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <span class="close-menu" role="button" aria-label="Close menu" tabindex="0" onclick="toggleMobileMenu()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleMobileMenu();}">&times;</span>
+
+        <a href="../horoscopes/index.html" onclick="toggleMobileMenu()">Horoscopes</a>
+        <a href="../compatibility/index.html" onclick="toggleMobileMenu()">Compatibility</a>
+        <a href="../pages/calculators.html" onclick="toggleMobileMenu()">Calculators</a>
+        <a href="../pages/games.html" onclick="toggleMobileMenu()">Astro Games</a>
+        <a href="../pages/articles.html" onclick="toggleMobileMenu()">Articles</a>
+
+    </div>
+
+    <div class="privacy-container">
+        <header class="privacy-header">
+            <h1>Privacy Policy</h1>
+            <p class="last-updated">Last Updated: December 2026</p>
+        </header>
+
+        <section class="privacy-section">
+            <h2>1. Information We Collect</h2>
+            <p>Astro Insight is free to use without creating an account. Depending on which tools you use, we process only the minimal data needed:</p>
+            <ul>
+                <li><strong>Astrological Inputs:</strong> Birth dates, zodiac signs, or names you enter into our calculators, Cosmic Resonance synastry tool, or numerology widgets. These inputs are processed ephemerally (either directly in your browser or via our Cloudflare Workers API) to generate your reading and are not tied to a user profile.</li>
+                <li><strong>Weekly Horoscope Newsletter (Optional):</strong> If you choose to subscribe on our homepage, we collect your email address and optional zodiac sign strictly to deliver our weekly horoscope newsletter. You may unsubscribe at any time.</li>
+                <li><strong>Local Browser Storage:</strong> Preferences such as your selected zodiac aura, Personal Grimoire saved readings, daily visit streak, Tarot cooldown, and cookie consent choice are stored locally in your browser (<code>localStorage</code> / <code>sessionStorage</code>) and never uploaded to an account database.</li>
+                <li><strong>Technical &amp; Analytics Data:</strong> Standard technical data (browser type, anonymized interaction metrics) collected via Google Analytics 4 only when you grant consent.</li>
+            </ul>
+        </section>
+
+        <hr class="hr-divider">
+
+        <section class="privacy-section">
+            <h2>2. How We Use Your Data</h2>
+            <p>We use the collected information to:</p>
+            <ul>
+                <li>Generate real-time horoscopes, synastry comparisons, Tarot spreads, and birth-chart calculations.</li>
+                <li>Remember your local preferences (e.g., Personal Grimoire log, selected sign aura, and daily streak) inside your browser.</li>
+                <li>Deliver our optional weekly horoscope emails to subscribers who explicitly opt in.</li>
+                <li>Improve site performance, reliability, and content quality.</li>
+            </ul>
+        </section>
+
+        <hr class="hr-divider">
+
+        <section class="privacy-section">
+            <h2>3. No User Accounts or Payment Data</h2>
+            <p>Astro Insight does not require user registration and does not collect, store, or process credit card numbers or banking details. Generated share cards are rendered locally on your device using HTML5 Canvas.</p>
+        </section>
+
+        <hr class="hr-divider">
+
+        <section class="privacy-section">
+            <h2>4. Cookies, Analytics &amp; Advertising (Google Consent Mode v2 &amp; GPC)</h2>
+            <p>We use cookies and similar technologies to analyze site traffic and support our free service.</p>
+            <ul>
+                <li><strong>Consent Management &amp; Global Privacy Control (GPC):</strong> We implement Google Consent Mode v2 with non-essential storage denied by default. Upon your first visit, you can choose "Accept All", "Necessary Only", or "Reject All". If your browser sends a Global Privacy Control (GPC) signal, we automatically honor it and keep analytics and advertising storage denied.</li>
+                <li><strong>Analytics &amp; Advertising:</strong> Only if you consent, we use Google Analytics 4 (and may display Google AdSense). We do not transmit Personally Identifiable Information (PII) such as emails or names to Google Analytics, and we do not use your astrological birth data for ad targeting.</li>
+                <li><strong>Opting Out:</strong> You can update your cookie preferences at any time via the "Cookie Settings" link in the footer, or opt out of personalized Google advertising via Google Ads Settings.</li>
+            </ul>
+        </section>
+
+        <hr class="hr-divider">
+
+        <section class="privacy-section">
+            <h2>5. International Data Transfers &amp; Infrastructure</h2>
+            <p>Astro Insight operates globally using edge infrastructure (such as Cloudflare Workers and GitHub Pages). Technical requests and optional newsletter subscriptions may be processed on servers located outside of your country (including the EU, Ukraine, and the United States) under industry-standard security safeguards.</p>
+        </section>
+
+        <hr class="hr-divider">
+
+        <section class="privacy-section">
+            <h2>6. International Data Rights (GDPR &amp; CCPA)</h2>
+            <p>Depending on your location, you hold specific digital rights:</p>
+            <ul>
+                <li><strong>GDPR (EU/UK Users):</strong> You have the right to access, rectify, or erase your personal data (such as your newsletter email), object to processing, or withdraw consent at any time.</li>
+                <li><strong>CCPA/CPRA (California Users):</strong> You have the right to know what personal data we collect, request its deletion, and opt out of the sharing of your personal data. We do not sell your personal data to data brokers.</li>
+            </ul>
+            <p>To invoke these rights or clear browser data, you may clear your browser storage at any time or email our support team.</p>
+        </section>
+
+        <hr class="hr-divider">
+
+        <section class="privacy-section">
+            <h2>7. Children’s Privacy</h2>
+            <p>Our services are directed at a general audience. We do not knowingly collect personal information from children under the age of 13 (or 16 in the EU). If we become aware that we have collected personal data from a child without parental consent, we will remove that information immediately.</p>
+        </section>
+
+        <hr class="hr-divider">
+
+        <section class="privacy-section">
+            <h2>8. Data Retention</h2>
+            <p>Local Grimoire entries and preferences stay in your browser until you clear them. Newsletter emails are retained only while you remain subscribed and are permanently deleted within 30 days of an unsubscribe or deletion request.</p>
+        </section>
+
+        <hr class="hr-divider">
+
+        <section class="privacy-section">
+            <h2>9. Contact Us</h2>
+            <p>If you have any questions or requests regarding this Privacy Policy, please contact us at:</p>
+            <p><strong>Email:</strong> astroinsightsupport@gmail.com</p>
+        </section>
+    </div>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Astro Insight. All rights reserved.</p>
+    <p style="font-size: 0.8rem; color: var(--text-muted, #94a3b8); margin: 6px 0 12px; opacity: 0.85;">For entertainment and self-reflection purposes only. Not medical, legal, or financial advice.</p>
+        <div class="footer-links">
+            <a href="about.html">About</a>
+            <span class="divider">|</span>
+            <a href="privacy.html">Privacy Policy</a>
+            <span class="divider">|</span>
+            <a href="terms.html">Terms & Conditions</a>
+            <span class="divider">|</span>
+            <a href="helpcenter.html">Help Center</a>
+            <span class="divider">|</span>
+            <a href="support.html">Contact Support</a>
+        <span class="divider">|</span>
+        <a href="#" onclick="if(window.showCookieBanner) window.showCookieBanner(); return false;">Cookie Settings</a>
+        </div>
+
+        <div class="social-links">
+            <a href="https://www.instagram.com/_astroinsight_/" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://www.facebook.com/profile.php?id=61589576716944" target="_blank" rel="noopener">Facebook</a>
+            <a href="https://x.com/_Astro_Insight_" target="_blank" rel="noopener">X</a>
+            <a href="https://www.pinterest.com/astroinsightspace/" target="_blank" rel="noopener">Pinterest</a>
+            <a href="https://www.threads.com/@_astroinsight_" target="_blank" rel="noopener">Threads</a>
+        </div>
+    </footer>
+    <script src="../js/utils.js?v=20261230a" defer></script>
+    <script src="../js/canvas.js" defer></script>
+    <script src="../js/ui.js" defer></script>
+    <script src="../js/widgets.js?v=20261230a" defer></script>
+<script src="../js/cookie-consent.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Consent Mode v2 - DEFAULT STATE.
+         Має виконуватись ПЕРШИМ, до будь-яких інших тегів/пікселів у head.
+         Реальна ін'єкція GA4-скрипта та UI банера — в js/cookie-consent.js внизу сторінки. -->
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        window.gtag = gtag;
+
+        (function () {
+            var COOKIE_KEY = 'astro_cookie_consent';
+            var isGPCActivated = !!(navigator.globalPrivacyControl || window.globalPrivacyControl);
+            var savedConsent = null;
+            try { savedConsent = localStorage.getItem(COOKIE_KEY); } catch (e) {}
+
+            function getConsentPayload(state) {
+                var isGranted = state === 'granted';
+                var isNecessary = state === 'necessary';
+                return {
+                    'analytics_storage': isGranted ? 'granted' : 'denied',
+                    'ad_storage': isGranted ? 'granted' : 'denied',
+                    'ad_user_data': isGranted ? 'granted' : 'denied',
+                    'ad_personalization': isGranted ? 'granted' : 'denied',
+                    // Necessary Only дозволяє лише функціональне/налаштувальне сховище
+                    // (памʼятати мову, вибраний знак зодіаку тощо) — без аналітики й реклами.
+                    'functionality_storage': (isGranted || isNecessary) ? 'granted' : 'denied',
+                    'personalization_storage': (isGranted || isNecessary) ? 'granted' : 'denied',
+                    'security_storage': 'granted',
+                    'restricted_data_processing': !isGranted
+                };
+            }
+
+            var initialState;
+            if (isGPCActivated) {
+                // CCPA/CPRA: Global Privacy Control має пріоритет над будь-яким збереженим вибором
+                try { localStorage.setItem(COOKIE_KEY, 'denied'); } catch (e) {}
+                initialState = 'denied';
+            } else if (savedConsent === 'granted' || savedConsent === 'denied' || savedConsent === 'necessary') {
+                initialState = savedConsent;
+            } else {
+                initialState = 'denied'; // За замовчуванням до дії користувача — суворе блокування
+            }
+            gtag('consent', 'default', getConsentPayload(initialState));
+
+            // Передаємо стан у js/cookie-consent.js, що завантажиться пізніше
+            window.__astroConsent = {
+                COOKIE_KEY: COOKIE_KEY,
+                isGPCActivated: isGPCActivated,
+                savedConsent: savedConsent,
+                getConsentPayload: getConsentPayload
+            };
+        })();
+    </script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3JWNX7110N"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-3JWNX7110N');
+    </script>
+
+    <!-- SEO Alapok: Kulcsszavas cím, leírás & Canonical URL -->
+    <title>Astro Insight | Free Horoscopes, Zodiac Compatibility & Tarot</title>
+    <meta name="description"
+        content="Explore daily horoscopes, accurate multi-planetary synastry compatibility, tarot spreads, and deep zodiac insights at Astro Insight.">
+    <link rel="canonical" href="https://astroinsight.space/">
+
+    <!-- Open Graph / Közösségi Média Megosztás (Facebook, X, stb.) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Astro Insight | Free Horoscopes, Zodiac Compatibility & Tarot">
+    <meta property="og:description"
+        content="Discover daily horoscopes, synastry compatibility, and tarot readings. Align with the cosmos today.">
+    <meta property="og:url" content="https://astroinsight.space/">
+    <meta property="og:image" content="https://astroinsight.space/image/og-astro-insight.png">
+    <!-- Twitter Card Data -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Astro Insight | Free Horoscopes, Zodiac Compatibility & Tarot">
+    <meta name="twitter:description"
+        content="Discover daily horoscopes, synastry compatibility, and tarot readings. Align with the cosmos today.">
+    <meta name="twitter:image" content="https://astroinsight.space/image/og-astro-insight.png">
+
+    <!-- Strukturált adat (JSON-LD) a Google Keresőhöz -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://astroinsight.space/#website",
+          "name": "Astro Insight",
+          "alternateName": ["AstroInsight", "astroinsight.space"],
+          "url": "https://astroinsight.space/",
+          "description": "Your digital oracle for astrology, daily horoscopes, natal chart synastry, and tarot card readings.",
+          "publisher": { "@id": "https://astroinsight.space/#organization" }
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://astroinsight.space/#organization",
+          "name": "Astro Insight",
+          "alternateName": ["AstroInsight", "astroinsight.space"],
+          "url": "https://astroinsight.space/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://astroinsight.space/icon/icon-192.png",
+            "width": 192,
+            "height": 192
+          },
+          "sameAs": [
+            "https://www.instagram.com/_astroinsight_/",
+            "https://www.facebook.com/profile.php?id=61589576716944",
+            "https://x.com/_Astro_Insight_",
+            "https://www.pinterest.com/astroinsightspace/",
+            "https://www.threads.com/@_astroinsight_"
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Betűtípusok & Stíluslapok -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css?v=20261230b">
+    <link rel="stylesheet" href="css/sub.css?v=20261230b">
+
+    <!-- === ASTRO INSIGHT FAVICON & APP SET === -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="48x48" href="/icon/icon-48.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon/icon-192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/icon/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#121212">
+</head>
+
+<body>
+
+    <div id="astro-preloader">
+        <div class="preloader-content">
+            <div id="intro-logo-container"></div>
+            <div class="intro-title" id="intro-title">Astro Insight</div>
+        </div>
+    </div>
+
+    <canvas id="starlight-canvas" aria-hidden="true"></canvas>
+
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo-link" aria-label="Astro Insight Home" style="text-decoration: none; color: inherit; display: inline-flex;">
+            <div class="nav-logo">
+                <div class="logo-svg-container" id="site-logo-container"></div>
+                <span class="nav-title" id="site-title-container">Astro Insight</span>
+            </div>
+        </a>
+
+        <div class="nav-links" id="desktopNav">
+            <a href="horoscopes/index.html">Horoscopes</a>
+            <a href="compatibility/index.html">Compatibility</a>
+            <a href="pages/calculators.html">Calculators</a>
+            <a href="pages/games.html">Astro Games</a>
+            <a href="pages/articles.html">Articles</a>
+        </div>
+
+        <div class="hamburger" role="button" aria-label="Toggle mobile menu" aria-expanded="false" tabindex="0" onclick="toggleMobileMenu()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleMobileMenu();}">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <span class="close-menu" role="button" aria-label="Close menu" tabindex="0" onclick="toggleMobileMenu()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleMobileMenu();}">&times;</span>
+
+        <a href="horoscopes/index.html" onclick="toggleMobileMenu()">Horoscopes</a>
+        <a href="compatibility/index.html" onclick="toggleMobileMenu()">Compatibility</a>
+        <a href="pages/calculators.html" onclick="toggleMobileMenu()">Calculators</a>
+        <a href="pages/games.html" onclick="toggleMobileMenu()">Astro Games</a>
+        <a href="pages/articles.html" onclick="toggleMobileMenu()">Articles</a>
+
+    </div>
+
+    <div class="container">
+        <header>
+            <p class="hero-kicker">Astrology, explained simply</p>
+            <h1><span>Astro Insight — Your</span> <span>Traditional Guide to the</span> <span>Stars</span></h1>
+            <p class="hero-sub">Daily horoscopes, compatibility and tarot in plain English. Meaning first, label second — no nonsense.</p>
+        </header>
+
+        <div class="cosmic-weather-bar" id="cosmicWeatherBar" aria-label="Today's live sky">
+            <div class="sky-metric">
+                <span class="sky-label">Lunar Phase</span>
+                <strong class="sky-value" id="weatherMoon">Calculating...</strong>
+            </div>
+            <div class="sky-metric">
+                <span class="sky-label">Solar Season</span>
+                <strong class="sky-value" id="weatherSeason">—</strong>
+            </div>
+            <div class="sky-metric">
+                <span class="sky-label">Planetary Motion</span>
+                <strong class="sky-value" id="weatherRx">—</strong>
+            </div>
+            <div class="sky-metric sky-profile-metric" id="cosmicProfilePill" style="display: none;"></div>
+        </div>
+
+        <section class="omen-box" id="itOmen">
+            <span class="omen-label">Cosmic Insight:</span>
+            <span id="omenText">A daily-changing cosmic message that (sets the mood of the page and) gives you a small
+                insight for the day.</span>
+            <span class="info-tooltip"
+                data-tooltip="A daily-changing cosmic message that (sets the mood of the page and) gives you a small insight for the day." tabindex="0" role="tooltip">?</span>
+        </section>
+
+        <section class="core-box" id="core">
+            <h3>Celestial Readings <span class="info-tooltip"
+                    data-tooltip="Choose a zodiac sign to open its daily, weekly, and monthly readings." tabindex="0" role="tooltip">?</span>
+            </h3>
+            <p class="subtitle">Select your sign to align the stars and reveal your destiny.</p>
+            <div class="zodiac-grid" id="zodiacGrid"></div>
+        </section>
+
+        <!-- ================= PHASE 2: ADVANCED ASTRO COMPATIBILITY MODULE ================= -->
+        <section id="sync" class="compatibility-section">
+            <div class="compatibility-container">
+                <h2>Cosmic Resonance Engine <span class="info-tooltip"
+                        data-tooltip="A compatibility tool that compares two people using their signs, birth dates, the planetary positions on those birth dates, and today’s planetary movement." tabindex="0" role="tooltip">?</span>
+                </h2>
+                <p class="compatibility-subtitle">Multi-Planetary Synastry based on Exact Birth Dates &bull; <a href="compatibility/index.html" style="color: var(--gold-bright); text-decoration: underline; text-underline-offset: 3px;">Browse all 78 Sign Matches →</a></p>
+
+                <div class="compatibility-form">
+                    <div class="select-group">
+                        <div class="input-wrapper">
+                            <div class="pseudo-label">Your Sign</div>
+                            <div class="custom-select" id="custom-dropdown-1">
+                                <input type="hidden" id="sign1" value="">
+                                <div class="select-trigger" role="combobox" aria-expanded="false" aria-controls="custom-options-1" tabindex="0" aria-label="Select your sign">
+                                    <div class="selected-content">Select sign...</div>
+                                    <span class="arrow" aria-hidden="true">▼</span>
+                                </div>
+                                <ul class="custom-options" id="custom-options-1" role="listbox"></ul>
+                            </div>
+                        </div>
+
+                        <div class="input-wrapper">
+                            <label for="date1">Exact Birth Date</label>
+                            <input type="date" id="date1" class="gold-select" value="1995-05-14" min="1900-01-01">
+                        </div>
+                    </div>
+
+                    <div class="cosmic-connector">
+                        <span>⚡</span>
+                    </div>
+
+                    <div class="select-group">
+                        <div class="input-wrapper">
+                            <div class="pseudo-label">Partner's Sign</div>
+                            <div class="custom-select" id="custom-dropdown-2">
+                                <input type="hidden" id="sign2" value="">
+                                <div class="select-trigger" role="combobox" aria-expanded="false" aria-controls="custom-options-2" tabindex="0" aria-label="Select partner's sign">
+                                    <div class="selected-content">Select sign...</div>
+                                    <span class="arrow" aria-hidden="true">▼</span>
+                                </div>
+                                <ul class="custom-options" id="custom-options-2" role="listbox"></ul>
+                            </div>
+                        </div>
+
+                        <div class="input-wrapper">
+                            <label for="date2">Exact Birth Date</label>
+                            <input type="date" id="date2" class="gold-select" value="1997-08-20" min="1900-01-01">
+                        </div>
+                    </div>
+                </div>
+
+                <button class="compat-btn" onclick="calculateCompatibility()">
+                    <span>Calculate Natal Synastry ⟡</span>
+                </button>
+
+                <div id="compatibilityResult" class="compat-result-box hidden">
+                    <div class="compat-score-circle">
+                        <span id="syncScore">0</span><span id="syncScoreUnit" style="font-size: 1.5rem; margin-left: 2px;">%</span>
+                    </div>
+
+                    <h3 id="syncTitle" style="color: var(--glow-color); margin-top: 15px;">Affinity Level</h3>
+                    <p id="syncVerdict" class="sync-verdict" style="margin-bottom: 20px; font-style: italic;"></p>
+
+                    <div class="compat-analytics">
+                        <div class="insight-box strength-box" style="width: 100%; margin-bottom: 15px;">
+                            <h4 style="color: #00BCD4;">✨ Planetary Analysis <span class="info-tooltip"
+                                    data-tooltip="A deeper part of the compatibility result that looks at Moon, Venus, and Mars to explain emotional connection, attraction, and chemistry." tabindex="0" role="tooltip">?</span>
+                            </h4>
+                            <div id="syncBreakdown"
+                                style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.5; text-align: left;">
+                            </div>
+                        </div>
+
+                        <div class="insight-box growth-box" style="width: 100%; border-left: 4px solid #4CAF50;">
+                            <h4 style="color: #4CAF50;">⚡ Real-Time Astro-Weather <span class="info-tooltip"
+                                    data-tooltip="A relationship-energy forecast for today, based on both birth dates and today’s planetary movement." tabindex="0" role="tooltip">?</span>
+                            </h4>
+                            <div style="display: flex; align-items: center; gap: 15px; margin-top: 10px;">
+                                <div style="font-size: 2rem; font-weight: bold; color: #4CAF50;" id="weatherScore">--%
+                                </div>
+                                <div style="text-align: left;">
+                                    <strong id="weatherVerdict"
+                                        style="color: #e2e8f0; display: block; margin-bottom: 5px;">Awaiting
+                                        Forecast...</strong>
+                                    <span id="weatherDetails"
+                                        style="color: var(--text-muted); font-size: 0.85rem; line-height: 1.4; display: block;"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="synastryActions" class="share-card-actions" style="display: none;">
+                        <button type="button" class="glow-btn" onclick="generateSynastryShareCard(this)">Share Result Card ✦</button>
+                        <button type="button" class="glow-btn outline" onclick="saveSynastryToGrimoire(this)">Inscribe to Grimoire</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="tarot-box" id="tarot">
+            <h3>The Arcana Spread <span class="info-tooltip"
+                    data-tooltip="Draw three tarot cards for Past, Present, and Future, then receive an interpretation of the spread." tabindex="0" role="tooltip">?</span>
+            </h3>
+            <p class="subtitle">Draw three cards to unveil the path of Past, Present, and Future.</p>
+            <button class="glow-btn" onclick="drawTarot()">Consult the Deck</button>
+            <div id="tarotResult" class="tarot-grid"></div>
+        </section>
+
+        <div class="two-col-grid">
+            <section class="analyzer-box" id="analyzer">
+                <h3>Name Numerology <span class="info-tooltip"
+                        data-tooltip="Enter any name to receive a symbolic reading based on its sound, characters, and energy." tabindex="0" role="tooltip">?</span>
+                </h3>
+                <div class="ask-input-group">
+                    <input type="text" id="usernameInput" placeholder="e.g., Alexander">
+                    <button class="glow-btn" onclick="analyzeUsername()">Analyze</button>
+                </div>
+                <p id="analyzerResult" class="result-text"></p>
+            </section>
+
+            <section class="ask-box" id="askOracle">
+                <h3>The Seer's Sphere <span class="info-tooltip"
+                        data-tooltip="Ask a question and receive a mystical reflection from the sphere. Treat it as guidance for thought, not a guaranteed prediction." tabindex="0" role="tooltip">?</span>
+                </h3>
+                <div class="ask-input-group">
+                    <input type="text" id="questionInput" placeholder="Ask your question...">
+                    <button class="glow-btn" onclick="getMagicAnswer()">Ask</button>
+                </div>
+                <p id="magicAnswer" class="result-text"></p>
+            </section>
+        </div>
+
+        <section class="archive-box">
+            <h3>Personal Grimoire <span class="info-tooltip"
+                    data-tooltip="Your saved reading archive. Readings are saved only in this browser, so they may disappear if browser data is cleared or if you use another device." tabindex="0" role="tooltip">?</span>
+            </h3>
+            <div id="archiveContainer">
+                <p class="subtitle">Your saved readings will be preserved here...</p>
+            </div>
+        </section>
+
+        <section class="archive-box cosmic-directory-box" id="cosmicGuides">
+            <h3>Explore Cosmic Grimoires</h3>
+            <p class="subtitle">Deep-dive guides into every zodiac sign, ruling planet, element, and birth chart pillar.</p>
+
+            <div class="grimoire-menu-list">
+                <details class="grimoire-drawer">
+                    <summary class="grimoire-drawer-toggle">
+                        <span class="grimoire-toggle-left">
+                            <span class="grimoire-burger" aria-hidden="true">&#9776;</span>
+                            <span class="directory-label">Zodiac Sign Guides</span>
+                        </span>
+                        <span class="grimoire-toggle-right">
+                            <span class="grimoire-count">12 Signs &bull; 20 Guides</span>
+                            <span class="grimoire-chevron" aria-hidden="true">&#9662;</span>
+                        </span>
+                    </summary>
+                    <div class="grimoire-drawer-body">
+                        <div class="directory-pills">
+                            <a class="directory-pill" href="articles/zodiac/aries.html" data-zodiac-pill="Aries"><span class="pill-zodiac-icon" aria-hidden="true"></span><span>Aries</span></a>
+                            <a class="directory-pill" href="articles/zodiac/taurus.html" data-zodiac-pill="Taurus"><span class="pill-zodiac-icon" aria-hidden="true"></span><span>Taurus</span></a>
+                            <a class="directory-pill" href="articles/zodiac/gemini.html" data-zodiac-pill="Gemini"><span class="pill-zodiac-icon" aria-hidden="true"></span><span>Gemini</span></a>
+                            <a class="directory-pill" href="articles/zodiac/leo.html" data-zodiac-pill="Leo"><span class="pill-zodiac-icon" aria-hidden="true"></span><span>Leo</span></a>
+                            <a class="directory-pill" href="articles/zodiac/virgo.html" data-zodiac-pill="Virgo"><span class="pill-zodiac-icon" aria-hidden="true"></span><span>Virgo</span></a>
+                            <a class="directory-pill" href="articles/zodiac/libra.html" data-zodiac-pill="Libra"><span class="pill-zodiac-icon" aria-hidden="true"></span><span>Libra</span></a>
+                            <a class="directory-pill" href="articles/zodiac/scorpio.html" data-zodiac-pill="Scorpio"><span class="pill-zodiac-icon" aria-hidden="true"></span><span>Scorpio</span></a>
+                            <a class="directory-pill" href="articles/zodiac/aquarius.html" data-zodiac-pill="Aquarius"><span class="pill-zodiac-icon" aria-hidden="true"></span><span>Aquarius</span></a>
+                            <a class="directory-pill" href="articles/zodiac/pisces.html" data-zodiac-pill="Pisces"><span class="pill-zodiac-icon" aria-hidden="true"></span><span>Pisces</span></a>
+                        </div>
+
+                        <details class="grimoire-subdrawer">
+                            <summary class="directory-pill grimoire-sub-toggle" data-zodiac-pill="Cancer">
+                                <span class="pill-zodiac-icon" aria-hidden="true"></span>
+                                <span>Cancer (2 Guides)</span>
+                                <span class="grimoire-chevron" aria-hidden="true">&#9662;</span>
+                            </summary>
+                            <div class="directory-pills grimoire-sub-pills">
+                                <a class="directory-pill" href="articles/zodiac/cancer.html">Cancer Sign Guide</a>
+                                <a class="directory-pill" href="articles/guides/cardinal-water-fourth-house-cancer.html">Cardinal Water &amp; 4th House Home</a>
+                            </div>
+                        </details>
+
+                        <details class="grimoire-subdrawer">
+                            <summary class="directory-pill grimoire-sub-toggle" data-zodiac-pill="Sagittarius">
+                                <span class="pill-zodiac-icon" aria-hidden="true"></span>
+                                <span>Sagittarius (7 Guides)</span>
+                                <span class="grimoire-chevron" aria-hidden="true">&#9662;</span>
+                            </summary>
+                            <div class="directory-pills grimoire-sub-pills">
+                                <a class="directory-pill" href="articles/zodiac/sagittarius.html">Sagittarius Sign Guide</a>
+                                <a class="directory-pill" href="articles/guides/sagittarius-season-guide.html">Sagittarius Season Guide</a>
+                                <a class="directory-pill" href="articles/guides/how-to-use-sagittarius-season.html">How to Use Sagittarius Season</a>
+                                <a class="directory-pill" href="articles/guides/mutable-fire-ninth-house-sagittarius.html">Mutable Fire &amp; 9th House Philosophy</a>
+                                <a class="directory-pill" href="articles/guides/sagittarius-compatibility.html">Sagittarius Compatibility</a>
+                                <a class="directory-pill" href="articles/guides/sagittarius-personality-decoded.html">Sagittarius Personality Decoded</a>
+                                <a class="directory-pill" href="articles/guides/temperance-and-the-archer.html">Temperance &amp; the Archer</a>
+                            </div>
+                        </details>
+
+                        <details class="grimoire-subdrawer">
+                            <summary class="directory-pill grimoire-sub-toggle" data-zodiac-pill="Capricorn">
+                                <span class="pill-zodiac-icon" aria-hidden="true"></span>
+                                <span>Capricorn (2 Guides)</span>
+                                <span class="grimoire-chevron" aria-hidden="true">&#9662;</span>
+                            </summary>
+                            <div class="directory-pills grimoire-sub-pills">
+                                <a class="directory-pill" href="articles/zodiac/capricorn.html">Capricorn Sign Guide</a>
+                                <a class="directory-pill" href="articles/guides/cardinal-earth-winter-solstice-capricorn.html">Cardinal Earth &amp; Winter Solstice 2026</a>
+                            </div>
+                        </details>
+                    </div>
+                </details>
+
+                <details class="grimoire-drawer">
+                    <summary class="grimoire-drawer-toggle">
+                        <span class="grimoire-toggle-left">
+                            <span class="grimoire-burger" aria-hidden="true">&#9776;</span>
+                            <span class="directory-label">Planetary Forces</span>
+                        </span>
+                        <span class="grimoire-toggle-right">
+                            <span class="grimoire-count">10 Planets</span>
+                            <span class="grimoire-chevron" aria-hidden="true">&#9662;</span>
+                        </span>
+                    </summary>
+                    <div class="grimoire-drawer-body">
+                        <div class="directory-pills">
+                            <a class="directory-pill" href="articles/planets/sun.html">☉ Sun</a>
+                            <a class="directory-pill" href="articles/planets/moon.html">☽ Moon</a>
+                            <a class="directory-pill" href="articles/planets/mercury.html">☿ Mercury</a>
+                            <a class="directory-pill" href="articles/planets/venus.html">♀ Venus</a>
+                            <a class="directory-pill" href="articles/planets/mars.html">♂ Mars</a>
+                            <a class="directory-pill" href="articles/planets/jupiter.html">♃ Jupiter</a>
+                            <a class="directory-pill" href="articles/planets/saturn.html">♄ Saturn</a>
+                            <a class="directory-pill" href="articles/planets/uranus.html">♅ Uranus</a>
+                            <a class="directory-pill" href="articles/planets/neptune.html">♆ Neptune</a>
+                            <a class="directory-pill" href="articles/planets/pluto.html">♇ Pluto</a>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="grimoire-drawer">
+                    <summary class="grimoire-drawer-toggle">
+                        <span class="grimoire-toggle-left">
+                            <span class="grimoire-burger" aria-hidden="true">&#9776;</span>
+                            <span class="directory-label">Elements &amp; Birth Chart Guides</span>
+                        </span>
+                        <span class="grimoire-toggle-right">
+                            <span class="grimoire-count">15 Guides</span>
+                            <span class="grimoire-chevron" aria-hidden="true">&#9662;</span>
+                        </span>
+                    </summary>
+                    <div class="grimoire-drawer-body">
+                        <div class="directory-pills">
+                            <a class="directory-pill" href="pages/intro-astrology-guide.html">Astrology for Beginners</a>
+                            <a class="directory-pill" href="articles/elements/fire.html">Fire Element</a>
+                            <a class="directory-pill" href="articles/elements/earth.html">Earth Element</a>
+                            <a class="directory-pill" href="articles/elements/air.html">Air Element</a>
+                            <a class="directory-pill" href="articles/elements/water.html">Water Element</a>
+                            <a class="directory-pill" href="articles/guides/big-three.html">Sun, Moon &amp; Rising</a>
+                            <a class="directory-pill" href="articles/guides/astrological-houses.html">The 12 Houses</a>
+                            <a class="directory-pill" href="articles/guides/retrograde-planets.html">Retrograde Planets</a>
+                            <a class="directory-pill" href="articles/guides/mercury-retrograde-survival-guide.html">Mercury Retrograde Protocol</a>
+                            <a class="directory-pill" href="articles/guides/eclipse-season-explained.html">Eclipse Season Explained</a>
+                            <a class="directory-pill" href="articles/guides/new-moon-vs-full-moon-rituals.html">New Moon vs. Full Moon Rituals</a>
+                            <a class="directory-pill" href="articles/guides/saturn-return.html">Saturn Return Survival Guide</a>
+                            <a class="directory-pill" href="articles/guides/saturn-return.html">Saturn Return (27–30 &amp; 56–60)</a>
+                            <a class="directory-pill" href="articles/guides/lunar-nodes.html">North &amp; South Nodes</a>
+                            <a class="directory-pill" href="articles/guides/four-elements-astrology-tarot.html">Four Elements in Astrology &amp; Tarot</a>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="grimoire-drawer">
+                    <summary class="grimoire-drawer-toggle">
+                        <span class="grimoire-toggle-left">
+                            <span class="grimoire-burger" aria-hidden="true">&#9776;</span>
+                            <span class="directory-label">Tarot, Numerology &amp; Esoteric Tools</span>
+                        </span>
+                        <span class="grimoire-toggle-right">
+                            <span class="grimoire-count">5 Guides</span>
+                            <span class="grimoire-chevron" aria-hidden="true">&#9662;</span>
+                        </span>
+                    </summary>
+                    <div class="grimoire-drawer-body">
+                        <div class="directory-pills">
+                            <a class="directory-pill" href="articles/guides/how-tarot-actually-works.html">How Tarot Actually Works</a>
+                            <a class="directory-pill" href="articles/guides/tarot-spreads.html">3-Card Tarot Spreads</a>
+                            <a class="directory-pill" href="articles/guides/how-to-keep-a-modern-grimoire.html">How to Keep a Modern Grimoire</a>
+                            <a class="directory-pill" href="articles/guides/name-numerology-explained.html">Name Numerology Explained</a>
+                            <a class="directory-pill" href="articles/guides/scrying-seers-sphere-guide.html">Scrying &amp; The Seer’s Sphere</a>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="grimoire-drawer">
+                    <summary class="grimoire-drawer-toggle">
+                        <span class="grimoire-toggle-left">
+                            <span class="grimoire-burger" aria-hidden="true">&#9776;</span>
+                            <span class="directory-label">2027 Astrology Guides</span>
+                        </span>
+                        <span class="grimoire-toggle-right">
+                            <span class="grimoire-count">10 Guides</span>
+                            <span class="grimoire-chevron" aria-hidden="true">&#9662;</span>
+                        </span>
+                    </summary>
+                    <div class="grimoire-drawer-body">
+                        <div class="directory-pills">
+                            <a class="directory-pill" href="articles/guides/2027-transits-astrology.html">2027 Astrology Transits</a>
+                            <a class="directory-pill" href="articles/guides/eclipses-2027-astrology-dates.html">Eclipses in 2027: Dates</a>
+                            <a class="directory-pill" href="articles/guides/mercury-retrograde-2027-dates.html">Mercury Retrograde 2027 Dates</a>
+                            <a class="directory-pill" href="articles/guides/mars-retrograde-2027-shadow-period.html">Mars Retrograde 2027</a>
+                            <a class="directory-pill" href="articles/guides/venus-retrograde-2027-dates.html">Venus Retrograde 2027</a>
+                            <a class="directory-pill" href="articles/guides/full-moon-calendar-2027.html">Full Moon Calendar 2027</a>
+                            <a class="directory-pill" href="articles/guides/saturn-retrograde-2027.html">Saturn Retrograde 2027</a>
+                            <a class="directory-pill" href="articles/guides/saturn-transit-8th-house-aries.html">Saturn in 8th House Aries</a>
+                            <a class="directory-pill" href="articles/guides/venus-square-saturn-money.html">Venus Square Saturn & Money</a>
+                            <a class="directory-pill" href="articles/guides/full-moon-money-ritual.html">Full Moon Money Ritual</a>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="grimoire-drawer">
+                    <summary class="grimoire-drawer-toggle">
+                        <span class="grimoire-toggle-left">
+                            <span class="grimoire-burger" aria-hidden="true">&#9776;</span>
+                            <span class="directory-label">Finance, Money &amp; Abundance</span>
+                        </span>
+                        <span class="grimoire-toggle-right">
+                            <span class="grimoire-count">8 Guides</span>
+                            <span class="grimoire-chevron" aria-hidden="true">&#9662;</span>
+                        </span>
+                    </summary>
+                    <div class="grimoire-drawer-body">
+                        <div class="directory-pills">
+                            <a class="directory-pill" href="articles/guides/tarot-cards-for-money-bowl.html">Best Tarot Cards for a Money Bowl</a>
+                            <a class="directory-pill" href="articles/guides/money-blockage-tarot-spread.html">Money Blockage Tarot Spread</a>
+                            <a class="directory-pill" href="articles/guides/jupiter-transit-2nd-house-leo.html">Jupiter Transit 2nd House in Leo (2026–2027)</a>
+                            <a class="directory-pill" href="articles/guides/saturn-transit-2nd-house-aries.html">Saturn Transit 2nd House in Aries (2026–2028)</a>
+                            <a class="directory-pill" href="articles/guides/pluto-in-aquarius-money.html">Pluto in Aquarius &amp; Money (2027)</a>
+                            <a class="directory-pill" href="articles/guides/north-node-uranus-2nd-house-transit.html">North Node &amp; Uranus in 2nd House</a>
+                            <a class="directory-pill" href="articles/guides/part-of-fortune-in-2nd-house.html">Part of Fortune in the 2nd House</a>
+                            <a class="directory-pill" href="articles/guides/does-saturn-in-2nd-house-give-wealth.html">Does Saturn in the 2nd House Give Wealth?</a>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="grimoire-drawer">
+                    <summary class="grimoire-drawer-toggle">
+                        <span class="grimoire-toggle-left">
+                            <span class="grimoire-burger" aria-hidden="true">&#9776;</span>
+                            <span class="directory-label">Love, Synastry &amp; Compatibility</span>
+                        </span>
+                        <span class="grimoire-toggle-right">
+                            <span class="grimoire-count">6 Guides</span>
+                            <span class="grimoire-chevron" aria-hidden="true">&#9662;</span>
+                        </span>
+                    </summary>
+                    <div class="grimoire-drawer-body">
+                        <div class="directory-pills">
+                            <a class="directory-pill" href="articles/guides/venus-mars-chemistry.html">Venus &amp; Mars Chemistry</a>
+                            <a class="directory-pill" href="articles/guides/venus-retrograde-guide.html">Venus Retrograde Guide</a>
+                            <a class="directory-pill" href="articles/guides/synastry-vs-composite-charts.html">Synastry vs. Composite Charts</a>
+                            <a class="directory-pill" href="articles/guides/zodiac-dating-flags.html">Zodiac Red &amp; Green Flags</a>
+                            <a class="directory-pill" href="articles/guides/karmic-relationships.html">Karmic Relationships</a>
+                            <a class="directory-pill" href="articles/guides/sister-signs-astrology.html">Why Sister Signs Attract</a>
+                        </div>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <!-- ================= NEWSLETTER SUBSCRIPTION SECTION ================= -->
+        <section class="newsletter-section" id="newsletter">
+            <h3>Join now and get your weekly horoscope</h3>
+            <p class="subtitle">Enter your email to receive exclusive insights directly to your inbox.</p>
+            
+            <form id="newsletterForm" class="newsletter-form">
+                <div class="sub-input-row">
+                    <input type="email" id="subscriberEmail" required placeholder="Enter your email...">
+                    <div class="custom-select sub-sign-select" id="custom-dropdown-newsletter" style="min-width: 210px; text-align: left;">
+                        <input type="hidden" id="subscriberSign" value="">
+                        <div class="select-trigger" role="combobox" aria-expanded="false" aria-controls="custom-options-newsletter" tabindex="0" aria-label="Your Zodiac Sign (optional)">
+                            <div class="selected-content">Your Sign (optional)</div>
+                            <span class="arrow" aria-hidden="true">▼</span>
+                        </div>
+                        <ul class="custom-options" id="custom-options-newsletter" role="listbox"></ul>
+                    </div>
+                    <button type="submit" id="subBtn" class="glow-btn">Subscribe</button>
+                </div>
+                
+                <div class="sub-terms-row">
+                    <input type="checkbox" id="termsCheck" required>
+                    <label for="termsCheck">
+                        By subscribing, you agree to our <a href="pages/terms.html" target="_blank">Terms</a> & <a href="pages/privacy.html" target="_blank">Privacy</a>. *
+                    </label>
+                </div>
+            </form>
+            <p id="subResponse" class="result-text"></p>
+        </section>
+
+    </div>
+
+    <div id="fortuneModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="close-btn"
+                    onclick="document.getElementById('fortuneModal').style.display='none'">&times;</span>
+            </div>
+
+            <div class="modal-body">
+                <h2 id="signTitle" class="glow-text"></h2>
+
+                <div class="modal-tabs">
+                    <button class="tab-btn active" onclick="switchTab(event, 'Insight')">Insight Transit</button>
+                    <button class="tab-btn" onclick="switchTab(event, 'weekly')">Weekly Aspects</button>
+                    <button class="tab-btn" onclick="switchTab(event, 'monthly')">Lunar Cycle</button>
+                </div>
+
+                <div class="lucky-attributes" id="luckyAttributes">
+                    <div class="attribute-box"><span class="attr-label">Planet:</span> <span class="attr-value"
+                            id="modalPlanet"></span></div>
+                    <div class="attribute-box"><span class="attr-label">Element:</span> <span class="attr-value"
+                            id="modalElement"></span></div>
+                    <div class="attribute-box"><span class="attr-label">Aura:</span>
+                        <div class="color-preview" id="luckyColorBox"></div> <span class="attr-value"
+                            id="luckyColorName"></span>
+                    </div>
+                    <div class="attribute-box"><span class="attr-label">Numbers:</span> <span class="attr-value"
+                            id="luckyNumbers"></span></div>
+                    <div class="attribute-box energy-box"
+                        style="flex: 1 1 100%; justify-content: center; margin-top: 5px; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 10px;">
+                        <span class="attr-label">Energy:</span> <span class="attr-value" id="modalEnergy"
+                            style="color: var(--glow-color); font-style: italic;"></span>
+                    </div>
+                </div>
+
+                <div id="tab-Insight" class="tab-content active-content">
+                    <p id="fortuneTextInsight">Reading the stars...</p>
+                </div>
+                <div id="tab-weekly" class="tab-content">
+                    <p id="fortuneTextWeekly">Loading...</p>
+                </div>
+                <div id="tab-monthly" class="tab-content">
+                    <p id="fortuneTextMonthly">Loading...</p>
+                </div>
+
+                <div class="modal-actions">
+                    <div class="btn-with-tooltip">
+                        <button id="saveBtn" class="glow-btn" onclick="saveToArchive()">Inscribe to Grimoire</button>
+                        <span class="info-tooltip"
+                            data-tooltip="Preserves this complete reading and planetary aspects inside your browser's Personal Grimoire." tabindex="0" role="tooltip">?</span>
+                    </div>
+
+                    <div class="btn-with-tooltip">
+                        <button id="shareBtn" class="glow-btn outline" onclick="shareDestiny()">Share Link</button>
+                        <span class="info-tooltip"
+                            data-tooltip="Copies your current horoscope reading and direct sign link to your clipboard." tabindex="0" role="tooltip">?</span>
+                    </div>
+
+                    <div class="btn-with-tooltip">
+                        <a id="modalFullForecastLink" href="horoscopes/index.html" class="glow-btn outline" style="text-decoration:none;">Full Forecast &rarr;</a>
+                        <span class="info-tooltip"
+                            data-tooltip="Opens the dedicated sign page with full daily, weekly, and monthly horoscope forecasts." tabindex="0" role="tooltip">?</span>
+                    </div>
+
+                    <div class="btn-with-tooltip">
+                        <button id="shareCardBtn" class="glow-btn outline" onclick="generateHoroscopeShareCard(this)">Story Card ✦</button>
+                        <span class="info-tooltip"
+                            data-tooltip="Generates a branded 1080x1350 cosmic reading card ready for Instagram Stories, WhatsApp, or Pinterest." tabindex="0" role="tooltip">?</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Astro Insight. All rights reserved.</p>
+    <p style="font-size: 0.8rem; color: var(--text-muted, #94a3b8); margin: 6px 0 12px; opacity: 0.85;">For entertainment and self-reflection purposes only. Not medical, legal, or financial advice.</p>
+        <div class="footer-links">
+            <a href="pages/about.html">About</a>
+            <span class="divider">|</span>
+            <a href="pages/privacy.html">Privacy Policy</a>
+            <span class="divider">|</span>
+            <a href="pages/terms.html">Terms & Conditions</a>
+            <span class="divider">|</span>
+            <a href="pages/helpcenter.html">Help Center</a>
+            <span class="divider">|</span>
+            <a href="pages/support.html">Contact Support</a>
+            <span class="divider">|</span>
+            <a href="#"
+                onclick="if(window.showCookieBanner) window.showCookieBanner(); return false;">Cookie
+                Settings</a>
+        </div>
+
+        <div class="social-links">
+            <a href="https://www.instagram.com/_astroinsight_/" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://www.facebook.com/profile.php?id=61589576716944" target="_blank" rel="noopener">Facebook</a>
+            <a href="https://x.com/_Astro_Insight_" target="_blank" rel="noopener">X</a>
+            <a href="https://www.pinterest.com/astroinsightspace/" target="_blank" rel="noopener">Pinterest</a>
+            <a href="https://www.threads.com/@_astroinsight_" target="_blank" rel="noopener">Threads</a>
+        </div>
+    </footer>
+
+    <script src="js/utils.js?v=20261230a" defer></script>
+    <script src="js/canvas.js?v=20261229-stars2" defer></script>
+    <script src="js/ui.js?v=20261219" defer></script>
+    <script src="js/tarot-art.js?v=20261217" defer></script>
+    <script src="js/widgets.js?v=20261230a" defer></script>
+    <script src="js/celestial-readings.js?v=20261230b" defer></script>
+    <script src="js/share-cards.js?v=20261230a" defer></script>
+    <script src="js/sub.js?v=20261219" defer></script>
+    <script src="js/cookie-consent.js?v=20261216" defer></script>
+</body>
+
+</html>

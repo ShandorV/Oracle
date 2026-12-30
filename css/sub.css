@@ -1,0 +1,132 @@
+/* ==========================================
+   ASTRO INSIGHT: NEWSLETTER SECTION
+   ========================================== */
+
+.newsletter-section {
+    background: var(--bg-panel);
+    backdrop-filter: blur(5px);
+    padding: 30px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+    border: 1px solid var(--glow-color-dim);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    transition: border-color 0.8s ease, box-shadow 0.8s ease;
+    text-align: center;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.newsletter-section:hover {
+    border-color: var(--glow-color);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
+}
+
+.newsletter-section h3 {
+    font-size: 2rem;
+    margin-top: 0;
+    margin-bottom: 8px;
+    color: var(--text-main);
+    font-weight: 400;
+}
+
+.newsletter-form {
+    max-width: 650px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.sub-input-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.sub-input-row input[type="email"] {
+    flex: 1;
+    padding: 12px;
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: 1px solid var(--text-muted);
+    border-radius: 4px;
+    outline: none;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease;
+}
+
+.sub-input-row input[type="email"]:focus {
+    border-color: var(--glow-color);
+}
+
+.sub-terms-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.sub-terms-row input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--glow-color);
+    cursor: pointer;
+    margin: 0;
+}
+
+.sub-terms-row label {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    font-style: italic;
+    cursor: pointer;
+}
+
+.sub-terms-row a {
+    color: var(--glow-color);
+    text-decoration: underline;
+}
+
+.sub-terms-row a:hover {
+    color: var(--text-main);
+}
+
+@media (max-width: 768px) {
+    .sub-input-row {
+        flex-direction: column;
+        width: 100%;
+    }
+    .sub-input-row input[type="email"],
+    .sub-input-row .glow-btn {
+        width: 100%;
+    }
+}
+/* Editorial Phase 1: newsletter paper polarity with Production centered layout */
+.newsletter-section{background:var(--paper);border:1px solid var(--line-ink);border-radius:2px;box-shadow:none;text-align:center;padding:36px 30px}
+.newsletter-section:hover{border-color:var(--gold-deep);box-shadow:none}
+.newsletter-section h3{color:var(--ink);text-align:center}
+.newsletter-form{align-items:center;margin:0 auto;max-width:700px;width:100%}
+.sub-input-row{align-items:stretch;justify-content:center;gap:10px;width:100%}
+.sub-input-row input[type="email"]{flex:1 1 auto;min-width:200px;background:#fff;color:var(--ink);border:1px solid var(--line-ink);border-radius:2px;font-family:var(--sans);height:52px}
+.sub-input-row input[type="email"]:focus{border-color:var(--gold-deep);outline:1px solid var(--gold-deep)}
+.newsletter-section .sub-sign-select{flex:0 0 225px;width:225px;max-width:225px;min-width:200px}
+.newsletter-section .select-trigger{background:#fff;color:var(--ink);border-color:var(--line-ink);height:52px}
+.newsletter-section .custom-options{background:#fff;color:var(--ink)}
+.newsletter-section .custom-option{color:var(--ink)}
+.sub-input-row .glow-btn{height:52px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.sub-terms-row{justify-content:center}
+.sub-terms-row label{font-family:var(--sans);font-style:normal;color:var(--muted-ink)}
+.sub-terms-row a{color:var(--gold-deep)}
+.sub-terms-row input[type="checkbox"]{accent-color:var(--crimson)}
+@media (max-width: 768px) {
+    .newsletter-section { padding: 26px 18px; }
+    .sub-input-row { flex-direction: column; align-items: stretch; }
+    .sub-input-row input[type="email"],
+    .newsletter-section .sub-sign-select,
+    .sub-input-row .glow-btn { flex: 1 1 auto; width: 100%; max-width: 100%; min-width: 0; }
+}

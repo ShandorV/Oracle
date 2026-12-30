@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        window.gtag = gtag;
+
+        (function () {
+            var COOKIE_KEY = 'astro_cookie_consent';
+            var isGPCActivated = !!(navigator.globalPrivacyControl || window.globalPrivacyControl);
+            var savedConsent = null;
+            try { savedConsent = localStorage.getItem(COOKIE_KEY); } catch (e) {}
+
+            function getConsentPayload(state) {
+                var isGranted = state === 'granted';
+                var isNecessary = state === 'necessary';
+                return {
+                    'analytics_storage': isGranted ? 'granted' : 'denied',
+                    'ad_storage': isGranted ? 'granted' : 'denied',
+                    'ad_user_data': isGranted ? 'granted' : 'denied',
+                    'ad_personalization': isGranted ? 'granted' : 'denied',
+                    'functionality_storage': (isGranted || isNecessary) ? 'granted' : 'denied',
+                    'personalization_storage': (isGranted || isNecessary) ? 'granted' : 'denied',
+                    'security_storage': 'granted',
+                    'restricted_data_processing': !isGranted
+                };
+            }
+
+            var initialState;
+            if (isGPCActivated) {
+                try { localStorage.setItem(COOKIE_KEY, 'denied'); } catch (e) {}
+                initialState = 'denied';
+            } else if (savedConsent === 'granted' || savedConsent === 'denied' || savedConsent === 'necessary') {
+                initialState = savedConsent;
+            } else {
+                initialState = 'denied';
+            }
+            gtag('consent', 'default', getConsentPayload(initialState));
+
+            window.__astroConsent = {
+                COOKIE_KEY: COOKIE_KEY,
+                isGPCActivated: isGPCActivated,
+                savedConsent: savedConsent,
+                getConsentPayload: getConsentPayload
+            };
+        })();
+    </script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3JWNX7110N"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-3JWNX7110N');
+    </script>
+    <title>About Astro Insight | Modern Astrology Guides, Synastry & Tarot</title>
+    <meta name="description" content="Learn about Astro Insight—our mission to make birth charts, daily horoscopes, multi-planetary synastry, and tarot readings clear, practical, and free.">
+    <link rel="canonical" href="https://astroinsight.space/pages/about.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="About Astro Insight | Modern Astrology Guides, Synastry & Tarot">
+    <meta property="og:description" content="Discover how Astro Insight turns complex natal charts, planetary transits, and tarot spreads into practical everyday guidance.">
+    <meta property="og:url" content="https://astroinsight.space/pages/about.html">
+    <meta property="og:image" content="https://astroinsight.space/image/og-astro-insight.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="About Astro Insight | Modern Astrology Guides, Synastry &amp; Tarot">
+    <meta name="twitter:description" content="Discover how Astro Insight turns complex natal charts, planetary transits, and tarot spreads into practical everyday guidance.">
+    <meta name="twitter:image" content="https://astroinsight.space/image/og-astro-insight.png">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "AboutPage",
+      "name": "About Astro Insight",
+      "url": "https://astroinsight.space/pages/about.html",
+      "description": "Learn about Astro Insight—our mission to make birth charts, daily horoscopes, multi-planetary synastry, and tarot readings clear, practical, and free.",
+      "mainEntity": {
+        "@type": "Organization",
+        "name": "Astro Insight",
+        "alternateName": ["AstroInsight", "astroinsight.space"],
+        "url": "https://astroinsight.space/",
+        "logo": "https://astroinsight.space/icon/icon-192.png",
+        "sameAs": [
+          "https://www.instagram.com/_astroinsight_/",
+          "https://www.facebook.com/profile.php?id=61589576716944",
+          "https://x.com/_Astro_Insight_",
+          "https://www.pinterest.com/astroinsightspace/",
+          "https://www.threads.com/@_astroinsight_"
+        ]
+      }
+    }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css?v=20261229-articles">
+<!-- === ASTRO INSIGHT FAVICON & APP SET === -->
+<link rel="icon" type="image/x-icon" href="../icon/logo.ico">
+<link rel="icon" type="image/png" sizes="192x192" href="../icon/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../icon/apple-touch-icon.png">
+<meta name="theme-color" content="#0f172a">     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://astroinsight.space/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "About Astro Insight",
+      "item": "https://astroinsight.space/pages/about.html"
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+
+    <!-- МАГІЧНИЙ ФОН (Додано) -->
+    <canvas id="starlight-canvas"></canvas>
+<nav class="navbar">
+        <a href="../index.html" class="nav-logo-link" style="text-decoration: none; color: inherit; display: inline-flex;">
+            <div class="nav-logo">
+                <div class="logo-svg-container" id="site-logo-container"></div>
+                <span class="nav-title">Astro Insight</span>
+            </div>
+        </a>
+
+        <div class="nav-links" id="desktopNav">
+            <a href="../horoscopes/index.html">Horoscopes</a>
+            <a href="../compatibility/index.html">Compatibility</a>
+            <a href="../pages/calculators.html">Calculators</a>
+            <a href="../pages/games.html">Astro Games</a>
+            <a href="../pages/articles.html">Articles</a>
+        </div> 
+
+        <div class="hamburger" onclick="toggleMobileMenu()">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <span class="close-menu" role="button" aria-label="Close menu" tabindex="0" onclick="toggleMobileMenu()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleMobileMenu();}">&times;</span>
+
+        <a href="../horoscopes/index.html" onclick="toggleMobileMenu()">Horoscopes</a>
+        <a href="../compatibility/index.html" onclick="toggleMobileMenu()">Compatibility</a>
+        <a href="../pages/calculators.html" onclick="toggleMobileMenu()">Calculators</a>
+        <a href="../pages/games.html" onclick="toggleMobileMenu()">Astro Games</a>
+        <a href="../pages/articles.html" onclick="toggleMobileMenu()">Articles</a>
+
+    </div>
+
+    <main class="about-container">
+        <!-- Вступний текст -->
+        <section class="about-intro">
+            <h1>About Astro Insight</h1>
+            <p class="hero-text">
+                <strong>Astro Insight</strong> is one of those <em>"What I wish I had when I was starting out"</em> resources. Not everyone has the time or desire to sift through confusing, dry astrology textbooks, and overpriced private readings aren't right for everyone anyway. This project is designed to fill in the gap for people who want to explore the cosmos on their own terms but still want high-quality, modern, and easy-to-understand guidance.
+            </p>
+        </section>
+        
+        <!-- Сітка з 4 карток -->
+        <section class="about-features">
+            <h2>What you can expect at Astro Insight</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h4>A complete roadmap</h4>
+                    <p>Our free, comprehensive forecasts and guides will help you navigate the movements of the planets, no matter if you are just starting out or already know your entire birth chart by heart.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>Practical self-discovery</h4>
+                    <p>The most valuable knowledge is the kind you can actually use. We design our forecasts to give you real, everyday insights for career, love, and personal growth—instead of empty predictions.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>Receive support</h4>
+                    <p>Navigating cosmic chaos is much easier together. Join us across our social platforms to chat about retrograde periods, share your experiences, and get your questions answered by the community.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>Constantly evolving</h4>
+                    <p>We aren't stuck in the past. We are continuously updating our features and content to bring you the freshest, most accurate, and highly engaging digital experience right to your screen.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer class="site-footer">
+    <p>&copy; 2026 Astro Insight. All rights reserved.</p>
+    <p style="font-size: 0.8rem; color: var(--text-muted, #94a3b8); margin: 6px 0 12px; opacity: 0.85;">For entertainment and self-reflection purposes only. Not medical, legal, or financial advice.</p>
+    <div class="footer-links">
+        <a href="about.html">About</a>
+        <span class="divider">|</span>
+        <a href="privacy.html">Privacy Policy</a>
+        <span class="divider">|</span>
+        <a href="terms.html">Terms & Conditions</a>
+        <span class="divider">|</span>
+        <a href="helpcenter.html">Help Center</a>
+        <span class="divider">|</span>
+        <a href="support.html">Contact Support</a>
+        <span class="divider">|</span>
+        <a href="#" onclick="if(window.showCookieBanner) window.showCookieBanner(); return false;">Cookie Settings</a>
+    </div>
+     <div class="social-links">
+         <a href="https://www.instagram.com/_astroinsight_/" target="_blank" rel="noopener">Instagram</a>
+         <a href="https://www.facebook.com/profile.php?id=61589576716944" target="_blank" rel="noopener">Facebook</a>
+         <a href="https://x.com/_Astro_Insight_" target="_blank" rel="noopener">X</a>
+         <a href="https://www.pinterest.com/astroinsightspace/" target="_blank" rel="noopener">Pinterest</a>
+         <a href="https://www.threads.com/@_astroinsight_" target="_blank" rel="noopener">Threads</a>
+     </div>
+</footer>
+        
+    <script src="../js/utils.js?v=20261230a" defer></script>
+    <script src="../js/canvas.js" defer></script>
+    <script src="../js/ui.js" defer></script>
+    <script src="../js/widgets.js?v=20261230a" defer></script>
+<script src="../js/cookie-consent.js"></script>
+</body>
+</html>

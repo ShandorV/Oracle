@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        window.gtag = gtag;
+        (function () {
+            var COOKIE_KEY = 'astro_cookie_consent';
+            var isGPCActivated = !!(navigator.globalPrivacyControl || window.globalPrivacyControl);
+            var savedConsent = null;
+            try { savedConsent = localStorage.getItem(COOKIE_KEY); } catch (e) {}
+            function getConsentPayload(state) {
+                var isGranted = state === 'granted';
+                var isNecessary = state === 'necessary';
+                return {
+                    'analytics_storage': isGranted ? 'granted' : 'denied',
+                    'ad_storage': isGranted ? 'granted' : 'denied',
+                    'ad_user_data': isGranted ? 'granted' : 'denied',
+                    'ad_personalization': isGranted ? 'granted' : 'denied',
+                    'functionality_storage': (isGranted || isNecessary) ? 'granted' : 'denied',
+                    'personalization_storage': (isGranted || isNecessary) ? 'granted' : 'denied',
+                    'security_storage': 'granted',
+                    'restricted_data_processing': !isGranted
+                };
+            }
+            var initialState = isGPCActivated ? 'denied' : ((savedConsent === 'granted' || savedConsent === 'denied' || savedConsent === 'necessary') ? savedConsent : 'denied');
+            if (isGPCActivated) { try { localStorage.setItem(COOKIE_KEY, 'denied'); } catch (e) {} }
+            gtag('consent', 'default', getConsentPayload(initialState));
+            window.__astroConsent = { COOKIE_KEY: COOKIE_KEY, isGPCActivated: isGPCActivated, savedConsent: savedConsent, getConsentPayload: getConsentPayload };
+        })();
+    </script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3JWNX7110N"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-3JWNX7110N');
+    </script>
+
+    <title>Astro Games &amp; Daily Puzzles | Astro Insight</title>
+    <meta name="description" content="Play daily astrology puzzles, Major Arcana archetype quizzes, Moon Phase Master, Constellation Tracer, Tarot Memory Matrix, and Zodiac Match Blitz.">
+    <link rel="canonical" href="https://astroinsight.space/pages/games.html">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://astroinsight.space/pages/games.html">
+    <meta property="og:title" content="Astro Games &amp; Daily Puzzles | Astro Insight">
+    <meta property="og:description" content="Daily astrology puzzles, multi-level visual trials, and the Major Arcana personality quiz.">
+    <meta property="og:image" content="https://astroinsight.space/image/og-astro-insight.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Astro Games &amp; Daily Puzzles | Astro Insight">
+    <meta name="twitter:description" content="Daily astrology puzzles, multi-level visual trials, and the Major Arcana personality quiz.">
+    <meta name="twitter:image" content="https://astroinsight.space/image/og-astro-insight.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css?v=20261229-articles">
+    <link rel="manifest" href="../manifest.json">
+    <link rel="icon" href="../favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="48x48" href="../icon/icon-48.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="../icon/icon-192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../icon/apple-touch-icon.png">
+    <meta name="theme-color" content="#0f172a">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Astro Insight Games & Daily Puzzles",
+  "url": "https://astroinsight.space/pages/games.html",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Interactive astrology puzzles, Daily Cosmic Challenge, Major Arcana quiz, and Moon Phase Master."
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://astroinsight.space/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Astro Games & Daily Puzzles",
+      "item": "https://astroinsight.space/pages/games.html"
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <canvas id="starlight-canvas" aria-hidden="true"></canvas>
+
+    <nav class="navbar">
+        <a href="../index.html" class="nav-logo-link" aria-label="Astro Insight Home" style="text-decoration: none; color: inherit; display: inline-flex;">
+            <div class="nav-logo">
+                <div class="logo-svg-container" id="site-logo-container"></div>
+                <span class="nav-title" id="site-title-container">Astro Insight</span>
+            </div>
+        </a>
+
+        <div class="nav-links" id="desktopNav">
+            <a href="../horoscopes/index.html">Horoscopes</a>
+            <a href="../compatibility/index.html">Compatibility</a>
+            <a href="../pages/calculators.html">Calculators</a>
+            <a href="../pages/games.html">Astro Games</a>
+            <a href="../pages/articles.html">Articles</a>
+        </div>
+
+        <div class="hamburger" role="button" aria-label="Toggle mobile menu" aria-expanded="false" tabindex="0" onclick="toggleMobileMenu()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleMobileMenu();}">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <span class="close-menu" role="button" aria-label="Close menu" tabindex="0" onclick="toggleMobileMenu()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleMobileMenu();}">&times;</span>
+        <a href="../horoscopes/index.html" onclick="toggleMobileMenu()">Horoscopes</a>
+        <a href="../compatibility/index.html" onclick="toggleMobileMenu()">Compatibility</a>
+        <a href="../pages/calculators.html" onclick="toggleMobileMenu()">Calculators</a>
+        <a href="../pages/games.html" onclick="toggleMobileMenu()">Astro Games</a>
+        <a href="../pages/articles.html" onclick="toggleMobileMenu()">Articles</a>
+    </div>
+
+    <div class="container arcade-shell">
+
+        <!-- HUB VIEW -->
+        <div id="hubView">
+            <header class="arcade-hub-header">
+                <span class="editorial-eyebrow">Astro Insight Arcade</span>
+                <h1>Daily Puzzles &amp; Celestial Games</h1>
+                <p class="subtitle">Quiet, focused trials designed to sharpen your intuition across signs, constellations, lunar phases, and tarot.</p>
+            </header>
+
+            <div id="arcadeRankBar" class="arcade-rank-bar"></div>
+
+            <!-- FEATURED DAILY & PERSONALITY -->
+            <div class="arcade-section-label">Featured</div>
+            <div class="arcade-featured-grid">
+                <div class="editorial-card arcade-featured-card" role="button" tabindex="0" onclick="openViralMode('daily')">
+                    <div class="arcade-card-meta">Daily Puzzle · 5 Questions</div>
+                    <h3>Daily Cosmic Challenge</h3>
+                    <p>One shared five-question astrology puzzle per day. Track your daily streak and share your score grid.</p>
+                    <span class="arcade-card-cta">Play Today's Puzzle</span>
+                </div>
+                <div class="editorial-card arcade-featured-card" role="button" tabindex="0" onclick="openViralMode('arcana')">
+                    <div class="arcade-card-meta">Personality Quiz · 7 Questions</div>
+                    <h3>Which Major Arcana Are You?</h3>
+                    <p>Uncover your guiding Tarot archetype and save a minimalist portrait card for your Story.</p>
+                    <span class="arcade-card-cta">Take the Quiz</span>
+                </div>
+            </div>
+
+            <!-- 6 CURATED MULTI-LEVEL GAMES -->
+            <div class="arcade-section-label">Multi-Level Trials</div>
+            <div class="arcade-games-grid">
+                <div class="editorial-card arcade-tile" role="button" tabindex="0" onclick="openGame('blitz')">
+                    <div class="arcade-tile-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    </div>
+                    <div class="arcade-card-meta">4 Levels · Speed</div>
+                    <h3>Zodiac Match Blitz</h3>
+                    <p>Pair zodiac glyphs with their signs from 4 pairs up to all 12 under a countdown clock.</p>
+                    <span class="arcade-card-cta">Play</span>
+                </div>
+
+                <div class="editorial-card arcade-tile" role="button" tabindex="0" onclick="openGame('tarot')">
+                    <div class="arcade-tile-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="2.5" width="14" height="19" rx="2"/><circle cx="12" cy="12" r="3"/></svg>
+                    </div>
+                    <div class="arcade-card-meta">3 Levels · Memory</div>
+                    <h3>Tarot Memory Matrix</h3>
+                    <p>Match illustrated Major Arcana pairs across 12, 16, and 20-card layouts.</p>
+                    <span class="arcade-card-cta">Play</span>
+                </div>
+
+                <div class="editorial-card arcade-tile" role="button" tabindex="0" onclick="openGame('tracer')">
+                    <div class="arcade-tile-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="5" cy="17" r="1.5"/><circle cx="11" cy="11" r="1.5"/><circle cx="18" cy="7" r="1.5"/><circle cx="19" cy="15" r="1.5"/><path d="M6.2 15.8L9.8 12.2M12.4 10.2L16.6 7.8M18.2 8.5L18.8 13.5"/></svg>
+                    </div>
+                    <div class="arcade-card-meta">3 Levels · Visual</div>
+                    <h3>Constellation Tracer</h3>
+                    <p>Identify zodiac star maps from Guided Sky down to Stars-Only mode.</p>
+                    <span class="arcade-card-cta">Play</span>
+                </div>
+
+                <div class="editorial-card arcade-tile" role="button" tabindex="0" onclick="openGame('moon')">
+                    <div class="arcade-tile-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                    </div>
+                    <div class="arcade-card-meta">3 Levels · Lunar Cycle</div>
+                    <h3>Moon Phase Master</h3>
+                    <p>Recognize all eight lunar phases by shadow geometry and ritual energy.</p>
+                    <span class="arcade-card-cta">Play</span>
+                </div>
+
+                <div class="editorial-card arcade-tile" role="button" tabindex="0" onclick="openGame('alchemist')">
+                    <div class="arcade-tile-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12 3 20 19 4 19"/><line x1="7.5" y1="12" x2="16.5" y2="12"/></svg>
+                    </div>
+                    <div class="arcade-card-meta">3 Levels · Sorting</div>
+                    <h3>Element Alchemist</h3>
+                    <p>Sort zodiac signs and real-life instincts into Fire, Earth, Air, and Water.</p>
+                    <span class="arcade-card-cta">Play</span>
+                </div>
+
+                <div class="editorial-card arcade-tile" role="button" tabindex="0" onclick="openGame('archetype')">
+                    <div class="arcade-tile-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg>
+                    </div>
+                    <div class="arcade-card-meta">3 Levels · Intuition</div>
+                    <h3>Archetype Oracle</h3>
+                    <p>Match relatable everyday behavior to the zodiac sign most likely behind it.</p>
+                    <span class="arcade-card-cta">Play</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- GAME 1: ZODIAC MATCH BLITZ -->
+        <div id="blitzView" class="arcade-stage" style="display: none;">
+            <div class="arcade-stage-topbar">
+                <button class="arcade-ghost-btn" onclick="returnToHub()">&larr; Arcade</button>
+                <div class="arcade-stage-heading">
+                    <h2>Zodiac Match Blitz</h2>
+                    <span id="blitz-level">Level 1 of 4</span>
+                </div>
+                <button class="arcade-ghost-btn" onclick="initBlitzGame(1, 0)">Restart</button>
+            </div>
+            <div class="arcade-hud">
+                <div class="hud-cell"><span>Best</span><strong id="blitz-highscore">0</strong></div>
+                <div class="hud-cell"><span>Score</span><strong id="blitz-score">0</strong></div>
+                <div class="hud-cell"><span>Multiplier</span><strong id="blitz-combo">1x</strong></div>
+                <div class="hud-cell"><span>Time</span><strong id="blitz-timer">00:35</strong></div>
+            </div>
+            <p id="blitz-feedback" class="arcade-feedback"></p>
+            <div class="blitz-game-board">
+                <div class="blitz-panel" id="symbolsCol"></div>
+                <div class="blitz-panel" id="namesCol"></div>
+            </div>
+        </div>
+
+        <!-- GAME 2: TAROT MEMORY MATRIX -->
+        <div id="tarotView" class="arcade-stage" style="display: none;">
+            <div class="arcade-stage-topbar">
+                <button class="arcade-ghost-btn" onclick="returnToHub()">&larr; Arcade</button>
+                <div class="arcade-stage-heading">
+                    <h2>Tarot Memory Matrix</h2>
+                    <span id="tarot-level">Level 1 of 3</span>
+                </div>
+                <button class="arcade-ghost-btn" onclick="initTarotGame(1, 0)">Restart</button>
+            </div>
+            <div class="arcade-hud">
+                <div class="hud-cell"><span>Best</span><strong id="tarot-highscore">0</strong></div>
+                <div class="hud-cell"><span>Score</span><strong id="tarot-score">0</strong></div>
+                <div class="hud-cell"><span>Multiplier</span><strong id="tarot-combo">1x</strong></div>
+                <div class="hud-cell"><span>Time</span><strong id="tarot-timer">00:55</strong></div>
+            </div>
+            <p id="tarot-feedback" class="arcade-feedback"></p>
+            <div id="tarot-grid" class="tarot-memory-grid"></div>
+        </div>
+
+        <!-- GAME 3: CONSTELLATION TRACER -->
+        <div id="tracerView" class="arcade-stage" style="display: none;">
+            <div class="arcade-stage-topbar">
+                <button class="arcade-ghost-btn" onclick="returnToHub()">&larr; Arcade</button>
+                <div class="arcade-stage-heading">
+                    <h2>Constellation Tracer</h2>
+                    <span id="tracer-level">Level 1 of 3</span>
+                </div>
+                <button class="arcade-ghost-btn" onclick="initTracerGame(1, 0)">Restart</button>
+            </div>
+            <div class="arcade-hud">
+                <div class="hud-cell"><span>Best</span><strong id="tracer-highscore">0</strong></div>
+                <div class="hud-cell"><span>Score</span><strong id="tracer-score">0</strong></div>
+                <div class="hud-cell"><span>Multiplier</span><strong id="tracer-combo">1x</strong></div>
+                <div class="hud-cell"><span>Lives</span><strong id="tracer-hearts" class="lives-row"></strong></div>
+                <div class="hud-cell"><span>Time</span><strong id="tracer-timer">00:50</strong></div>
+            </div>
+            <p id="tracer-feedback" class="arcade-feedback"></p>
+            <div class="arcade-focus-panel">
+                <div id="tracer-current-card" class="arcade-visual-frame">
+                    <div id="tracer-card-icon" style="width: 210px; height: 210px;"></div>
+                </div>
+                <div id="tracer-buttons" class="arcade-choices-grid"></div>
+            </div>
+        </div>
+
+        <!-- GAME 4: MOON PHASE MASTER -->
+        <div id="moonView" class="arcade-stage" style="display: none;">
+            <div class="arcade-stage-topbar">
+                <button class="arcade-ghost-btn" onclick="returnToHub()">&larr; Arcade</button>
+                <div class="arcade-stage-heading">
+                    <h2>Moon Phase Master</h2>
+                    <span id="moon-level">Level 1 of 3</span>
+                </div>
+                <button class="arcade-ghost-btn" onclick="initMoonGame(1, 0)">Restart</button>
+            </div>
+            <div class="arcade-hud">
+                <div class="hud-cell"><span>Best</span><strong id="moon-highscore">0</strong></div>
+                <div class="hud-cell"><span>Score</span><strong id="moon-score">0</strong></div>
+                <div class="hud-cell"><span>Multiplier</span><strong id="moon-combo">1x</strong></div>
+                <div class="hud-cell"><span>Lives</span><strong id="moon-hearts" class="lives-row"></strong></div>
+                <div class="hud-cell"><span>Time</span><strong id="moon-timer">00:45</strong></div>
+            </div>
+            <p id="moon-feedback" class="arcade-feedback"></p>
+            <div class="arcade-focus-panel">
+                <div id="moon-current-card" class="arcade-prompt-box">
+                    <div id="moon-icon" class="moon-stage-holder"></div>
+                    <div id="moon-meaning" class="arcade-prompt-text">Which lunar phase is shown?</div>
+                    <div id="moon-caption" class="arcade-prompt-caption">Northern Hemisphere · Waxing illuminates from the right</div>
+                </div>
+                <div id="moon-buttons" class="arcade-choices-grid"></div>
+            </div>
+        </div>
+
+        <!-- GAME 5: ELEMENT ALCHEMIST -->
+        <div id="alchemistView" class="arcade-stage" style="display: none;">
+            <div class="arcade-stage-topbar">
+                <button class="arcade-ghost-btn" onclick="returnToHub()">&larr; Arcade</button>
+                <div class="arcade-stage-heading">
+                    <h2>Element Alchemist</h2>
+                    <span id="alchemist-level">Level 1 of 3</span>
+                </div>
+                <button class="arcade-ghost-btn" onclick="initAlchemistGame(1, 0)">Restart</button>
+            </div>
+            <div class="arcade-hud">
+                <div class="hud-cell"><span>Best</span><strong id="alchemist-highscore">0</strong></div>
+                <div class="hud-cell"><span>Score</span><strong id="alchemist-score">0</strong></div>
+                <div class="hud-cell"><span>Multiplier</span><strong id="alchemist-combo">1x</strong></div>
+                <div class="hud-cell"><span>Lives</span><strong id="alchemist-hearts" class="lives-row"></strong></div>
+                <div class="hud-cell"><span>Time</span><strong id="alchemist-timer">00:50</strong></div>
+            </div>
+            <p id="alchemist-feedback" class="arcade-feedback"></p>
+            <div class="arcade-focus-panel">
+                <div id="alchemist-current-card" class="arcade-prompt-box">
+                    <div id="alchemist-card-icon" class="blitz-svg-icon" style="width: 72px; height: 72px; margin: 0 auto 14px;"></div>
+                    <div id="alchemist-card-name" class="arcade-prompt-text">Loading...</div>
+                </div>
+                <div class="arcade-choices-grid">
+                    <button class="arcade-choice-btn" data-elem="Fire" onclick="handleAlchemistGuess('Fire', this)">Fire</button>
+                    <button class="arcade-choice-btn" data-elem="Earth" onclick="handleAlchemistGuess('Earth', this)">Earth</button>
+                    <button class="arcade-choice-btn" data-elem="Air" onclick="handleAlchemistGuess('Air', this)">Air</button>
+                    <button class="arcade-choice-btn" data-elem="Water" onclick="handleAlchemistGuess('Water', this)">Water</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- GAME 6: ARCHETYPE ORACLE -->
+        <div id="archetypeView" class="arcade-stage" style="display: none;">
+            <div class="arcade-stage-topbar">
+                <button class="arcade-ghost-btn" onclick="returnToHub()">&larr; Arcade</button>
+                <div class="arcade-stage-heading">
+                    <h2>Archetype Oracle</h2>
+                    <span id="archetype-level">Level 1 of 3</span>
+                </div>
+                <div style="display: flex; gap: 8px;">
+                    <button id="archetype-hint-btn" class="arcade-ghost-btn" onclick="useArchetypeHint()">Use Hint (1 left)</button>
+                    <button class="arcade-ghost-btn" onclick="initArchetypeGame(1, 0)">Restart</button>
+                </div>
+            </div>
+            <div class="arcade-hud">
+                <div class="hud-cell"><span>Best</span><strong id="archetype-highscore">0</strong></div>
+                <div class="hud-cell"><span>Score</span><strong id="archetype-score">0</strong></div>
+                <div class="hud-cell"><span>Multiplier</span><strong id="archetype-combo">1x</strong></div>
+                <div class="hud-cell"><span>Lives</span><strong id="archetype-hearts" class="lives-row"></strong></div>
+                <div class="hud-cell"><span>Time</span><strong id="archetype-timer">01:00</strong></div>
+            </div>
+            <p id="archetype-feedback" class="arcade-feedback"></p>
+            <div class="arcade-focus-panel">
+                <div id="archetype-current-card" class="arcade-prompt-box">
+                    <div id="archetype-scenario" class="arcade-prompt-text">Loading scenario...</div>
+                    <div id="archetype-hint-text" class="arcade-prompt-caption" style="color: var(--glow-color);"></div>
+                </div>
+                <div id="archetype-buttons" class="arcade-choices-grid"></div>
+            </div>
+        </div>
+
+        <!-- VIRAL VIEW 1: DAILY COSMIC CHALLENGE -->
+        <div id="dailyChallengeView" class="arcade-stage" style="display: none;">
+            <div class="arcade-stage-topbar">
+                <button class="arcade-ghost-btn" onclick="returnToHub()">&larr; Arcade</button>
+                <div class="arcade-stage-heading">
+                    <h2>Daily Cosmic Challenge <span id="daily-day-num"></span></h2>
+                    <span>Five shared questions updated daily</span>
+                </div>
+                <div style="width: 72px;"></div>
+            </div>
+            <div class="arcade-focus-panel">
+                <div id="daily-challenge-body">Loading today's puzzle...</div>
+            </div>
+        </div>
+
+        <!-- VIRAL VIEW 2: MAJOR ARCANA PERSONALITY QUIZ -->
+        <div id="arcanaQuizView" class="arcade-stage" style="display: none;">
+            <div class="arcade-stage-topbar">
+                <button class="arcade-ghost-btn" onclick="returnToHub()">&larr; Arcade</button>
+                <div class="arcade-stage-heading">
+                    <h2>Major Arcana Archetype</h2>
+                    <span>Seven questions to identify your guiding card</span>
+                </div>
+                <div style="width: 72px;"></div>
+            </div>
+            <div class="arcade-focus-panel">
+                <div id="arcana-quiz-body">Preparing the deck...</div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Astro Insight. All rights reserved.</p>
+        <p style="font-size: 0.8rem; color: var(--text-muted, #94a3b8); margin: 6px 0 12px; opacity: 0.85;">For entertainment and self-reflection purposes only. Not medical, legal, or financial advice.</p>
+        <div class="footer-links">
+            <a href="about.html">About</a><span class="divider">|</span>
+            <a href="privacy.html">Privacy Policy</a><span class="divider">|</span>
+            <a href="terms.html">Terms &amp; Conditions</a><span class="divider">|</span>
+            <a href="helpcenter.html">Help Center</a><span class="divider">|</span>
+            <a href="support.html">Contact Support</a><span class="divider">|</span>
+            <a href="#" onclick="if(window.showCookieBanner) window.showCookieBanner(); return false;">Cookie Settings</a>
+        </div>
+        <div class="social-links">
+            <a href="https://www.instagram.com/_astroinsight_/" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://www.facebook.com/profile.php?id=61589576716944" target="_blank" rel="noopener">Facebook</a>
+            <a href="https://x.com/_Astro_Insight_" target="_blank" rel="noopener">X</a>
+            <a href="https://www.pinterest.com/astroinsightspace/" target="_blank" rel="noopener">Pinterest</a>
+            <a href="https://www.threads.com/@_astroinsight_" target="_blank" rel="noopener">Threads</a>
+        </div>
+    </footer>
+
+    <script src="../js/utils.js?v=20261230a" defer></script>
+    <script src="../js/canvas.js" defer></script>
+    <script src="../js/ui.js" defer></script>
+    <script src="../js/tarot-art.js?v=20261217d" defer></script>
+    <script src="../js/widgets.js?v=20261230a" defer></script>
+    <script src="../js/games.js?v=20261217d" defer></script>
+    <script src="../js/share-cards.js?v=20261230a" defer></script>
+    <script src="../js/viral-games.js?v=20261217d" defer></script>
+    <script src="../js/cookie-consent.js" defer></script>
+</body>
+</html>
