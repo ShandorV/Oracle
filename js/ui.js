@@ -578,7 +578,20 @@ document.addEventListener("DOMContentLoaded", () => {
         { slug: "saturn-retrograde-2027.html", title: "Saturn Retrograde 2027 Audit", badge: "Guide", type: "img", src: "saturn-retrograde-2027.webp", desc: "Exact 2027 Saturn retrograde dates and a practical career, boundaries, and money audit." },
         { slug: "saturn-transit-8th-house-aries.html", title: "Saturn in 8th House Aries (2026–2028)", badge: "Guide", type: "img", src: "saturn-transit-8th-house-aries.webp", desc: "A practical debt and shared-finances detox guide for Saturn in the 8th house in Aries." },
         { slug: "venus-square-saturn-money.html", title: "Venus Square Saturn & Money", badge: "Guide", type: "img", src: "venus-square-saturn-money.webp", desc: "Overcoming scarcity mindset, undercharging, and money hesitation with Venus square Saturn." },
-        { slug: "full-moon-money-ritual.html", title: "Full Moon Money Ritual", badge: "Guide", type: "img", src: "full-moon-money-ritual.webp", desc: "A grounded Full Moon money ritual for releasing financial clutter and building steady habits." }
+        { slug: "full-moon-money-ritual.html", title: "Full Moon Money Ritual", badge: "Guide", type: "img", src: "full-moon-money-ritual.webp", desc: "A grounded Full Moon money ritual for releasing financial clutter and building steady habits." },
+        { slug: "2027-horoscope-predictions.html", title: "2027 Horoscope Predictions (All 12 Signs)", badge: "2027 Hub", type: "img", src: "2027-horoscope-predictions.webp", desc: "Complete 2027 zodiac hub: major transit dates, Sun/Moon/Rising guidance, and all 12 sign forecasts." },
+        { slug: "2027-horoscope-aries.html", title: "2027 Horoscope Aries", badge: "2027", type: "img", src: "aries-2027-horoscope.webp", desc: "Earned autonomy, bold Venus-direct romance, Saturn in Aries pacing, and key 2027 dates." },
+        { slug: "2027-horoscope-taurus.html", title: "2027 Horoscope Taurus", badge: "2027", type: "img", src: "taurus-2027-horoscope.webp", desc: "Home and career pivots, clearer Venus-direct love, September focus, and steady reinvention." },
+        { slug: "2027-horoscope-gemini.html", title: "2027 Horoscope Gemini", badge: "2027", type: "img", src: "gemini-2027-horoscope.webp", desc: "Editing plans across Mercury retrogrades, sharper communication, love & money timing." },
+        { slug: "2027-horoscope-cancer.html", title: "2027 Horoscope for Cancer", badge: "2027", type: "img", src: "cancer-2027-horoscope.webp", desc: "Earned income growth, steadier love without Venus retrograde, and sharper career authority." },
+        { slug: "2027-horoscope-leo.html", title: "2027 Horoscope Leo", badge: "2027", type: "img", src: "leo-2027-horoscope.webp", desc: "Personal reinvention, love & career clarity, and your August 2 total solar eclipse year." },
+        { slug: "2027-horoscope-virgo.html", title: "2027 Horoscope Virgo", badge: "2027", type: "img", src: "virgo-2027-horoscope.webp", desc: "Clearing the deck in spring before Jupiter enters Virgo on July 26 for a 12-year reset." },
+        { slug: "2027-horoscope-libra.html", title: "2027 Horoscope Libra", badge: "2027", type: "img", src: "libra-2027-horoscope.webp", desc: "Cleaner relationship boundaries, direct Venus love momentum, and fair financial exchanges." },
+        { slug: "2027-horoscope-scorpio.html", title: "2027 Horoscope Scorpio", badge: "2027", type: "img", src: "scorpio-2027-horoscope.webp", desc: "Mars retrograde strategy, major career turning points, clearer love, and key 2027 dates." },
+        { slug: "2027-horoscope-sagittarius.html", title: "2027 Horoscope Sagittarius", badge: "2027", type: "img", src: "sagittarius-2027-horoscope.webp", desc: "Turning big Leo-season horizons into tangible career momentum once Jupiter enters Virgo." },
+        { slug: "2027-horoscope-capricorn.html", title: "2027 Horoscope Capricorn", badge: "2027", type: "img", src: "capricorn-2027-horoscope.webp", desc: "Shared finance resets, grounded ambition, January & November career focus, and leverage." },
+        { slug: "2027-horoscope-aquarius.html", title: "2027 Horoscope Aquarius", badge: "2027", type: "img", src: "aquarius-2027-horoscope.webp", desc: "Personal reinvention across twin Aquarius eclipses (Feb 6 & Aug 17) and clearer love." },
+        { slug: "2027-horoscope-pisces.html", title: "2027 Horoscope Pisces", badge: "2027", type: "img", src: "pisces-2027-horoscope.webp", desc: "Pricing your worth under Saturn in Aries, clearer love, and stepping onto sturdy ground." }
     ];
 
     const currentPath = window.location.pathname.split("/").pop() || "index.html";
@@ -616,7 +629,12 @@ document.addEventListener("DOMContentLoaded", () => {
             "2027-transits-astrology.html", "eclipses-2027-astrology-dates.html", "mercury-retrograde-2027-dates.html",
             "mars-retrograde-2027-shadow-period.html", "venus-retrograde-2027-dates.html", "full-moon-calendar-2027.html",
             "saturn-retrograde-2027.html", "saturn-transit-8th-house-aries.html", "venus-square-saturn-money.html",
-            "full-moon-money-ritual.html"
+            "full-moon-money-ritual.html",
+            "2027-horoscope-predictions.html", "2027-horoscope-aries.html", "2027-horoscope-taurus.html",
+            "2027-horoscope-gemini.html", "2027-horoscope-cancer.html", "2027-horoscope-leo.html",
+            "2027-horoscope-virgo.html", "2027-horoscope-libra.html", "2027-horoscope-scorpio.html",
+            "2027-horoscope-sagittarius.html", "2027-horoscope-capricorn.html", "2027-horoscope-aquarius.html",
+            "2027-horoscope-pisces.html"
         ];
         let folder = "zodiac/";
         if (planets.includes(slug)) folder = "planets/";

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'astro-insight-v20261230b';
+const CACHE_NAME = 'astro-insight-v20270102a';
 const PRECACHE_URLS = [
     './',
     './index.html',
